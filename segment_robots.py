@@ -1,0 +1,203 @@
+"""Segment each robot with SAM 2, prompted by its AprilTag detections.
+
+Run detect_tags.py first; this reads output/<video_stem>/detections.csv.
+
+Usage:
+    python segment_robots.py "TN Videos 09:23/4k_60fps/DJI_20260923141040_0003_D.MP4"
+    python segment_robots.py VIDEO --stride 4 --model sam2.1_t.pt   # faster preview
+
+How the prompt is built: each tag's homography maps tag coordinates (the tag
+spans -1..1 on both axes, +y = up the robot) into the image. A region
+around the tag that covers the whole robot is projected through it to get a SAM
+box prompt, plus positive points on and just above the tag. If several tags
+on the same robot are visible (see robots.json), their prompts are merged.
+
+Outputs in output/<video_stem>/:
+    masks/<frame>.png  uint8 label image: pixel value = robot index in legend.json
+    legend.json        index -> robot name
+    robots.csv         per frame, per robot: tags seen, bbox, area, centroid, SAM score
+    segmented.mp4      half-res overlay video (--no-video to skip)
+"""
+
+import argparse
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import cv2
+import numpy as np
+from ultralytics.models.sam import SAM2Predictor
+
+import video_io
+
+# Tag corners from pupil_apriltags, in tag coordinates.
+TAG_CORNERS = np.float32([[-1, 1], [1, 1], [1, -1], [-1, -1]])
+
+# Robot extent relative to each tag family, in tag units (x0, x1, y0, y1), and
+# positive prompt points. Tuned on the 09/23 footage.
+#   tag16h5 is on the side of the cylinder near its base.
+#   tag25h9 covers most of the circular underside.
+PROMPTS = {
+    "tag16h5": {"region": (-3.5, 3.5, -1.8, 8.5), "points": [(0, 0), (0, 3)]},
+    "tag25h9": {"region": (-1.6, 1.6, -1.6, 1.6), "points": [(0, 0)]},
+}
+
+PALETTE = [(0, 200, 0), (255, 80, 0), (0, 80, 255), (255, 0, 200),
+           (0, 220, 220), (200, 200, 0), (120, 0, 255), (255, 160, 160)]
+
+
+def load_robot_map(path):
+    """robots.json: {"Robot 7": ["tag16h5:6", "tag16h5:7", ...], ...} -> {tag_key: robot}."""
+    if not (path and Path(path).exists()):
+        return {}
+    return {tag: robot for robot, tags in json.loads(Path(path).read_text()).items() for tag in tags}
+
+
+def load_detections(csv_path, tag_to_robot):
+    by_frame = defaultdict(lambda: defaultdict(list))
+    with open(csv_path) as fh:
+        for r in csv.DictReader(fh):
+            key = f"{r['family']}:{r['tag_id']}"
+            if tag_to_robot and key not in tag_to_robot:
+                continue  # unlisted IDs are almost always tag16h5 false positives
+            robot = tag_to_robot.get(key, key)
+            by_frame[int(r["frame"])][robot].append((r["family"], key, np.float32(json.loads(r["corners"]))))
+    return by_frame
+
+
+def project(H, pts):
+    pts = np.float32(pts).reshape(-1, 1, 2)
+    return cv2.perspectiveTransform(pts, H).reshape(-1, 2)
+
+
+def largest_component(mask):
+    """Drop stray specks SAM sometimes adds through the robot's lattice holes."""
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
+    if n <= 2:
+        return mask
+    return labels == 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
+
+
+def robot_prompt(tags, w, h):
+    """Merge the box/point prompts from every tag seen on one robot."""
+    corners_all, points = [], []
+    for family, _, corners in tags:
+        spec = PROMPTS.get(family)
+        if spec is None:
+            continue
+        H = cv2.getPerspectiveTransform(TAG_CORNERS, corners)
+        x0, x1, y0, y1 = spec["region"]
+        corners_all.append(project(H, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]))
+        points.extend(project(H, spec["points"]).tolist())
+    if not corners_all:
+        return None, None
+    c = np.concatenate(corners_all)
+    box = [max(c[:, 0].min(), 0), max(c[:, 1].min(), 0),
+           min(c[:, 0].max(), w - 1), min(c[:, 1].max(), h - 1)]
+    points = [p for p in points if 0 <= p[0] < w and 0 <= p[1] < h]
+    return box, points
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("video")
+    p.add_argument("--out", default="output")
+    p.add_argument("--detections", help="defaults to <out>/<video_stem>/detections.csv")
+    p.add_argument("--robots", default="robots.json", help="robot name -> list of tag keys")
+    p.add_argument("--model", default="sam2.1_b.pt",
+                   help="sam2.1_t/s/b/l.pt (tiny is fastest, large most accurate)")
+    p.add_argument("--device", default="mps")
+    p.add_argument("--stride", type=int, default=1, help="segment every Nth tagged frame")
+    p.add_argument("--no-video", action="store_true")
+    args = p.parse_args()
+
+    video = Path(args.video)
+    out_dir = Path(args.out) / video.stem
+    det_csv = Path(args.detections) if args.detections else out_dir / "detections.csv"
+    if not det_csv.exists():
+        raise SystemExit(f"{det_csv} not found - run detect_tags.py on this video first")
+
+    by_frame = load_detections(det_csv, load_robot_map(args.robots))
+    robots = sorted({r for f in by_frame.values() for r in f})
+    legend = {i + 1: r for i, r in enumerate(robots)}  # 0 = background
+    index = {r: i for i, r in legend.items()}
+    todo = sorted(by_frame)[::args.stride]
+    todo_set = set(todo)
+    print(f"{video.name}: {len(todo)} frames to segment, robots: {robots}")
+
+    w, h, fps, _ = video_io.probe(video)
+    mask_dir = out_dir / "masks"
+    mask_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "legend.json").write_text(json.dumps(legend, indent=2))
+
+    model_path = Path("models") / args.model
+    predictor = SAM2Predictor(overrides=dict(
+        model=str(model_path if model_path.exists() else args.model),
+        task="segment", mode="predict", imgsz=1024, device=args.device, verbose=False, save=False))
+
+    writer = None
+    if not args.no_video:
+        writer = cv2.VideoWriter(str(out_dir / "segmented.mp4"), cv2.VideoWriter_fourcc(*"mp4v"),
+                                 min(fps, 30), (w // 2, h // 2))
+
+    with open(out_dir / "robots.csv", "w", newline="") as fh:
+        csv_w = csv.writer(fh)
+        csv_w.writerow(["frame", "time_s", "robot", "tags", "x0", "y0", "x1", "y1",
+                        "area_px", "cx", "cy", "sam_score"])
+        done = 0
+        for idx, frame in video_io.frames(video, color=True):
+            if idx > todo[-1]:
+                break
+            if idx not in todo_set:
+                continue
+            predictor.set_image(frame)
+            label = np.zeros((h, w), np.uint8)
+            vis = frame.copy() if writer is not None else None
+
+            for robot, tags in by_frame[idx].items():
+                box, points = robot_prompt(tags, w, h)
+                if box is None:
+                    continue
+                kw = {"bboxes": [box]}
+                if points:
+                    kw.update(points=[points], labels=[[1] * len(points)])
+                res = predictor(**kw)[0]
+                if res.masks is None:
+                    continue
+                mask = res.masks.data[0].cpu().numpy() > 0
+                if mask.shape != (h, w):
+                    mask = cv2.resize(mask.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+                mask = largest_component(mask)
+                label[mask] = index[robot]
+
+                ys, xs = np.nonzero(mask)
+                score = float(res.boxes.conf[0]) if res.boxes is not None and len(res.boxes) else float("nan")
+                if len(xs):
+                    csv_w.writerow([idx, round(idx / fps, 4), robot, " ".join(t[1] for t in tags),
+                                    xs.min(), ys.min(), xs.max(), ys.max(), len(xs),
+                                    round(xs.mean(), 1), round(ys.mean(), 1), round(score, 3)])
+                if vis is not None:
+                    color = np.array(PALETTE[(index[robot] - 1) % len(PALETTE)])
+                    vis[mask] = (0.45 * vis[mask] + 0.55 * color).astype(np.uint8)
+                    for _, _, corners in tags:
+                        cv2.polylines(vis, [corners.astype(int)], True, (255, 255, 255), 6)
+                    if len(xs):
+                        cv2.putText(vis, robot, (int(xs.min()), max(int(ys.min()) - 20, 60)),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 2.5, tuple(int(c) for c in color), 7, cv2.LINE_AA)
+            predictor.reset_image()
+
+            cv2.imwrite(str(mask_dir / f"{idx:06d}.png"), label)
+            if writer is not None:
+                writer.write(cv2.resize(vis, (w // 2, h // 2)))
+            done += 1
+            if done % 25 == 0:
+                print(f"   {done}/{len(todo)} frames")
+
+    if writer is not None:
+        writer.release()
+    print(f"   wrote {out_dir}")
+
+
+if __name__ == "__main__":
+    main()
