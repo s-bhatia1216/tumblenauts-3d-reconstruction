@@ -1,0 +1,5 @@
+{
+  "Robot A (tags 0-2)": ["tag16h5:0", "tag16h5:1", "tag16h5:2", "tag25h9:3"],
+  "Robot B (tags 3-5)": ["tag16h5:3", "tag16h5:4", "tag16h5:5", "tag25h9:4"],
+  "Robot 7": ["tag16h5:6", "tag16h5:7", "tag16h5:8", "tag25h9:6"]
+}
