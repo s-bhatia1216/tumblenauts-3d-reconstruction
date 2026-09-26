@@ -1,0 +1,5 @@
+*.JPG filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.MP4 filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.LRF filter=lfs diff=lfs merge=lfs -text
