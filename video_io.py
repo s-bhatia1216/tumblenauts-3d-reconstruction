@@ -1,0 +1,51 @@
+"""Fast video frame reader using ffmpeg with Apple VideoToolbox hardware decode.
+
+OpenCV's software HEVC decoder manages ~16 fps on the 4K 10-bit DJI footage;
+hardware decode through ffmpeg is ~8x faster.
+"""
+
+import re
+import subprocess
+
+import imageio_ffmpeg
+import numpy as np
+
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def probe(path):
+    """Return (width, height, fps, n_frames) for the first video stream."""
+    # imageio-ffmpeg ships ffmpeg but not ffprobe, so parse `ffmpeg -i` output.
+    err = subprocess.run([FFMPEG, "-hide_banner", "-i", str(path)],
+                         capture_output=True, text=True).stderr
+    stream = next(l for l in err.splitlines() if "Video:" in l)
+    w, h = map(int, re.search(r", (\d{2,5})x(\d{2,5})", stream).groups())
+    fps = float(re.search(r"([\d.]+) fps", stream).group(1))
+    hh, mm, ss = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err).groups()
+    n = int(round((int(hh) * 3600 + int(mm) * 60 + float(ss)) * fps))
+    return w, h, fps, n
+
+
+def frames(path, color=False, hwaccel=True):
+    """Yield (frame_index, ndarray) for every frame; gray (H,W) or BGR (H,W,3)."""
+    w, h, _, _ = probe(path)
+    pix_fmt, ch = ("bgr24", 3) if color else ("gray", 1)
+    cmd = [FFMPEG, "-v", "fatal"]  # "error" also reports the broken pipe when we stop early
+    if hwaccel:
+        cmd += ["-hwaccel", "videotoolbox"]
+    cmd += ["-i", str(path), "-f", "rawvideo", "-pix_fmt", pix_fmt, "-"]
+    size = w * h * ch
+    shape = (h, w, ch) if color else (h, w)
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=size * 2)
+    try:
+        idx = 0
+        while True:
+            buf = proc.stdout.read(size)
+            if len(buf) < size:
+                break
+            yield idx, np.frombuffer(buf, np.uint8).reshape(shape)
+            idx += 1
+    finally:
+        proc.stdout.close()
+        proc.kill()
+        proc.wait()
