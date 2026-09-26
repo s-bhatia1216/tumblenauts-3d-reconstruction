@@ -1,0 +1,5 @@
+pupil-apriltags
+opencv-python
+numpy
+imageio-ffmpeg
+ultralytics

@@ -1,0 +1,7 @@
+output/
+models/
+__pycache__/
+.DS_Store
+TN Videos*/
+*.MP4
+*.LRF
