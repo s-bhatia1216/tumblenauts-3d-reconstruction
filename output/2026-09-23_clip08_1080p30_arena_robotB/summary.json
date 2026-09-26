@@ -1,0 +1,15 @@
+{
+  "video": "videos/2026-09-23/1080p_30fps/2026-09-23_clip08_1080p30_arena_robotB.MP4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.97,
+  "frames_processed": 801,
+  "frames_with_any_tag": 282,
+  "pct_frames_with_tag": 35.2,
+  "detections_per_tag": {
+    "tag16h5:3": 126,
+    "tag16h5:4": 125,
+    "tag16h5:5": 35,
+    "tag25h9:4": 12
+  }
+}

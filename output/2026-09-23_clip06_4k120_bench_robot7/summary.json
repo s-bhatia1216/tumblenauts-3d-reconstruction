@@ -1,0 +1,17 @@
+{
+  "video": "videos/2026-09-23/4k_120fps/2026-09-23_clip06_4k120_bench_robot7.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 119.88,
+  "frames_processed": 4167,
+  "frames_with_any_tag": 2753,
+  "pct_frames_with_tag": 66.1,
+  "detections_per_tag": {
+    "tag16h5:25": 1,
+    "tag16h5:28": 1,
+    "tag16h5:6": 236,
+    "tag16h5:7": 1356,
+    "tag16h5:8": 653,
+    "tag25h9:6": 656
+  }
+}

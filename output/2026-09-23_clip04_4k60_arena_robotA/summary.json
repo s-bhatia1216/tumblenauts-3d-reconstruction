@@ -1,0 +1,18 @@
+{
+  "video": "videos/2026-09-23/4k_60fps/2026-09-23_clip04_4k60_arena_robotA.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 59.94,
+  "frames_processed": 2810,
+  "frames_with_any_tag": 1012,
+  "pct_frames_with_tag": 36.0,
+  "detections_per_tag": {
+    "tag16h5:0": 535,
+    "tag16h5:1": 265,
+    "tag16h5:2": 97,
+    "tag16h5:20": 1,
+    "tag16h5:5": 1,
+    "tag16h5:6": 1,
+    "tag25h9:3": 132
+  }
+}
