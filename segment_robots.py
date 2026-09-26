@@ -54,15 +54,24 @@ def load_robot_map(path):
     return {tag: robot for robot, tags in json.loads(Path(path).read_text()).items() for tag in tags}
 
 
-def load_detections(csv_path, tag_to_robot):
-    by_frame = defaultdict(lambda: defaultdict(list))
+def load_detections(csv_path, tag_to_robot, min_tag_frames):
     with open(csv_path) as fh:
-        for r in csv.DictReader(fh):
-            key = f"{r['family']}:{r['tag_id']}"
-            if tag_to_robot and key not in tag_to_robot:
-                continue  # unlisted IDs are almost always tag16h5 false positives
-            robot = tag_to_robot.get(key, key)
-            by_frame[int(r["frame"])][robot].append((r["family"], key, np.float32(json.loads(r["corners"]))))
+        rows = list(csv.DictReader(fh))
+    # A tag read in only a frame or two of a clip is almost always a tag16h5
+    # false positive, even when its ID belongs to a known robot.
+    tag_frames = defaultdict(int)
+    for r in rows:
+        tag_frames[f"{r['family']}:{r['tag_id']}"] += 1
+
+    by_frame = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        key = f"{r['family']}:{r['tag_id']}"
+        if tag_frames[key] < min_tag_frames:
+            continue
+        if tag_to_robot and key not in tag_to_robot:
+            continue  # unlisted IDs are almost always tag16h5 false positives
+        robot = tag_to_robot.get(key, key)
+        by_frame[int(r["frame"])][robot].append((r["family"], key, np.float32(json.loads(r["corners"]))))
     return by_frame
 
 
@@ -109,6 +118,8 @@ def main():
                    help="sam2.1_t/s/b/l.pt (tiny is fastest, large most accurate)")
     p.add_argument("--device", default="mps")
     p.add_argument("--stride", type=int, default=1, help="segment every Nth tagged frame")
+    p.add_argument("--min-tag-frames", type=int, default=3,
+                   help="ignore tags read in fewer than this many frames of the clip")
     p.add_argument("--no-video", action="store_true")
     args = p.parse_args()
 
@@ -118,7 +129,7 @@ def main():
     if not det_csv.exists():
         raise SystemExit(f"{det_csv} not found - run detect_tags.py on this video first")
 
-    by_frame = load_detections(det_csv, load_robot_map(args.robots))
+    by_frame = load_detections(det_csv, load_robot_map(args.robots), args.min_tag_frames)
     robots = sorted({r for f in by_frame.values() for r in f})
     legend = {i + 1: r for i, r in enumerate(robots)}  # 0 = background
     index = {r: i for i, r in legend.items()}
