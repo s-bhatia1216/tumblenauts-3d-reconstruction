@@ -1,7 +1,56 @@
 # Tumblenauts: AprilTag robot ID + segmentation
 
-Identify each robot in DJI Osmo Action footage by its AprilTag, then segment the
-robot's full silhouette with SAM 2 using the tag as the prompt.
+Identify each robot in DJI Osmo Action 6 footage by its AprilTag, then segment
+the robot's full silhouette with SAM 2 using the tag as the prompt.
+
+## Getting the repo
+
+Videos, output videos and model weights are stored with [Git LFS](https://git-lfs.com).
+
+```bash
+brew install git-lfs && git lfs install      # once per machine
+git clone git@github.com:s-bhatia1216/tumblenauts-3d-reconstruction.git
+```
+
+To clone only the code and small files, and fetch media later:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone git@github.com:s-bhatia1216/tumblenauts-3d-reconstruction.git
+git lfs pull --include "output/**"            # e.g. only the result videos
+```
+
+## Repository layout
+
+```
+videos/
+  FILE_MAP.csv                 new name -> original DJI file name, format, scene, robot
+  2026-09-21/                  arena reference photo
+  2026-09-23/
+    4k_60fps/   4k_120fps/   1080p_30fps/
+      2026-09-23_clip03_4k60_bench_robot7.MP4   (+ .LRF low-res proxy from the camera)
+output/<clip>/                 results per clip (see below)
+models/sam2.1_b.pt             SAM 2.1 base weights
+detect_tags.py                 step 1: AprilTag detection
+segment_robots.py              step 2: SAM 2 segmentation
+video_io.py                    hardware-accelerated reading, H.264 writing
+robots.json                    which tags belong to which robot
+```
+
+Clip names follow `<date>_clip<NN>_<format>_<scene>_<robot>`. `bench` clips are
+close-ups on the lab bench and `arena` clips are in the netted arena.
+
+| Clip | Format | Scene | Robot |
+|---|---|---|---|
+| clip02 | 1080p 30 fps | arena, through net | none (test shot) |
+| clip03 | 4K 60 fps | bench | Robot 7 |
+| clip04 | 4K 60 fps | arena | Robot A |
+| clip05 | 4K 60 fps | arena | Robot B |
+| clip06 | 4K 120 fps | bench | Robot 7 |
+| clip07 | 1080p 30 fps | arena | Robot A |
+| clip08 | 1080p 30 fps | arena | Robot B |
+
+Clips 07 and 08 were originally in the `4k_120fps` folder, but the files are
+1080p at 29.97 fps. Check the camera mode on future 120 fps recordings.
 
 ## Setup
 
@@ -11,21 +60,21 @@ conda activate tumblenauts
 pip install -r requirements.txt
 ```
 
-Use a native arm64 Python (conda above). The `/usr/local/bin/python3.11` on this
-Mac is an Intel build and `/usr/local/bin/python3.12` is a beta, and torch fails
-to load on both. The first segmentation run downloads SAM 2 weights into `models/`
-(or into the working directory if `models/` is absent).
+On Apple Silicon use a native arm64 Python (conda above). Intel or beta Python
+builds cannot load torch.
 
 ## 1. Detect tags
 
 ```bash
-python detect_tags.py "TN Videos 09:23" --annotate      # all videos, with overlay
-python detect_tags.py path/to/video.MP4                 # one video
+python detect_tags.py videos/2026-09-23 --annotate      # all clips, with overlay video
+python detect_tags.py videos/2026-09-23/4k_60fps/2026-09-23_clip03_4k60_bench_robot7.MP4
 ```
 
-Writes `output/<video>/detections.csv` (frame, family, tag id, center, corners,
-size, decision margin), `summary.json` and optionally `annotated.mp4`. When given
-several videos it prints a comparison of the percentage of frames with a tag read.
+Writes to `output/<clip>/`:
+
+- `detections.csv`: one row per frame per tag, with frame, time, family, tag ID, robot, center, corners, size, decision margin
+- `summary.json`: percentage of frames with a tag read, and count per tag
+- `annotated.mp4`: half-resolution video with tag outlines and robot names (with `--annotate`)
 
 The robots carry **tag16h5** tags around the side and a **tag25h9** tag on the
 underside. Things to know:
@@ -35,62 +84,71 @@ underside. Things to know:
   Lower it if the robots are filmed from farther away.
 - The script runs one detector per family. A combined detector loses the tag25h9 reads.
 - Decoding uses VideoToolbox hardware decode through ffmpeg, about 8x faster
-  than OpenCV on the 10-bit HEVC files. Detection runs at about 20 fps on 4K.
+  than OpenCV on the 10-bit HEVC files. Detection runs at about 10–20 fps on 4K.
 
 ## 2. Segment robots
 
 ```bash
-python segment_robots.py path/to/video.MP4               # every frame with a tag
-python segment_robots.py path/to/video.MP4 --stride 5    # quicker preview
-python segment_robots.py path/to/video.MP4 --model sam2.1_l.pt   # more accurate
+python segment_robots.py videos/2026-09-23/4k_60fps/2026-09-23_clip03_4k60_bench_robot7.MP4
+python segment_robots.py <clip> --stride 5                 # every 5th tagged frame
+python segment_robots.py <clip> --model sam2.1_l.pt        # more accurate, slower
 ```
 
-Writes `output/<video>/masks/<frame>.png` (label image: pixel value = robot index
-in `legend.json`), `robots.csv` (per robot per frame: bbox, area, centroid) and
-`segmented.mp4`. Speed is about 1.5 s per 4K frame on an M5 with `sam2.1_b`.
+Writes to `output/<clip>/`:
+
+- `masks/<frame>.png`: label image where pixel value = robot index in `legend.json` (0 = background)
+- `robots.csv`: one row per frame per robot, with the tags seen, bbox, area, centroid and SAM score
+- `segmented.mp4`: half-resolution overlay of the segmented frames
+
+Speed is about 1.5 s per 4K frame on an M5 with `sam2.1_b`.
 
 The prompt is a box around the robot, projected from the tag's own coordinate
 frame through its homography, plus points on the tag. It follows the robot when
 it is tilted or rotated. The region per tag family is set in `PROMPTS` in
 `segment_robots.py`.
 
+The committed outputs were produced with `--stride 5`, so segmentation covers
+every 5th frame that has a tag. Run without `--stride` for every frame.
+
 ## Grouping tags into robots
 
 Each robot carries three tag16h5 tags on its sides and one tag25h9 tag
 underneath. `robots.json` maps them, based on which IDs appear together in the
-09/23 videos:
+footage:
 
-| Robot | side (tag16h5) | underside (tag25h9) | videos |
+| Robot | side (tag16h5) | underside (tag25h9) | clips |
 |---|---|---|---|
-| Robot A | 0, 1, 2 | 3 | 0004, 0007 |
-| Robot B | 3, 4, 5 | 4 | 0005, 0008 |
-| Robot 7 | 6, 7, 8 | 6 | 0003, 0006 |
+| Robot A | 0, 1, 2 | 3 | 04, 07 |
+| Robot B | 3, 4, 5 | 4 | 05, 08 |
+| Robot 7 | 6, 7, 8 | 6 | 03, 06 |
 
-Rename them as needed. Once `robots.json` exists, segmentation ignores any
-tag ID not listed in it, which filters out the remaining one-off false positives.
+Robots A and B are placeholder names. Segmentation drops two kinds of likely
+false positives:
+
+- any tag ID not listed in `robots.json`
+- any tag read in fewer than `--min-tag-frames` frames of a clip (default 3), which
+  catches stray reads of another robot's ID
 
 ## 60 vs 120 fps (09/23 footage)
 
 Percentage of frames with at least one confident tag read:
 
-| Video | Mode | Frames with a tag |
+| Clip | Format | Frames with a tag |
 |---|---|---|
-| 0006 | 4K 120 fps | 63% |
-| 0003 | 4K 60 fps | 55% |
-| 0004 | 4K 60 fps | 36% |
-| 0005 | 4K 60 fps | 17% |
-| 0007, 0008 | 1080p 30 fps* | 31%, 35% |
+| clip06 | 4K 120 fps | 66% |
+| clip03 | 4K 60 fps | 57% |
+| clip04 | 4K 60 fps | 36% |
+| clip05 | 4K 60 fps | 17% |
+| clip07, clip08 | 1080p 30 fps | 31%, 35% |
 
-\*0007 and 0008 are in the `4k_120fps` folder but are 1080p at 29.97 fps (as is
-0002 in `4k_60fps`). Check the camera settings for those clips.
-
-The clips show different motion, so this is not a controlled comparison. For a
+The two bench clips of Robot 7 are the closest comparison: 66% at 120 fps against
+57% at 60 fps. The clips show different motion, so this is not a controlled comparison. For a
 fair test, film the same motion in both modes.
 
 ## Known limitations
 
-- A tag seen nearly edge-on around the cylinder shifts the prompt box. Two
-  fixes would help: camera calibration with `estimate_tag_pose`, which gives the
-  cylinder's true 3D position, or SAM 2's video predictor to carry masks across
-  frames.
+- A tag seen nearly edge-on around the cylinder shifts the prompt box, so the
+  mask covers only part of the robot and can include a hand. Two fixes would
+  help: camera calibration with `estimate_tag_pose`, which gives the cylinder's
+  true 3D position, or SAM 2's video predictor to carry masks across frames.
 - Frames with no readable tag get no mask.
