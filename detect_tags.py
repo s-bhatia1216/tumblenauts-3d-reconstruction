@@ -93,9 +93,7 @@ def process_video(path, args, names):
 
     writer = None
     if args.annotate:
-        writer = cv2.VideoWriter(str(out_dir / "annotated.mp4"),
-                                 cv2.VideoWriter_fourcc(*"mp4v"),
-                                 fps / args.stride, (w // 2, h // 2))
+        writer = video_io.H264Writer(out_dir / "annotated.mp4", fps / args.stride, (w // 2, h // 2))
 
     print(f"== {path.name}: {w}x{h} @ {fps:.2f} fps, {n} frames")
     frames_seen = 0

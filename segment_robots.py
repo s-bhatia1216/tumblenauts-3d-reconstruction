@@ -138,8 +138,7 @@ def main():
 
     writer = None
     if not args.no_video:
-        writer = cv2.VideoWriter(str(out_dir / "segmented.mp4"), cv2.VideoWriter_fourcc(*"mp4v"),
-                                 min(fps, 30), (w // 2, h // 2))
+        writer = video_io.H264Writer(out_dir / "segmented.mp4", min(fps, 30), (w // 2, h // 2))
 
     with open(out_dir / "robots.csv", "w", newline="") as fh:
         csv_w = csv.writer(fh)

@@ -49,3 +49,23 @@ def frames(path, color=False, hwaccel=True):
         proc.stdout.close()
         proc.kill()
         proc.wait()
+
+
+class H264Writer:
+    """Write BGR frames to a browser/GitHub-playable H.264 .mp4 via ffmpeg."""
+
+    def __init__(self, path, fps, size, crf=23):
+        w, h = size
+        self.proc = subprocess.Popen(
+            [FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
+             "-s", f"{w}x{h}", "-r", f"{fps:.3f}", "-i", "-",
+             "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)],
+            stdin=subprocess.PIPE)
+
+    def write(self, frame):
+        self.proc.stdin.write(np.ascontiguousarray(frame).tobytes())
+
+    def release(self):
+        self.proc.stdin.close()
+        self.proc.wait()
