@@ -1,0 +1,51 @@
+{
+  "status": "PROVISIONAL - do not use for measurements",
+  "camera": "DJI Osmo Action 6",
+  "mode": "3840x2160 @ 59.94 fps (same lens mode as the 2026-09-29 arena session)",
+  "model": "OpenCV pinhole, radial k1,k2 (k3 and tangential fixed at 0), principal point fixed at image centre",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "K": [
+    [
+      1552.1354221834342,
+      0.0,
+      1920.0
+    ],
+    [
+      0.0,
+      1552.1354221834342,
+      1080.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist_coeffs": [
+    -0.07809852340155948,
+    0.01204866780288604,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source": "50 ChArUco views from blue_rod and pink_rod, all from one ~4 s board pass at ref 198-202 s",
+  "quality": {
+    "holdout_reprojection_rms_px": 3.39,
+    "target_rms_px": "<0.5",
+    "notes": "Views cover only the lower-centre of the frame; focal length and distortion are poorly separated (per-camera fits differ by 7%). Edges of the frame are unconstrained."
+  },
+  "board": {
+    "type": "ChArUco",
+    "squares": [
+      11,
+      8
+    ],
+    "dictionary": "DICT_4X4 (ids 0-43)",
+    "legacy_pattern": true,
+    "square_length": "unmeasured",
+    "marker_to_square_ratio": 0.75
+  }
+}
