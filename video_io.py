@@ -26,19 +26,24 @@ def probe(path):
     return w, h, fps, n
 
 
-def frames(path, color=False, hwaccel=True):
-    """Yield (frame_index, ndarray) for every frame; gray (H,W) or BGR (H,W,3)."""
-    w, h, _, _ = probe(path)
+def frames(path, color=False, hwaccel=True, start_frame=0):
+    """Yield (frame_index, ndarray) for every frame; gray (H,W) or BGR (H,W,3).
+
+    start_frame seeks first (frame-accurate) so earlier frames are not decoded.
+    """
+    w, h, fps, _ = probe(path)
     pix_fmt, ch = ("bgr24", 3) if color else ("gray", 1)
     cmd = [FFMPEG, "-v", "fatal"]  # "error" also reports the broken pipe when we stop early
     if hwaccel:
         cmd += ["-hwaccel", "videotoolbox"]
+    if start_frame:
+        cmd += ["-ss", f"{start_frame / fps:.6f}"]
     cmd += ["-i", str(path), "-f", "rawvideo", "-pix_fmt", pix_fmt, "-"]
     size = w * h * ch
     shape = (h, w, ch) if color else (h, w)
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=size * 2)
     try:
-        idx = 0
+        idx = start_frame
         while True:
             buf = proc.stdout.read(size)
             if len(buf) < size:
