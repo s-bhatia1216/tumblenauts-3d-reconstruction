@@ -1,0 +1,18 @@
+{
+  "description": "Approximate camera layout for the 2026-09-29 arena session, read from the lab's layout sketch. Initial guesses for extrinsic calibration, not measurements.",
+  "world_frame": {
+    "origin": "arena corner at the Tumblenauts sign",
+    "x": "along the wall with the pink and black floor cameras (m)",
+    "y": "across the arena, away from that wall (m)",
+    "z": "up (m)",
+    "arena_size_m": [2.0, 2.0]
+  },
+  "cameras": {
+    "pink_floor":  {"position_m": [0.52, 0.0, null], "facing": "+y", "mount": "floor"},
+    "black_floor": {"position_m": [1.40, 0.0, null], "facing": "+y", "mount": "floor"},
+    "blue_floor":  {"position_m": [1.09, 2.0, null], "facing": "-y", "mount": "floor"},
+    "blue_rod":    {"position_m": [2.0, 0.56, null], "facing": "-x, tilted down", "mount": "shower curtain rod"},
+    "pink_rod":    {"position_m": [2.0, 1.44, null], "facing": "-x, tilted down", "mount": "shower curtain rod"}
+  },
+  "unknowns": ["camera heights (z)", "rod height", "exact camera yaw/tilt"]
+}
