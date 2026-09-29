@@ -110,6 +110,59 @@ it is tilted or rotated. The region per tag family is set in `PROMPTS` in
 The committed outputs were produced with `--stride 5`, so segmentation covers
 every 5th frame that has a tag. Run without `--stride` for every frame.
 
+## Multi-camera sync
+
+`sync_cameras.py` lines up several cameras that recorded the same session. The
+Osmo Actions are not genlocked, so it does the software equivalent:
+
+1. Measures each camera's start offset and clock drift against a reference camera
+   by cross-correlating the audio (a robust fit over 10 s windows every 20 s).
+2. Re-times every video onto the reference clock and resamples to 59.94 fps with
+   nearest-frame selection, so **frame N of every output shows the same instant**.
+3. Trims all outputs to the same start and length, strips audio, and re-encodes
+   (HEVC 10-bit, VideoToolbox, source bitrate).
+
+```bash
+python sync_cameras.py --ref blue_rod --start 70 --out synced --prefix 2026-09-29 \
+    black_floor="Black Camera_Floor_....MP4" blue_rod="Blue Camera Shower Curtain Rod.MP4" ...
+```
+
+`--start` is seconds on the reference camera's clock (use it to cut camera setup).
+`sync.json` records each camera's offset, drift, first source frame and residual
+sub-frame phase.
+
+Accuracy: frames align to within half a frame (±8.3 ms) plus a few ms of audio
+uncertainty. Sound reaches cameras metres apart at different times depending on
+where it comes from. For tighter sync, the cameras need hardware genlock or a
+shared visual event such as a flash.
+
+## Lens calibration
+
+`calibrate_cameras.py` computes a camera's lens model (intrinsics) from a video of
+the lab's ChArUco board (11x8 squares, DICT_4X4, legacy pattern). It picks
+varied views, fits standard and fisheye models, keeps the one with the lower
+error on held-out views, and writes `calib/<camera>.json`.
+
+```bash
+python calibrate_cameras.py calib_black_floor.MP4 --name black_floor --square-mm 24.0
+```
+
+It warns when the board did not reach the edges of the frame or the error is
+high. Aim for a held-out error under 0.5 px.
+
+**Capture checklist** (about 1 minute per camera, no arena needed):
+
+1. Use the same camera mode as the session: 4K, 59.94 fps, same FOV and dewarp settings.
+2. Tape the board flat to something rigid. Use good light, so there is no motion blur.
+3. Keep nothing between the board and the lens (no netting).
+4. Hold the board 0.3–1 m from the lens. Tilt it about 45° left, right, up and down.
+5. Move it into all four corners and along every edge of the frame.
+6. Measure one square with calipers for `--square-mm`.
+
+`calib/osmo_action6_4k60_PROVISIONAL.json` is a stopgap fitted from the few
+board views in the 2026-09-29 session. Its error is about 3.4 px, so use it for
+development only.
+
 ## Grouping tags into robots
 
 Each robot carries three tag16h5 tags on its sides and one tag25h9 tag
