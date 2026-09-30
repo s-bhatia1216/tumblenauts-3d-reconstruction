@@ -203,9 +203,11 @@ def main():
             done += 1
             if done % 25 == 0:
                 print(f"   {done}/{len(todo)} frames")
+                (out_dir / "progress.json").write_text(json.dumps({"frame": done, "total": len(todo), "done": False}))
 
     if writer is not None:
         writer.release()
+    (out_dir / "progress.json").write_text(json.dumps({"frame": len(todo), "total": len(todo), "done": True}))
     print(f"   wrote {out_dir}")
 
 

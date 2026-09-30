@@ -72,6 +72,11 @@ def detect_frame(detectors, gray, min_margin, max_hamming, min_side):
     ]
 
 
+def write_progress(out_dir, frame, total, done=False):
+    """For progress.py: lets a long run be watched without reading logs."""
+    (out_dir / "progress.json").write_text(json.dumps({"frame": frame, "total": total, "done": done}))
+
+
 def draw(frame, dets, names):
     for d in dets:
         pts = d.corners.astype(int)
@@ -127,10 +132,12 @@ def process_video(path, args, names):
                 writer.write(cv2.resize(draw(frame.copy(), dets, names), (w // 2, h // 2)))
             if frames_seen % 200 == 0:
                 fh.flush()  # so partial results are visible during long runs
+                write_progress(out_dir, idx, n)
                 print(f"   frame {idx}/{n}  ({frames_seen / (time.time() - t0):.1f} fps processed)")
 
     if writer is not None:
         writer.release()
+    write_progress(out_dir, n, n, done=True)
 
     summary = {
         "video": str(path), "width": w, "height": h, "fps": round(fps, 2),

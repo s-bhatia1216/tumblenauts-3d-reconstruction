@@ -86,6 +86,15 @@ underside. Things to know:
 - Decoding uses VideoToolbox hardware decode through ffmpeg, about 8x faster
   than OpenCV on the 10-bit HEVC files. Detection runs at about 10–20 fps on 4K.
 
+### Watching long runs
+
+`detect_tags.py` and `segment_robots.py` write `progress.json` as they run. To
+watch one or more jobs live, with a progress bar, measured rate and ETA:
+
+```bash
+python progress.py output/2026-09-29_*
+```
+
 ## 2. Segment robots
 
 ```bash
