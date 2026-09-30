@@ -126,6 +126,7 @@ def process_video(path, args, names):
             if writer is not None:
                 writer.write(cv2.resize(draw(frame.copy(), dets, names), (w // 2, h // 2)))
             if frames_seen % 200 == 0:
+                fh.flush()  # so partial results are visible during long runs
                 print(f"   frame {idx}/{n}  ({frames_seen / (time.time() - t0):.1f} fps processed)")
 
     if writer is not None:
