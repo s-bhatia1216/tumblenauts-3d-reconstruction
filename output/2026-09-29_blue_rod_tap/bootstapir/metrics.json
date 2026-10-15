@@ -1,0 +1,41 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/tumblenauts/new calib videos/synced/2026-09-29_blue_rod.MP4",
+  "robot": "Robot 7",
+  "model": "bootstapir",
+  "window_frames": [
+    17283,
+    18180
+  ],
+  "fps": 59.94,
+  "crop": {
+    "x0": 24,
+    "y0": 0,
+    "size_px": 1611,
+    "resized_to": 512
+  },
+  "seed_tag": "tag16h5:7",
+  "n_points": 9,
+  "median_tag_side_px": 25.5,
+  "tracking_seconds": 63.9,
+  "tracking_fps": 14.03,
+  "tag_point_error_px": {
+    "n_frames": 787,
+    "median": 10.593850780952918,
+    "p90": 14.380727220010652,
+    "within_0.5_tag_side_pct": 72.29987293519696,
+    "within_1_tag_side_pct": 100.0
+  },
+  "tag_point_predicted_visible_when_tag_read_pct": 100.0,
+  "frames_without_tag": 110,
+  "frames_without_tag_but_tracked_pct": 100.0,
+  "frames_with_velocity_pct": {
+    "tap": 100.0,
+    "tags": 87.5139353400223
+  },
+  "velocity_vs_tag": {
+    "n_frames": 785,
+    "speed_corr": 0.9934186260675711,
+    "vector_rmse_px_s": 14.559034807637422,
+    "median_tag_speed_px_s": 247.3247028635411
+  }
+}
