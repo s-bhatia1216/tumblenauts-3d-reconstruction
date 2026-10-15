@@ -1,0 +1,59 @@
+{
+  "reference": "blue_rod",
+  "fps": "60000/1001",
+  "start_ref_s": 0.0,
+  "end_ref_s": 467.64862060546875,
+  "n_frames": 28029,
+  "cameras": {
+    "black_floor": {
+      "offset_s": -209.6620372354886,
+      "drift": 3.5336143092105263e-06,
+      "ref_time_anchor": 233.82431030273438,
+      "residual_rms_ms": 0.9681591436972483,
+      "windows_used": 22,
+      "fps": 119.88,
+      "duration_s": 677.3106439773106,
+      "source": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_black_floor.MP4"
+    },
+    "blue_floor": {
+      "offset_s": -95.60795161944421,
+      "drift": -2.2734054411300503e-07,
+      "ref_time_anchor": 233.82431030273438,
+      "residual_rms_ms": 0.1559171358885119,
+      "windows_used": 21,
+      "fps": 119.88,
+      "duration_s": 578.9873206539874,
+      "source": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_blue_floor.MP4"
+    },
+    "blue_rod": {
+      "offset_s": 0.0,
+      "drift": 0.0,
+      "ref_time_anchor": 233.82431030273438,
+      "residual_rms_ms": 0.0,
+      "windows_used": 23,
+      "fps": 119.88,
+      "duration_s": 472.655989322656,
+      "source": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_blue_rod.MP4"
+    },
+    "pink_rod": {
+      "offset_s": -38.19024581930093,
+      "drift": 1.7847333635602679e-06,
+      "ref_time_anchor": 233.82431030273438,
+      "residual_rms_ms": 0.12182443481038091,
+      "windows_used": 23,
+      "fps": 119.88,
+      "duration_s": 515.0316983650317,
+      "source": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_pink_rod.MP4"
+    },
+    "pink_floor": {
+      "offset_s": -125.74760980285716,
+      "drift": 7.865542457217261e-06,
+      "ref_time_anchor": 233.82431030273438,
+      "residual_rms_ms": 0.23402606134242185,
+      "windows_used": 23,
+      "fps": 119.88,
+      "duration_s": 615.9576242909576,
+      "source": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_pink_floor.MP4"
+    }
+  }
+}
