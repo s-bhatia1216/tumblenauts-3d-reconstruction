@@ -1,0 +1,311 @@
+{
+  "Robot A (tags 0-2)": {
+    "segments": 11,
+    "segments_rejected": 0,
+    "period_s_median": 2.3866651919909443,
+    "period_s_std": 0.00846877299192037,
+    "omega0_rad_s": 2.6326211687606604,
+    "zeta_median": 0.001657148050489307,
+    "zeta_std": 0.002401880732761946,
+    "string_m": 1.118,
+    "predicted_period_s": 2.172673016748625,
+    "implied_pendulum_length_m": 1.415442622505173,
+    "decay_time_constant_s": 229.21884541249517,
+    "fits": [
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag25h9:3",
+        "seconds": 90.5,
+        "period_s": 2.3913722221217335,
+        "zeta": 0.004796411794325542,
+        "fit_rel_rmse": 0.12622874462497433
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag25h9:3",
+        "seconds": 15.6,
+        "period_s": 2.376478483270571,
+        "zeta": 0.0010215747319878086,
+        "fit_rel_rmse": 0.059481655833636515
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:0",
+        "seconds": 32.7,
+        "period_s": 2.3947121365900927,
+        "zeta": 1.3737136516059537e-22,
+        "fit_rel_rmse": 0.07847122335976031
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:0",
+        "seconds": 10.4,
+        "period_s": 2.3693538611207843,
+        "zeta": 0.0012787862987171453,
+        "fit_rel_rmse": 0.07602791497089954
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:2",
+        "seconds": 11.8,
+        "period_s": 2.3921233014990935,
+        "zeta": 1.968622168252778e-39,
+        "fit_rel_rmse": 0.09986583238338724
+      },
+      {
+        "camera": "2026-09-29_blue_rod",
+        "tag": "tag16h5:0",
+        "seconds": 11.7,
+        "period_s": 2.3850069098242064,
+        "zeta": 0.004913484265887496,
+        "fit_rel_rmse": 0.02134540100705622
+      },
+      {
+        "camera": "2026-09-29_blue_rod",
+        "tag": "tag16h5:0",
+        "seconds": 27.3,
+        "period_s": 2.387404010224133,
+        "zeta": 0.001657148050489307,
+        "fit_rel_rmse": 0.03780748599979675
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag16h5:1",
+        "seconds": 24.3,
+        "period_s": 2.3707763162011632,
+        "zeta": 0.00043308550526457176,
+        "fit_rel_rmse": 0.0823396331996438
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag25h9:3",
+        "seconds": 12.8,
+        "period_s": 2.3763414516802017,
+        "zeta": 0.006991031488561296,
+        "fit_rel_rmse": 0.03082148034900634
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag25h9:3",
+        "seconds": 18.4,
+        "period_s": 2.3895786741128004,
+        "zeta": 0.005721191015129776,
+        "fit_rel_rmse": 0.02657006784273491
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag25h9:3",
+        "seconds": 9.4,
+        "period_s": 2.3866651919909443,
+        "zeta": 0.003721891908092809,
+        "fit_rel_rmse": 0.028822859855954848
+      }
+    ]
+  },
+  "Robot B (tags 3-5)": {
+    "segments": 16,
+    "segments_rejected": 0,
+    "period_s_median": 2.156235923016329,
+    "period_s_std": 0.0024283606590112116,
+    "omega0_rad_s": 2.913960035685763,
+    "zeta_median": 0.001831170509947325,
+    "zeta_std": 0.0013579177887612728,
+    "string_m": 0.965,
+    "predicted_period_s": 2.0260280348520805,
+    "implied_pendulum_length_m": 1.1553187586333862,
+    "decay_time_constant_s": 187.40778303066705,
+    "fits": [
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:5",
+        "seconds": 16.4,
+        "period_s": 2.157851304120045,
+        "zeta": 0.002055585625419602,
+        "fit_rel_rmse": 0.039321990480951294
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:5",
+        "seconds": 20.6,
+        "period_s": 2.1567528954549364,
+        "zeta": 0.0015010273481425554,
+        "fit_rel_rmse": 0.03833770302602219
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:5",
+        "seconds": 18.6,
+        "period_s": 2.156096710106712,
+        "zeta": 0.0020930611307851937,
+        "fit_rel_rmse": 0.024429582380732926
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:5",
+        "seconds": 23.3,
+        "period_s": 2.1567883636841962,
+        "zeta": 0.0017959436239309878,
+        "fit_rel_rmse": 0.0320872616959708
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:5",
+        "seconds": 25.5,
+        "period_s": 2.155554118887057,
+        "zeta": 0.0016926627378381037,
+        "fit_rel_rmse": 0.027501352988813777
+      },
+      {
+        "camera": "2026-09-29_black_floor",
+        "tag": "tag16h5:5",
+        "seconds": 25.0,
+        "period_s": 2.156355157705269,
+        "zeta": 0.0018984875724197357,
+        "fit_rel_rmse": 0.026476488531325372
+      },
+      {
+        "camera": "2026-09-29_blue_floor",
+        "tag": "tag16h5:3",
+        "seconds": 9.7,
+        "period_s": 2.159620948863295,
+        "zeta": 0.0026274333504910296,
+        "fit_rel_rmse": 0.03233847922932847
+      },
+      {
+        "camera": "2026-09-29_blue_floor",
+        "tag": "tag16h5:3",
+        "seconds": 9.7,
+        "period_s": 2.1597147385354547,
+        "zeta": 0.00034465035476491536,
+        "fit_rel_rmse": 0.032624838845414984
+      },
+      {
+        "camera": "2026-09-29_blue_floor",
+        "tag": "tag16h5:3",
+        "seconds": 8.3,
+        "period_s": 2.153456131276931,
+        "zeta": 4.0938426756281776e-24,
+        "fit_rel_rmse": 0.019914854133141882
+      },
+      {
+        "camera": "2026-09-29_blue_floor",
+        "tag": "tag16h5:3",
+        "seconds": 8.1,
+        "period_s": 2.1519724079101565,
+        "zeta": 0.0018259981789445251,
+        "fit_rel_rmse": 0.014780593617328216
+      },
+      {
+        "camera": "2026-09-29_blue_floor",
+        "tag": "tag16h5:3",
+        "seconds": 9.9,
+        "period_s": 2.1568546927478502,
+        "zeta": 0.0028375466611410705,
+        "fit_rel_rmse": 0.02111218613932896
+      },
+      {
+        "camera": "2026-09-29_pink_rod",
+        "tag": "tag16h5:4",
+        "seconds": 32.5,
+        "period_s": 2.155999859893309,
+        "zeta": 0.0012513792253297576,
+        "fit_rel_rmse": 0.013493677370157803
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag16h5:5",
+        "seconds": 11.2,
+        "period_s": 2.1499478557097054,
+        "zeta": 0.005353698066615661,
+        "fit_rel_rmse": 0.09374175809657011
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag16h5:5",
+        "seconds": 29.7,
+        "period_s": 2.157468305255512,
+        "zeta": 4.703549158786935e-40,
+        "fit_rel_rmse": 0.11142635832537098
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag16h5:5",
+        "seconds": 53.6,
+        "period_s": 2.15548112853925,
+        "zeta": 0.004327088493597045,
+        "fit_rel_rmse": 0.2664244267686119
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag16h5:5",
+        "seconds": 91.8,
+        "period_s": 2.1561166883273883,
+        "zeta": 0.001836342840950125,
+        "fit_rel_rmse": 0.15965751973656211
+      }
+    ]
+  },
+  "Robot 7": {
+    "segments": 6,
+    "segments_rejected": 0,
+    "period_s_median": 1.9114296005741431,
+    "period_s_std": 0.0030230235179960385,
+    "omega0_rad_s": 3.287165431199916,
+    "zeta_median": 0.0026053180305393242,
+    "zeta_std": 0.0007559902546326261,
+    "string_m": 0.737,
+    "predicted_period_s": 1.7852866418999185,
+    "implied_pendulum_length_m": 0.9078746404248884,
+    "decay_time_constant_s": 116.76634704000689,
+    "fits": [
+      {
+        "camera": "2026-09-29_blue_floor",
+        "tag": "tag16h5:8",
+        "seconds": 233.6,
+        "period_s": 1.9107811076696002,
+        "zeta": 0.002577010049218882,
+        "fit_rel_rmse": 0.038723643412595765
+      },
+      {
+        "camera": "2026-09-29_pink_rod",
+        "tag": "tag25h9:6",
+        "seconds": 8.1,
+        "period_s": 1.9178384280212077,
+        "zeta": 0.0026184298683503515,
+        "fit_rel_rmse": 0.0453564190123425
+      },
+      {
+        "camera": "2026-09-29_pink_rod",
+        "tag": "tag16h5:7",
+        "seconds": 10.3,
+        "period_s": 1.912078093478686,
+        "zeta": 0.002624949615601227,
+        "fit_rel_rmse": 0.0119368469375272
+      },
+      {
+        "camera": "2026-09-29_pink_rod",
+        "tag": "tag16h5:7",
+        "seconds": 22.0,
+        "period_s": 1.910596659513925,
+        "zeta": 0.0025499340004842856,
+        "fit_rel_rmse": 0.02165473691581037
+      },
+      {
+        "camera": "2026-09-29_pink_rod",
+        "tag": "tag16h5:7",
+        "seconds": 132.4,
+        "period_s": 1.9088239738373802,
+        "zeta": 0.002592206192728297,
+        "fit_rel_rmse": 0.025040221582359218
+      },
+      {
+        "camera": "2026-09-29_pink_floor",
+        "tag": "tag16h5:8",
+        "seconds": 11.1,
+        "period_s": 1.914962892973001,
+        "zeta": 0.004619923129558836,
+        "fit_rel_rmse": 0.07148962385868934
+      }
+    ]
+  }
+}
