@@ -1,0 +1,84 @@
+{
+  "description": "Measured camera layout for the 2026-10-15 arena session (same layout planned for the ZeroG flight). Tape-measured positions; orientations not measured.",
+  "world_frame": {
+    "origin": "arena corner at the Tumblenauts sign",
+    "x": "along the wall with the pink and black floor cameras (m)",
+    "y": "across the arena, away from that wall (m)",
+    "z": "up from the ground (m)",
+    "arena_size_m": [
+      2.0,
+      2.0
+    ],
+    "mattress_top_z_m": 0.483,
+    "rod_z_m": 1.6
+  },
+  "cameras": {
+    "pink_floor": {
+      "position_m": [
+        0.406,
+        0.0,
+        null
+      ],
+      "facing": "+y",
+      "mount": "floor",
+      "measured": "x = 16 in from origin; height variable, roughly just above the mattress top (0.483 m), solved for in calibration"
+    },
+    "black_floor": {
+      "position_m": [
+        1.448,
+        0.0,
+        null
+      ],
+      "facing": "+y",
+      "mount": "floor",
+      "measured": "x = 57 in from origin; height variable, roughly just above the mattress top (0.483 m), solved for in calibration"
+    },
+    "blue_floor": {
+      "position_m": [
+        0.984,
+        2.0,
+        null
+      ],
+      "facing": "-y",
+      "mount": "floor",
+      "measured": "40 in from the rod-side corner; height variable, roughly just above the mattress top (0.483 m), solved for in calibration"
+    },
+    "blue_rod": {
+      "position_m": [
+        2.0,
+        0.635,
+        1.753
+      ],
+      "facing": "-x, tilted down",
+      "mount": "rod",
+      "measured": "25 in from corner, 69 in above ground"
+    },
+    "pink_rod": {
+      "position_m": [
+        2.0,
+        1.365,
+        1.753
+      ],
+      "facing": "-x, tilted down",
+      "mount": "rod",
+      "measured": "25 in from far corner, 69 in above ground"
+    }
+  },
+  "mode": "3840x2160, 119.88 fps, 16:9",
+  "robots": {
+    "enclosure_diameter_m": 0.0902,
+    "enclosure_height_m": 0.111,
+    "tag16h5_size_m": 0.0384,
+    "tag25h9_size_m": 0.0592,
+    "string_length_m": {
+      "Robot B (pink/yellow)": 0.965,
+      "Robot 7 (orange/red)": 0.737,
+      "Robot A (black/white)": 1.118
+    },
+    "tag_sizes_measured": "straight across (calipers); side-tag width is the chord across the curved enclosure"
+  },
+  "unknowns": [
+    "floor camera heights (variable, ~0.5-0.6 m; solved for)",
+    "camera yaw/tilt (solved for)"
+  ]
+}
