@@ -5,7 +5,9 @@ Usage:
     python calibrate_cameras.py VIDEO --name X --start 190 --end 205     # only part of a video
 
 Steps:
-1. Detects the board every --step frames (hardware decode, full resolution).
+1. Finds where the board is in view with a fast keyframe pass (about 1 frame
+   per second), then detects it at full resolution every
+   --step frames inside those stretches (or only in --start/--end, if given).
 2. Picks a varied subset of views: at most one per (position in frame, board
    size, board tilt) bucket, preferring views with more corners.
 3. Fits two lens models, OpenCV "rational" (pinhole + k1..k6) and "fisheye"
@@ -29,10 +31,14 @@ Capture checklist (per camera, same resolution/fps/FOV/dewarp as the session):
 
 import argparse
 import json
+import re
+import subprocess
+import threading
 from pathlib import Path
 
 import cv2
 import numpy as np
+from tqdm import tqdm
 
 import video_io
 
@@ -46,21 +52,61 @@ def make_board(squares, ratio, legacy):
     return board
 
 
-def scan(path, board, step, start, end, min_corners):
+def locate(path, board, min_markers=4, pad_s=1.0, merge_s=2.0):
+    """Fast pass: decode keyframes only (~1 per second, full resolution so a
+    distant board is still found) and return (start_s, end_s) windows where
+    board markers are visible."""
+    sw, sh, _, _ = video_io.probe(path)
+    cmd = [video_io.FFMPEG, "-hide_banner", "-skip_frame", "nokey", "-i", str(path),
+           "-vf", "showinfo", "-fps_mode", "passthrough",
+           "-f", "rawvideo", "-pix_fmt", "gray", "-"]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    times = []
+    reader = threading.Thread(target=lambda: times.extend(
+        float(m.group(1)) for line in proc.stderr
+        if (m := re.search(rb"pts_time:([\d.]+)", line))), daemon=True)
+    reader.start()
+    detector = cv2.aruco.ArucoDetector(board.getDictionary(), cv2.aruco.DetectorParameters())
+    counts = []
+    duration = video_io.probe(path)[3] / video_io.probe(path)[2]
+    with tqdm(total=int(duration), desc="   locate board", unit="s") as bar:
+        while True:
+            buf = proc.stdout.read(sw * sh)
+            if len(buf) < sw * sh:
+                break
+            _, ids, _ = detector.detectMarkers(np.frombuffer(buf, np.uint8).reshape(sh, sw))
+            counts.append(0 if ids is None else len(ids))
+            bar.update(1)
+    proc.wait()
+    reader.join(timeout=5)
+    hits = [t for t, c in zip(times, counts) if c >= min_markers]
+    windows = []
+    for t in hits:
+        if windows and t - windows[-1][1] <= merge_s:
+            windows[-1][1] = t
+        else:
+            windows.append([t, t])
+    return [(max(a - pad_s, 0), b + pad_s) for a, b in windows]
+
+
+def scan(path, board, step, windows, min_corners):
+    """Full-resolution ChArUco detection every `step` frames inside each window."""
     detector = cv2.aruco.CharucoDetector(board)
-    _, _, fps, n = video_io.probe(path)
-    first, last = int((start or 0) * fps), int(end * fps) if end else n
+    _, _, fps, _ = video_io.probe(path)
+    spans = [(int(a * fps), int(b * fps)) for a, b in windows]
     views = []
-    for idx, gray in video_io.frames(path, start_frame=first):
-        if idx % step:
-            continue
-        if idx > last:
-            break
-        corners, ids, _, _ = detector.detectBoard(gray)
-        if ids is not None and len(ids) >= min_corners:
-            views.append((idx, ids.ravel().copy(), corners.reshape(-1, 2).copy()))
-        if idx % (step * 200) == 0:
-            print(f"   frame {idx}/{last}: {len(views)} board views so far")
+    with tqdm(total=sum((b - a) // step + 1 for a, b in spans), desc="   detect board", unit="fr") as bar:
+        for first, last in spans:
+            for idx, gray in video_io.frames(path, start_frame=first):
+                if idx > last:
+                    break
+                if (idx - first) % step:
+                    continue
+                corners, ids, _, _ = detector.detectBoard(gray)
+                if ids is not None and len(ids) >= min_corners:
+                    views.append((idx, ids.ravel().copy(), corners.reshape(-1, 2).copy()))
+                bar.update(1)
+                bar.set_postfix(views=len(views))
     return views
 
 
@@ -161,7 +207,16 @@ def main():
     w, h, fps, _ = video_io.probe(args.video)
     size = (w, h)
     print(f"{args.name}: scanning {Path(args.video).name} ({w}x{h} @ {fps:.2f})")
-    views = scan(args.video, board, args.step, args.start, args.end, args.min_corners)
+    if args.start is not None or args.end is not None:
+        windows = [(args.start or 0, args.end or 1e9)]
+    else:
+        windows = locate(args.video, board)
+        print(f"   board visible in {len(windows)} stretch(es), "
+              f"{sum(b - a for a, b in windows):.0f} s total: "
+              + ", ".join(f"{a:.0f}-{b:.0f}s" for a, b in windows))
+    if not windows:
+        raise SystemExit("no board found in the video")
+    views = scan(args.video, board, args.step, windows, args.min_corners)
     if len(views) < 8:
         raise SystemExit(f"only {len(views)} board views found - need a proper calibration capture")
     chosen = select_views(views, board, size, args.max_views)
