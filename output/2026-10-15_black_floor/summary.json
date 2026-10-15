@@ -1,0 +1,33 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_black_floor.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 119.88,
+  "frames_processed": 6766,
+  "frames_with_any_tag": 6441,
+  "pct_frames_with_tag": 95.2,
+  "detections_per_tag": {
+    "tag16h5:0": 212,
+    "tag16h5:1": 19,
+    "tag16h5:10": 2,
+    "tag16h5:11": 1,
+    "tag16h5:14": 4,
+    "tag16h5:15": 1,
+    "tag16h5:16": 2,
+    "tag16h5:19": 1,
+    "tag16h5:2": 5786,
+    "tag16h5:20": 14,
+    "tag16h5:24": 2,
+    "tag16h5:25": 4,
+    "tag16h5:27": 6,
+    "tag16h5:3": 17,
+    "tag16h5:4": 179,
+    "tag16h5:5": 5844,
+    "tag16h5:6": 3,
+    "tag16h5:8": 128,
+    "tag16h5:9": 1,
+    "tag25h9:3": 54,
+    "tag25h9:4": 491,
+    "tag25h9:6": 8
+  }
+}

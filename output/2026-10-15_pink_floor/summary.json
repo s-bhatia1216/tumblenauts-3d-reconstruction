@@ -1,0 +1,33 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_pink_floor.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 119.88,
+  "frames_processed": 6154,
+  "frames_with_any_tag": 6026,
+  "pct_frames_with_tag": 97.9,
+  "detections_per_tag": {
+    "tag16h5:0": 118,
+    "tag16h5:10": 1,
+    "tag16h5:11": 3,
+    "tag16h5:14": 2,
+    "tag16h5:15": 1,
+    "tag16h5:16": 1,
+    "tag16h5:18": 2,
+    "tag16h5:2": 4880,
+    "tag16h5:20": 17,
+    "tag16h5:23": 1,
+    "tag16h5:24": 2,
+    "tag16h5:25": 4,
+    "tag16h5:27": 2,
+    "tag16h5:28": 1,
+    "tag16h5:3": 83,
+    "tag16h5:4": 31,
+    "tag16h5:5": 5705,
+    "tag16h5:6": 15,
+    "tag16h5:8": 931,
+    "tag25h9:3": 939,
+    "tag25h9:4": 103,
+    "tag25h9:6": 4
+  }
+}
