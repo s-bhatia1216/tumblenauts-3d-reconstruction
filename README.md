@@ -172,6 +172,52 @@ high. Aim for a held-out error under 0.5 px.
 board views in the 2026-09-29 session. Its error is about 3.4 px, so use it for
 development only.
 
+## Motion model and simulator
+
+These need no camera calibration: swing period, damping and blind-spot
+durations are all measured in seconds.
+
+- `motion/fit_pendulum.py` fits a damped swing to each robot's tag track in
+  every camera:
+
+  | Robot | Period, 09/29 | Period, 10/15 | Damping ζ |
+  |---|---|---|---|
+  | A | 2.387 s | 2.386 s | about 0.002 |
+  | B | 2.156 s | 2.150 s | about 0.002 |
+  | 7 | 1.911 s | 1.913 s | about 0.003 |
+
+  All three swing 7–10% slower than their measured string lengths predict.
+  They behave like pendulums 0.17–0.30 m longer than the string. Check for a
+  hook or loop that wasn't included in the measurement.
+- `motion/blind_spots.py` measures how long each robot goes unseen by all five
+  synced cameras (09/29):
+
+  | Robot | Seen | Median gap | 99th percentile | Longest |
+  |---|---|---|---|---|
+  | A | 81% | 0.03 s | 0.86 s | 1.70 s |
+  | B | 85% | 0.07 s | 0.80 s | 1.40 s |
+  | 7 | 88% | 0.03 s | 0.68 s | 1.10 s |
+
+- `sim/tumblesim.py` is a run-and-tumble swarm simulator.
+  - Two regimes: microgravity (3D, quadratic drag) and arena (the measured
+    pendulum swing).
+  - Net walls bounce a robot back in an uncertain direction.
+  - Close approaches (within d_min) and contacts are recorded once per event.
+  - The sensor model samples the measured blind spots and adds Gaussian
+    tracking error.
+  - A `policy(sim, state)` hook returns `thrust_allowed` and `force_tumble`
+    for each robot. That is where a safety filter plugs in.
+- `sim/demo.py` runs the no-filter baseline (20 episodes × 120 s, 3 robots):
+
+  | Regime | Episodes with a close approach | Contacts per episode | Peak speed |
+  |---|---|---|---|
+  | Microgravity | 35% | 0.3 | 0.51 m/s |
+  | Arena | 5% | 0.1 | 0.49 m/s |
+
+Parameters marked PLACEHOLDER in `sim/tumblesim.py` are not measured yet:
+thrust, mass, drag, run and tumble durations, restitution, tracking error and
+hang heights. Replace them with Sneha's numbers or fits from the flight.
+
 ## Grouping tags into robots
 
 Each robot carries three tag16h5 tags on its sides and one tag25h9 tag
