@@ -1,0 +1,21 @@
+{
+  "source": "fit to Ramshanker et al. ANTS 2026 Fig. 4C (100 s mean displacement vs run resistance)",
+  "assumptions": "fixed tumble and run-phase durations per step; v = 0.82 m/s while firing, stationary otherwise",
+  "tumble_s": 23.0,
+  "run_phase_s": 15.0,
+  "chi2": 2.7688879216446196,
+  "check_cm": {
+    "0.9": {
+      "model": 239.7122067882989,
+      "paper": 206.99999999999997
+    },
+    "0.5": {
+      "model": 1047.732228551998,
+      "paper": 1011.9999999999999
+    },
+    "0.1": {
+      "model": 1549.2525032505216,
+      "paper": 1444.0
+    }
+  }
+}
