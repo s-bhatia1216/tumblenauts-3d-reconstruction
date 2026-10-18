@@ -1,0 +1,98 @@
+{
+  "aggressive": {
+    "coast_strict": {
+      "episodes": 50,
+      "entries_per_ep": 0.2,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 10,
+      "episodes_with_entry": 0.2,
+      "contacts_per_ep": 0.14,
+      "closest_m": 0.09023040495186568,
+      "thrust_denied": 0.5279549926017364,
+      "coverage": 0.11522,
+      "odd_exits_per_ep": 0.1,
+      "no_safe_action": 53455.0
+    },
+    "reach_strict": {
+      "episodes": 50,
+      "entries_per_ep": 0.08,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 4,
+      "episodes_with_entry": 0.08,
+      "contacts_per_ep": 0.06,
+      "closest_m": 0.09020032032978974,
+      "thrust_denied": 0.890475030685457,
+      "coverage": 0.05898,
+      "odd_exits_per_ep": 0.1,
+      "no_safe_action": 90070.0
+    }
+  },
+  "dense": {
+    "coast_strict": {
+      "episodes": 50,
+      "entries_per_ep": 0.54,
+      "after_certified_burn": 1,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 26,
+      "episodes_with_entry": 0.36,
+      "contacts_per_ep": 0.44,
+      "closest_m": 0.09020337515371828,
+      "thrust_denied": 0.829371776465051,
+      "coverage": 0.15685999999999997,
+      "odd_exits_per_ep": 0.06,
+      "no_safe_action": 165630.0
+    },
+    "reach_strict": {
+      "episodes": 50,
+      "entries_per_ep": 0.08,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 4,
+      "episodes_with_entry": 0.08,
+      "contacts_per_ep": 0.04,
+      "closest_m": 0.09028022550548512,
+      "thrust_denied": 0.9800443976921577,
+      "coverage": 0.06348,
+      "odd_exits_per_ep": 0.14,
+      "no_safe_action": 199984.0
+    }
+  },
+  "adversarial": {
+    "coast_strict": {
+      "episodes": 50,
+      "entries_per_ep": 1.38,
+      "after_certified_burn": 2,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 67,
+      "episodes_with_entry": 0.72,
+      "contacts_per_ep": 1.12,
+      "closest_m": 0.09019999999999487,
+      "thrust_denied": 0.9174766651087047,
+      "coverage": 0.11188000000000001,
+      "odd_exits_per_ep": 0.14,
+      "no_safe_action": 91747.0
+    },
+    "reach_strict": {
+      "episodes": 50,
+      "entries_per_ep": 1.28,
+      "after_certified_burn": 4,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 60,
+      "episodes_with_entry": 0.8,
+      "contacts_per_ep": 1.24,
+      "closest_m": 0.09019999999999978,
+      "thrust_denied": 0.979376935241737,
+      "coverage": 0.0526,
+      "odd_exits_per_ep": 0.08,
+      "no_safe_action": 99130.0
+    }
+  }
+}

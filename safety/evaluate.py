@@ -1,0 +1,168 @@
+"""Monte Carlo evaluation of the safety filters against the no-filter baseline.
+
+Every scenario runs the same seeds for each filter, so results are paired.
+Failure-set entries are counted with TRUE positions (robot centres closer than
+d_min); the filters only ever see the camera estimates.
+
+Scenarios
+  nominal        microgravity, 3 robots, paper operating point (3.06 mN, r = 0.5)
+  aggressive     max thrust 14 mN, r = 0.1 (runs almost always fire)
+  dense          aggressive with 6 robots
+  adversarial    aggressive, and every tumble aims at the nearest robot (falsification)
+  onboard        aggressive, plus assumed onboard cameras filling blind spots
+  out_of_odd     aggressive, camera errors x2 and blind spots x3 (beyond the measured ODD)
+  arena          suspended robots (measured pendulum), aggressive thrust, 0.15 m starting swing
+
+Metrics per scenario and filter
+  entries / episode     failure-set entries (true distance < d_min)
+  episodes with entry   fraction of episodes with at least one entry
+  contacts / episode    physical contacts
+  thrust denied         fraction of thrust requests the filter refused (cost of safety)
+  coverage              fraction of 20 cm voxels visited (inspection performance, as in the paper)
+  odd exits / episode   blind spot longer than T_max
+  no safe action        filter steps where even coasting failed the check
+
+Usage:
+    python safety/evaluate.py --episodes 50 --seconds 180
+    tail -f safety/out/evaluate.log
+"""
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from tqdm import tqdm
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "sim"))
+sys.path.insert(0, str(ROOT / "safety"))
+from tumblesim import Config, Simulator  # noqa: E402
+from common import Bounds  # noqa: E402
+from coast_filter import CoastFilter  # noqa: E402
+
+BLIND = "motion/blind_spots_2026-09-29.json"
+ERR = "tracks/error_model.json"
+
+SCENARIOS = {
+    "nominal": dict(),
+    "aggressive": dict(thrust_n=0.014, run_resistance=0.1),
+    "dense": dict(thrust_n=0.014, run_resistance=0.1, n_robots=6),
+    "adversarial": dict(thrust_n=0.014, run_resistance=0.1, heading_mode="adversarial"),
+    "onboard": dict(thrust_n=0.014, run_resistance=0.1, onboard=True),
+    "out_of_odd": dict(thrust_n=0.014, run_resistance=0.1, error_scale=2.0, blind_scale=3.0),
+    "arena": dict(thrust_n=0.014, run_resistance=0.1, regime="arena"),
+}
+
+
+OVERRIDES = {}
+
+
+def make_filter(name, cfg):
+    if name == "none":
+        return None
+    b = Bounds.from_error_model(ERR, **OVERRIDES)
+    if cfg.error_scale != 1.0:
+        pass  # the filter keeps its ODD assumptions; out-of-ODD runs test what happens when they are wrong
+    if name in ("coast", "coast_strict"):
+        return CoastFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "coast")
+    if name in ("reach", "reach_strict"):
+        from reach_filter import ReachFilter
+        return ReachFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "reach")
+    raise ValueError(name)
+
+
+def coverage(p, box, voxel=0.2):
+    idx = np.floor(p.reshape(-1, 3) / voxel).astype(int)
+    n = np.ceil(np.array(box) / voxel).astype(int)
+    idx = np.clip(idx, 0, n - 1)
+    return len({tuple(x) for x in idx}) / float(np.prod(n))
+
+
+def run_episode(scenario, filt_name, seed, seconds):
+    cfg = Config(blind_spots_json=BLIND, error_model_json=ERR, seed=seed, **SCENARIOS[scenario])
+    filt = make_filter(filt_name, cfg)
+    sim = Simulator(cfg, policy=filt)
+    log = sim.run(seconds, log_every=24)  # 10 Hz log
+    box = cfg.arena_m if cfg.regime == "microgravity" else (cfg.arena_m[0], cfg.arena_m[1], 2.0)
+    near = [e for e in sim.events if e[1] == "near"]
+    horizon = OVERRIDES.get("horizon", Bounds().horizon)
+    if filt is not None:
+        causes = [filt.attribute(e[0], e[2], horizon) for e in near]
+    else:
+        causes = ["thrust" if e[3] <= horizon else "coast_only" for e in near]
+    out = sim.summary() | {"closest_m": float(log["min_dist"].min()),
+                           "coverage": coverage(log["p"], box),
+                           "certified_entries": causes.count("certified"),
+                           "best_effort_entries": causes.count("best_effort"),
+                           "coast_entries": causes.count("coast_only"),
+                           "thrust_entries": causes.count("thrust")}
+    if filt is not None:
+        st = filt.stats
+        out |= {"denied_frac": st["denied"] / max(st["requests"], 1), "odd_exits": st["odd_exits"],
+                "no_safe_action": st["no_safe_action"], "forced": st["forced"]}
+    else:
+        out |= {"denied_frac": 0.0, "odd_exits": 0, "no_safe_action": 0, "forced": 0}
+    return out
+
+
+def summarize(rows):
+    a = lambda k: np.array([r[k] for r in rows], float)  # noqa: E731
+    return {"episodes": len(rows), "entries_per_ep": float(a("d_min_entries").mean()),
+            "after_certified_burn": int(a("certified_entries").sum()),
+            "after_best_effort_burn": int(a("best_effort_entries").sum()),
+            "unfiltered_after_thrust": int(a("thrust_entries").sum()),
+            "coast_only_entries": int(a("coast_entries").sum()),
+            "episodes_with_entry": float((a("d_min_entries") > 0).mean()),
+            "contacts_per_ep": float(a("contacts").mean()), "closest_m": float(a("closest_m").min()),
+            "thrust_denied": float(a("denied_frac").mean()), "coverage": float(a("coverage").mean()),
+            "odd_exits_per_ep": float(a("odd_exits").mean()), "no_safe_action": float(a("no_safe_action").sum())}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--episodes", type=int, default=50)
+    ap.add_argument("--seconds", type=float, default=180)
+    ap.add_argument("--scenarios", nargs="*", default=list(SCENARIOS))
+    ap.add_argument("--filters", nargs="*", default=["none", "coast", "reach"])
+    ap.add_argument("--out", default="safety/out")
+    ap.add_argument("--horizon", type=float)
+    ap.add_argument("--nu", type=float)
+    args = ap.parse_args()
+    if args.horizon:
+        OVERRIDES["horizon"] = args.horizon
+    if args.nu is not None:
+        OVERRIDES["nu"] = args.nu
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    log = open(out / "evaluate.log", "w", buffering=1)
+    results = {}
+    total = len(args.scenarios) * len(args.filters) * args.episodes
+    bar = tqdm(total=total, desc="episodes", unit="ep", file=log, mininterval=2)
+    t0 = time.time()
+    for sc in args.scenarios:
+        results[sc] = {}
+        for fn in args.filters:
+            rows = []
+            for ep in range(args.episodes):
+                rows.append(run_episode(sc, fn, 10_000 + ep, args.seconds))
+                bar.update()
+            results[sc][fn] = summarize(rows)
+            r = results[sc][fn]
+            msg = (f"{sc:12s} {fn:6s} entries/ep {r['entries_per_ep']:.3f} (eps {r['episodes_with_entry']:.0%}; "
+                   f"certified {r['after_certified_burn']}, best-effort {r['after_best_effort_burn']}, "
+                   f"coast-only {r['coast_only_entries']}, unfiltered-thrust {r['unfiltered_after_thrust']}) "
+                   f"contacts/ep {r['contacts_per_ep']:.3f} closest {r['closest_m']:.3f} m "
+                   f"denied {r['thrust_denied']:.0%} coverage {r['coverage']:.1%} odd/ep {r['odd_exits_per_ep']:.2f} "
+                   f"no-safe {r['no_safe_action']:.0f}")
+            print(msg, file=log, flush=True)
+            print(msg, flush=True)
+            (out / "results.json").write_text(json.dumps(results, indent=2))
+    bar.close()
+    print(f"done in {(time.time() - t0) / 60:.1f} min", file=log)
+
+
+if __name__ == "__main__":
+    main()
