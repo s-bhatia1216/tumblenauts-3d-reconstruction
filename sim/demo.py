@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tumblesim import Config, Simulator  # noqa: E402
 
 BLIND = "motion/blind_spots_2026-09-29.json"
+ERR = "tracks/error_model.json"
 
 
 def plot(log, cfg, path, title):
@@ -50,7 +51,7 @@ def main():
     for regime in ("microgravity", "arena"):
         rows = []
         for ep in tqdm(range(args.episodes), desc=f"{regime:12s}", unit="ep"):
-            cfg = Config(regime=regime, blind_spots_json=BLIND, seed=ep)
+            cfg = Config(regime=regime, blind_spots_json=BLIND, error_model_json=ERR, seed=ep)
             sim = Simulator(cfg)
             log = sim.run(args.seconds, log_every=6)
             rows.append(sim.summary() | {"closest_m": float(log["min_dist"].min()),

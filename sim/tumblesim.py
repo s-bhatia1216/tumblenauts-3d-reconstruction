@@ -19,9 +19,12 @@ from measured camera blind spots (motion/blind_spots.py). While seen, the
 estimate is the true position plus Gaussian tracking error; while unseen, the
 last estimate is held and time-since-seen grows.
 
-Parameters marked PLACEHOLDER are not measured yet (run speed, thrust, run and
-tumble durations, mass, restitution). Replace them with Sneha's numbers or
-fits from the ZeroG flight.
+Actuation parameters come from Ramshanker et al., ANTS 2026 (mass, thrust vs
+motor command, terminal speed -> drag) and motion/fit_run_tumble.py (run and
+tumble durations fitted to the paper's Fig. 4C). Parameters still marked
+PLACEHOLDER (restitution, hang heights) await the ZeroG flight footage.
+Sensing comes from tracks/error_model.json: two camera tiers with measured
+robot-robot distance errors, and measured blind spots.
 """
 
 from dataclasses import dataclass, field
@@ -40,15 +43,17 @@ class Config:
     n_robots: int = 3
     arena_m: tuple = (2.0, 2.0, 2.0)        # box size (x, y, z); arena regime uses x, y
     radius_m: float = 0.0451                # measured enclosure diameter 90.2 mm
-    d_min_m: float = 0.0902 + 0.05          # robot-robot failure distance: diameter + margin
+    d_min_m: float = 0.110                  # diameter + 2 cm impact clearance (tracks/error_model.json)
     dt: float = 1 / 240
-    # --- PLACEHOLDER actuation/dynamics (replace with measured values) ---
-    mass_kg: float = 0.2
-    thrust_n: float = 0.01                  # thrust while running
-    drag_coeff: float = 0.03                # quadratic drag, 0.5*rho*Cd*A/m  [1/m]
-    run_mean_s: float = 3.0                 # run durations ~ exponential
-    tumble_mean_s: float = 0.5
-    run_resistance: float = 1.0             # probability the thruster fires during a run
+    # --- actuation (Ramshanker et al. 2026) ---
+    mass_kg: float = 0.16                   # paper: 160 g
+    thrust_n: float = 0.00306               # paper: 0.060 mN per motor unit; 20% power (51/255) = 3.06 mN
+    thrust_max_n: float = 0.014             # paper: up to 14 mN (worst case for safety bounds)
+    drag_coeff: float = 0.0284              # quadratic drag per mass [1/m]: 82 cm/s terminal at 3.06 mN
+    run_s: float = 15.0                     # run phase, fitted to paper Fig. 4C (motion/run_tumble_fit.json)
+    tumble_s: float = 23.0                  # tumble phase (thruster off, heading randomized)
+    run_resistance: float = 0.5             # paper's r: probability the thruster does NOT fire in a run phase
+    # --- contacts (PLACEHOLDER until flight footage) ---
     wall_restitution: float = 0.5
     wall_scatter_deg: float = 60.0          # outgoing direction uncertainty at the net
     robot_restitution: float = 0.5
@@ -57,9 +62,19 @@ class Config:
     pendulum_zeta: tuple = (0.002, 0.002, 0.003)
     hang_height_m: tuple = (1.0, 1.0, 1.0)  # PLACEHOLDER until 3D tracks exist
     initial_swing_m: float = 0.15           # max starting displacement from rest (hand push); PLACEHOLDER
-    # --- sensing ---
-    tracking_sigma_m: float = 0.02          # per-axis tracking error (PLACEHOLDER until calibration)
-    blind_spots_json: str = ""              # measured blind spots; empty = always seen
+    # --- sensing (tracks/error_model.json) ---
+    error_model_json: str = ""              # tiers, error samples, trusted fractions; empty = perfect sensing
+    blind_spots_json: str = ""              # measured blind spots (any camera); empty = always seen
+    error_scale: float = 1.0                # multiply measured errors (out-of-ODD stress tests)
+    blind_scale: float = 1.0                # multiply blind-spot durations (out-of-ODD stress tests)
+    # --- onboard cameras (ASSUMED: OV2640 looking along the thrust axis; no onboard footage yet) ---
+    camera_fps: float = 59.94               # fixes arrive only on camera frames
+    onboard: bool = False
+    onboard_fov_deg: float = 66.0
+    onboard_range_m: float = 1.0
+    onboard_rel_sigma: float = 0.05         # relative-position error as a fraction of range
+    # --- falsification ---
+    heading_mode: str = "uniform"           # "uniform" (paper) or "adversarial" (aim at nearest robot)
     seed: int = 0
 
 
@@ -77,27 +92,52 @@ class State:
     since_seen: np.ndarray   # (N,) seconds since last camera fix
     seen: np.ndarray         # (N,) bool, seen this step
     vis_left: np.ndarray     # (N,) seconds left in the current seen/unseen interval
+    tier: list = None        # (N,) camera tier of the current seen interval
 
 
 class SensorModel:
-    """Alternating seen / unseen intervals drawn from measured blind spots."""
+    """Measured sensing: seen / unseen intervals from blind spots, and per-interval
+    camera tier (trusted or low-trust) with that tier's measured error samples."""
 
     def __init__(self, cfg, rng):
-        self.rng = rng
-        self.gaps, self.runs = [], []
+        self.rng, self.cfg = rng, cfg
+        self.gaps, self.runs, self.p_trusted = [], [], []
+        self.err = {"trusted": np.zeros(1), "low_trust": np.zeros(1)}
         if cfg.blind_spots_json:
             data = json.loads(Path(cfg.blind_spots_json).read_text())["robots"]
             robots = list(data.values())
             for i in range(cfg.n_robots):
                 r = robots[i % len(robots)]
-                self.gaps.append(np.array(r["blind_spot_s"]["samples"]))
+                self.gaps.append(np.array(r["blind_spot_s"]["samples"]) * cfg.blind_scale)
                 self.runs.append(np.array(r["visible_run_s"]["samples"]))
+        if cfg.error_model_json:
+            em = json.loads(Path(cfg.error_model_json).read_text())
+            self.err = {k: np.array(v) * cfg.error_scale for k, v in em["error_samples_m"].items()}
+            self.e_pair = {k: v * cfg.error_scale for k, v in em["failure_set"]["e_pair_m"].items()}
+            any_ = list(em["blind_spots"]["any_camera"]["robots"].values())
+            tru = list(em["blind_spots"]["trusted_only"]["robots"].values())
+            for i in range(cfg.n_robots):
+                j = i % len(any_)
+                self.p_trusted.append(min(1.0, tru[j]["seen_fraction"] / any_[j]["seen_fraction"]))
+        else:
+            self.e_pair = {"trusted": 0.0, "low_trust": 0.0}
 
     def draw(self, i, seen):
         if not self.gaps:
             return np.inf
         pool = self.runs[i] if seen else self.gaps[i]
         return float(self.rng.choice(pool))
+
+    def draw_tier(self, i):
+        if not self.p_trusted:
+            return "trusted"
+        return "trusted" if self.rng.random() < self.p_trusted[i] else "low_trust"
+
+    def noise(self, tier):
+        """Position error vector whose robot-robot distance error matches the measured samples."""
+        mag = abs(float(self.rng.choice(self.err[tier]))) / np.sqrt(2)
+        u = self.rng.normal(size=3)
+        return mag * u / np.linalg.norm(u)
 
 
 def random_unit(rng, n):
@@ -106,7 +146,7 @@ def random_unit(rng, n):
 
 
 class Simulator:
-    def __init__(self, cfg: Config, policy=None):
+    def __init__(self, cfg: Config, policy=None):  # policy(sim, state) -> dict(thrust_allowed, force_thrust, force_tumble)
         self.cfg = cfg
         self.rng = np.random.default_rng(cfg.seed)
         self.sensor = SensorModel(cfg, self.rng)
@@ -119,6 +159,8 @@ class Simulator:
         self.events = []  # (t, kind, detail)
         self.inside = set()   # robot pairs currently closer than d_min
         self.touching = set()  # robot pairs currently in contact
+        self.last_thrusting = np.zeros(cfg.n_robots, bool)
+        self.last_thrust_t = np.full(cfg.n_robots, -np.inf)
         self.state = self._initial_state()
 
     # ------------------------------------------------------------------ setup
@@ -150,10 +192,11 @@ class Simulator:
             heading[:, 2] = 0
             heading /= np.linalg.norm(heading, axis=1, keepdims=True)
         st = State(t=0.0, p=p, v=np.zeros((n, 3)), heading=heading,
-                   mode=np.full(n, RUN), mode_left=rng.exponential(c.run_mean_s, n),
-                   firing=rng.random(n) < c.run_resistance,
+                   mode=np.full(n, RUN), mode_left=rng.uniform(0, c.run_s, n),  # random phase
+                   firing=rng.random(n) > c.run_resistance,
                    p_hat=p.copy(), v_hat=np.zeros((n, 3)), since_seen=np.zeros(n),
-                   seen=np.ones(n, bool), vis_left=np.array([self.sensor.draw(i, True) for i in range(n)]))
+                   seen=np.ones(n, bool), vis_left=np.array([self.sensor.draw(i, True) for i in range(n)]),
+                   tier=[self.sensor.draw_tier(i) for i in range(n)])
         return st
 
     # --------------------------------------------------------------- stepping
@@ -162,24 +205,32 @@ class Simulator:
         cmd = self.policy(self, s) if self.policy else {}
         allowed = cmd.get("thrust_allowed", np.ones(n, bool))
         force_tumble = cmd.get("force_tumble", np.zeros(n, bool))
+        force_thrust = cmd.get("force_thrust", np.zeros(n, bool))  # run resistance 0: fire during a run
 
         # mode transitions
         s.mode_left -= c.dt
         for i in range(n):
             if force_tumble[i] and s.mode[i] != TUMBLE:
-                s.mode[i], s.mode_left[i] = TUMBLE, rng.exponential(c.tumble_mean_s)
+                s.mode[i], s.mode_left[i] = TUMBLE, c.tumble_s
             elif s.mode[i] == RUN and s.mode_left[i] <= 0:
-                s.mode[i], s.mode_left[i] = TUMBLE, rng.exponential(c.tumble_mean_s)
+                s.mode[i], s.mode_left[i] = TUMBLE, c.tumble_s
             elif s.mode[i] in (TUMBLE, COAST) and s.mode_left[i] <= 0:
                 h = random_unit(rng, 1)[0]
+                if c.heading_mode == "adversarial" and n > 1:  # aim at the nearest robot
+                    d = np.linalg.norm(s.p - s.p[i], axis=1)
+                    d[i] = np.inf
+                    tgt = s.p[int(np.argmin(d))] - s.p[i]
+                    h = tgt / (np.linalg.norm(tgt) + 1e-12)
                 if c.regime == "arena":
                     h[2] = 0
                     h /= np.linalg.norm(h)
                 s.heading[i] = h
-                s.mode[i], s.mode_left[i] = RUN, rng.exponential(c.run_mean_s)
-                s.firing[i] = rng.random() < c.run_resistance
+                s.mode[i], s.mode_left[i] = RUN, c.run_s
+                s.firing[i] = rng.random() > c.run_resistance  # paper: run iff u > r
 
-        thrusting = (s.mode == RUN) & s.firing & allowed
+        thrusting = (s.mode == RUN) & (s.firing | force_thrust) & allowed
+        self.last_thrusting = thrusting
+        self.last_thrust_t[thrusting] = s.t
         a = np.where(thrusting[:, None], s.heading * (c.thrust_n / c.mass_kg), 0.0)
         speed = np.linalg.norm(s.v, axis=1, keepdims=True)
         a -= c.drag_coeff * speed * s.v
@@ -232,7 +283,8 @@ class Simulator:
                 dist = np.linalg.norm(d)
                 if dist < c.d_min_m and (i, j) not in self.inside:
                     self.inside.add((i, j))
-                    self.events.append((s.t, "near", (i, j)))  # entered the d_min failure set
+                    since_thrust = s.t - max(self.last_thrust_t[i], self.last_thrust_t[j])
+                    self.events.append((s.t, "near", (i, j), since_thrust))  # entered the d_min failure set
                 elif dist >= c.d_min_m:
                     self.inside.discard((i, j))
                 if dist >= 2 * c.radius_m * 1.05:
@@ -254,12 +306,25 @@ class Simulator:
     def _sense(self):
         c, s, rng = self.cfg, self.state, self.rng
         s.vis_left -= c.dt
+        new_frame = int((s.t + c.dt) * c.camera_fps) != int(s.t * c.camera_fps)
         for i in range(c.n_robots):
             if s.vis_left[i] <= 0:
                 s.seen[i] = not s.seen[i]
                 s.vis_left[i] = self.sensor.draw(i, s.seen[i])
-            if s.seen[i]:
-                meas = s.p[i] + rng.normal(0, c.tracking_sigma_m, 3)
+                if s.seen[i]:
+                    s.tier[i] = self.sensor.draw_tier(i)
+            if not new_frame:
+                s.since_seen[i] += c.dt
+                continue
+            onboard_fix = None
+            if not s.seen[i] and c.onboard:
+                onboard_fix = self._onboard(i)
+            if onboard_fix is not None:
+                meas = onboard_fix
+                s.tier[i] = "onboard"
+            elif s.seen[i]:
+                meas = s.p[i] + self.sensor.noise(s.tier[i])
+            if s.seen[i] or onboard_fix is not None:
                 if s.since_seen[i] < 0.5:  # smoothed velocity from consecutive fixes
                     v_new = (meas - s.p_hat[i]) / max(s.since_seen[i] + c.dt, c.dt)
                     s.v_hat[i] = 0.9 * s.v_hat[i] + 0.1 * v_new
@@ -268,10 +333,24 @@ class Simulator:
             else:
                 s.since_seen[i] += c.dt
 
+    def _onboard(self, i):
+        """Robot i seen by a neighbour's onboard camera (camera along its heading)?"""
+        c, s, rng = self.cfg, self.state, self.rng
+        cos_half = np.cos(np.radians(c.onboard_fov_deg / 2))
+        for k in range(c.n_robots):
+            if k == i or not s.seen[k]:
+                continue
+            d = s.p[i] - s.p[k]
+            r = np.linalg.norm(d)
+            if r <= c.onboard_range_m and d @ s.heading[k] / (r + 1e-12) >= cos_half:
+                rel = d + rng.normal(0, c.onboard_rel_sigma * r, 3)
+                return s.p_hat[k] + rel  # neighbour's own estimate plus the relative fix
+        return None
+
     # ---------------------------------------------------------------- running
     def run(self, seconds, log_every=1):
         n_steps = int(round(seconds / self.cfg.dt))
-        log = {k: [] for k in ("t", "p", "v", "mode", "p_hat", "since_seen", "seen", "min_dist")}
+        log = {k: [] for k in ("t", "p", "v", "mode", "p_hat", "since_seen", "seen", "min_dist", "thrusting")}
         for k in range(n_steps):
             self.step()
             if k % log_every == 0:
@@ -283,6 +362,7 @@ class Simulator:
                 log["p_hat"].append(s.p_hat.copy())
                 log["since_seen"].append(s.since_seen.copy())
                 log["seen"].append(s.seen.copy())
+                log["thrusting"].append(self.last_thrusting.copy())
                 dmin = min((np.linalg.norm(s.p[i] - s.p[j]) for i in range(len(s.p))
                             for j in range(i + 1, len(s.p))), default=np.inf)
                 log["min_dist"].append(dmin)
