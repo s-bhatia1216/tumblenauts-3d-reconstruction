@@ -172,6 +172,34 @@ high. Aim for a held-out error under 0.5 px.
 board views in the 2026-09-29 session. Its error is about 3.4 px, so use it for
 development only.
 
+## Relative 3D tracks and tracking-error bound (Week 1)
+
+The failure set depends on distances between robots, and those can be measured
+in each camera's own 3D frame (tag size + lens model). No camera positions or
+orientations are needed, so no board capture is required.
+
+- `tracks/relative_tracks.py` computes each robot's 3D centre from tag PnP in
+  every camera. It sweeps the focal length and keeps the value where cameras
+  agree best on robot-robot distances. On 09/29 that is **f ≈ 1,270 px**.
+- `tracks/error_model.py` measures the error without ground truth. When two
+  cameras see the same pair at the same instant, their distances must agree,
+  and the per-camera error is the difference divided by √2. Cameras fall into
+  two tiers:
+
+  | Tier | Cameras | Median | 95th pct | 99th pct |
+  |---|---|---|---|---|
+  | Trusted | blue_floor, blue_rod, pink_rod | 0.9 cm | 13.6 cm | 31 cm |
+  | Low-trust | black_floor, pink_floor | 11.5 cm | 45 cm | 73 cm |
+
+  The low-trust cameras see robots near their strongly distorted frame edges.
+- Output: `tracks/error_model.json`, and the fused relative track
+  `tracks/2026-09-29_pair_distances.csv` (44,512 pair-frames, each with its tier and bound).
+- **Failure set:** d_min = 0.110 m (90.2 mm diameter + 2 cm clearance). The
+  filters inflate it by e_pair (0.136 m trusted, 0.450 m low-trust) and by the
+  growth while a robot is unseen. T_max = 1.70 s (longest blind spot, any camera).
+- Limitation: the 10/15 (4K 120 fps) check had only 75 comparisons, so the
+  bound for flight-mode footage is provisional.
+
 ## Motion model and simulator
 
 These need no camera calibration: swing period, damping and blind-spot
@@ -217,6 +245,85 @@ durations are all measured in seconds.
 Parameters marked PLACEHOLDER in `sim/tumblesim.py` are not measured yet:
 thrust, mass, drag, run and tumble durations, restitution, tracking error and
 hang heights. Replace them with Sneha's numbers or fits from the flight.
+
+### Paper-based actuation (Week 2)
+
+From Ramshanker et al., ANTS 2026:
+
+- **Mass and thrust:** 160 g; thrust 0.060 mN per motor unit, up to 14 mN.
+- **Drag:** the paper's 82 cm/s terminal speed at 20% power (3.06 mN) gives a
+  quadratic drag of 0.0284 m⁻¹.
+- **Run resistance r:** the probability the thruster does **not** fire in a run phase.
+
+`motion/fit_run_tumble.py` fits the step durations the paper does not report
+to its Fig. 4C spreads. The result is **tumble 23 s, run phase 15 s**, which
+gives 240 / 1048 / 1549 cm vs the paper's 207 / 1012 / 1444 cm.
+
+The simulator adds what the paper's simplified model omits: coasting,
+acceleration under thrust, and net bounces. It also uses the measured
+two-tier camera errors and blind spots at 59.94 fps, and supports parametric
+onboard cameras (assumed: 66° FOV, 1 m range, 5% range error).
+
+## Safety filters (Week 3)
+
+All decisions use camera estimates only; failures are scored on true positions.
+
+- `safety/common.py`: bounds and the velocity estimator (Theil–Sen, 1.5 s).
+  `safety/calibrate_nu.py` measures the velocity error bound: **ν = 0.11 m/s**
+  (99th pct) away from the net. Near the net a bounce may be in progress, so
+  the speed is known but the direction is not.
+- `safety/base.py`: the shared loop. It contains:
+  - the ODD monitor: a robot unseen longer than T_max cuts thrust on all robots;
+  - least-restrictive decisions: allow a burn if certified or no worse than
+    coasting, and force an evasive burn along the known heading when coasting
+    is already unsafe;
+  - a log of every burn as *certified* or *best-effort*, used to attribute
+    each failure-set entry.
+- **Filter A**, `safety/coast_filter.py`: a coast barrier (CBF-style). Each
+  robot's reachable set over a 3 s horizon is a moving ball. Thrust along the
+  known heading (±15° cone) shifts it, and a net bounce makes it grow in every
+  direction at the bounce speed.
+- **Filter B**, `safety/reach_filter.py`: Hamilton–Jacobi reachability. The
+  6D pairwise relative state (P, V) reduces **exactly** to (distance, closing
+  speed, sideways speed) because the dynamics and the disturbance are
+  rotation-invariant. The value table W is solved once by
+  `python safety/reach_filter.py --build`, with interpolation error measured
+  and subtracted (3.2 cm).
+- `safety/evaluate.py`: Monte Carlo over 7 scenarios × 3 filters with paired
+  seeds. Results go to `safety/out/results.json`.
+
+### Week 3 results (`safety/out/`, 50 × 3-min episodes per cell, paired seeds)
+
+Entries are failure-set entries per episode, measured on true positions. Each
+is traced to its cause: a certified burn, a best-effort burn (no safe action
+existed), or coasting only.
+
+| Scenario | No filter | A: coast barrier | B: reachability | B strict (certified only) |
+|---|---|---|---|---|
+| nominal (3.06 mN, r = 0.5) | 0.06 | 0.08 | 0.06 | – |
+| aggressive (14 mN, r = 0.1) | 0.26 | 0.26 | 0.24 | 0.08 (coverage 5.9%) |
+| dense (6 robots) | 1.08 | 0.70 | 0.98 | 0.08 (coverage 6.3%) |
+| adversarial (tumbles aim at neighbours) | 6.96 | 1.70 | 3.58 | 1.28 |
+| onboard cameras (assumed) | 0.26 | 0.20 | 0.14 | – |
+
+Findings:
+
+- **Entries right after a certified burn are rare.** Inside the ODD there
+  are 4 (A) and 1 (B) over 1,050 episodes. `safety/diagnose.py` traces every
+  one to camera error **exceeding the 95th-percentile perception bound**, not
+  to the dynamics model. The guarantee is exactly as strong as the perception
+  bound.
+- **Coasting collisions dominate what remains.** With no brakes, cutting
+  thrust cannot stop two robots that are already on a collision course or
+  bounce off the net toward each other. This is the control-authority gap
+  (Technical Question 2).
+- **The two filters sit at different points on the safety-performance curve.**
+  - A refuses 38–85% of thrust requests and cuts adversarial entries by 76%.
+  - B refuses about 20% and keeps or raises coverage, but its best-effort
+    evasive burns can hurt in crowds.
+  - B strict is the safest (dense 1.08 → 0.08), at the cost of most inspection coverage.
+- **The ODD monitor works:** with blind spots ×3, it triggers about 22 times
+  per 3-minute episode.
 
 ## Grouping tags into robots
 
