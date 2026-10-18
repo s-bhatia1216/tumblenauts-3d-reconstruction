@@ -1,0 +1,34 @@
+{
+  "velocity_error_m_s": {
+    "all": {
+      "median": 0.006131969533818302,
+      "p95": 0.09131929803032,
+      "p99": 0.3103847311088756,
+      "n": 104150
+    },
+    "away_from_net": {
+      "median": 0.018899328901404472,
+      "p95": 0.0784967556146938,
+      "p99": 0.10856060201641064,
+      "n": 10633
+    },
+    "near_net": {
+      "median": 0.00550341047780167,
+      "p95": 0.09501051536561372,
+      "p99": 0.3257700356947928,
+      "n": 93517
+    }
+  },
+  "speed_m_s": {
+    "p99": 0.42457536840604637,
+    "max": 0.656003596555487
+  },
+  "nu": 0.10856060201641064,
+  "v_max": 0.656003596555487,
+  "rule": "filters use nu away from the net and v_max within 0.2 m of it (bounce direction unknown)",
+  "estimator": {
+    "window_s": 1.5,
+    "method": "theil"
+  },
+  "conditions": "microgravity, 3 robots, 14 mN thrust, r = 0.1, measured blind spots and camera errors"
+}
