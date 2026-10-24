@@ -110,7 +110,11 @@ def process_video(path, args, names):
         csv_w = csv.writer(fh)
         csv_w.writerow(["frame", "time_s", "family", "tag_id", "name", "cx", "cy",
                         "side_px", "corners", "decision_margin", "hamming"])
-        for idx, frame in video_io.frames(path, color=args.annotate):
+        first = int((args.start_s or 0) * fps)
+        last = int(args.end_s * fps) if args.end_s else n - 1
+        for idx, frame in video_io.frames(path, color=args.annotate, start_frame=first):
+            if idx > last:
+                break
             if idx % args.stride:
                 continue
             frames_seen += 1
@@ -132,12 +136,12 @@ def process_video(path, args, names):
                 writer.write(cv2.resize(draw(frame.copy(), dets, names), (w // 2, h // 2)))
             if frames_seen % 200 == 0:
                 fh.flush()  # so partial results are visible during long runs
-                write_progress(out_dir, idx, n)
+                write_progress(out_dir, idx - first, last - first + 1)
                 print(f"   frame {idx}/{n}  ({frames_seen / (time.time() - t0):.1f} fps processed)")
 
     if writer is not None:
         writer.release()
-    write_progress(out_dir, n, n, done=True)
+    write_progress(out_dir, last - first + 1, last - first + 1, done=True)
 
     summary = {
         "video": str(path), "width": w, "height": h, "fps": round(fps, 2),
@@ -163,6 +167,8 @@ def main():
     p.add_argument("--decimate", type=float, default=2.0,
                    help="downsample factor for quad detection (1.0 = full res)")
     p.add_argument("--stride", type=int, default=1, help="process every Nth frame")
+    p.add_argument("--start-s", type=float, help="only process from this time (s)")
+    p.add_argument("--end-s", type=float, help="only process up to this time (s)")
     p.add_argument("--threads", type=int, default=8)
     p.add_argument("--annotate", action="store_true", help="write annotated.mp4 (half res)")
     p.add_argument("--robots", default="robots.json", help='robot name -> list of "family:id" tag keys')
