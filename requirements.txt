@@ -1,5 +1,8 @@
 pupil-apriltags
 opencv-python
 numpy
+scipy
+matplotlib
+tqdm
 imageio-ffmpeg
 ultralytics
