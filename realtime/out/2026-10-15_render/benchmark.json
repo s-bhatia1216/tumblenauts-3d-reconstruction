@@ -1,0 +1,32 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/tumblenauts/10:15 calib runs/by_camera/2026-10-15_blue_rod.MP4",
+  "frames": 3597,
+  "fps_source": 119.88,
+  "process_ms": {
+    "median": 6.740040960721672,
+    "p95": 46.87652492430061,
+    "max": 74.55933303572237,
+    "mean": 13.424622361296578
+  },
+  "crop_only_frames_ms": {
+    "median": 5.86537504568696,
+    "p95": 9.808583999983966
+  },
+  "full_scan_frames_ms": {
+    "median": 42.82089596381411
+  },
+  "decode_ms_median": 1.9455419387668371,
+  "sustained_hz": 65.06111323714829,
+  "full_scans": 756,
+  "recall_vs_offline": 0.9633738964447626,
+  "offline_detections_compared": 8382,
+  "centre_error_px": {
+    "median": 0.019452367348714944,
+    "p95": 0.04177518460113247
+  },
+  "robot_distance_diff_m": {
+    "median_abs": 0.0010023562505656614,
+    "p95_abs": 0.004079947681322693,
+    "n": 4590
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/tumblenauts/new calib videos/synced/2026-09-29_blue_rod.MP4",
+  "frames": 1200,
+  "fps_source": 59.94,
+  "process_ms": {
+    "median": 4.412312468048185,
+    "p95": 113.85541873751208,
+    "max": 155.32495803199708,
+    "mean": 10.423491853871383
+  },
+  "crop_only_frames_ms": {
+    "median": 4.192479478660971,
+    "p95": 6.6647610801737756
+  },
+  "full_scan_frames_ms": {
+    "median": 118.2522919261828
+  },
+  "decode_ms_median": 1.7483749543316662,
+  "sustained_hz": 82.15666633207528,
+  "full_scans": 64,
+  "recall_vs_offline": 0.938782489740082,
+  "offline_detections_compared": 2924,
+  "centre_error_px": {
+    "median": 2.2676103467634996,
+    "p95": 7.795305113781232
+  }
+}
