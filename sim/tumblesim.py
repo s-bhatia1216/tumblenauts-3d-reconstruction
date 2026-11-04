@@ -281,10 +281,14 @@ class Simulator:
             for j in range(i + 1, c.n_robots):
                 d = s.p[j] - s.p[i]
                 dist = np.linalg.norm(d)
+                nrm = d / (dist + 1e-12)
+                v_rel = s.v[j] - s.v[i]
+                closing = float(max(-np.dot(v_rel, nrm), 0.0))  # approach speed along the line between them
                 if dist < c.d_min_m and (i, j) not in self.inside:
                     self.inside.add((i, j))
                     since_thrust = s.t - max(self.last_thrust_t[i], self.last_thrust_t[j])
-                    self.events.append((s.t, "near", (i, j), since_thrust))  # entered the d_min failure set
+                    # entered the d_min failure set: (t, kind, pair, time since thrust, closing speed, |v_rel|)
+                    self.events.append((s.t, "near", (i, j), since_thrust, closing, float(np.linalg.norm(v_rel))))
                 elif dist >= c.d_min_m:
                     self.inside.discard((i, j))
                 if dist >= 2 * c.radius_m * 1.05:
@@ -292,8 +296,8 @@ class Simulator:
                 if dist < 2 * c.radius_m:  # physical contact: inelastic bounce
                     if (i, j) not in self.touching:
                         self.touching.add((i, j))
-                        self.events.append((s.t, "contact", (i, j)))
-                    nrm = d / (dist + 1e-12)
+                        # physical contact: (t, kind, pair, closing speed at impact, |v_rel|)
+                        self.events.append((s.t, "contact", (i, j), closing, float(np.linalg.norm(v_rel))))
                     rel = np.dot(s.v[j] - s.v[i], nrm)
                     if rel < 0:
                         jimp = -(1 + c.robot_restitution) * rel / 2
