@@ -83,7 +83,15 @@ class SafetyFilter:
 
         est = self.estimate(s)
         self.prepare(s, est)
-        in_run = s.mode == 0
+        plan, force = self.decide(s, requested, s.mode == 0)
+        self.stats["denied"] += int((requested & ~plan).sum())
+        self.stats["forced"] += int(force.sum())
+        self.allowed, self.forced = plan | ~requested, force
+        return {"thrust_allowed": self.allowed | force, "force_thrust": force}
+
+    def decide(self, s, requested, in_run):
+        """Greedy per-robot decisions (pairwise barriers). Returns (plan, force)."""
+        n = self.n
         plan = np.zeros(n, bool)
         force = np.zeros(n, bool)
         for i in np.argsort(-requested.astype(int), kind="stable"):
@@ -98,10 +106,7 @@ class SafetyFilter:
                 plan[i] = force[i] = True
             if plan[i]:
                 self.burns.append((s.t, int(i), "certified" if h1 > 0 else "best_effort"))
-        self.stats["denied"] += int((requested & ~plan).sum())
-        self.stats["forced"] += int(force.sum())
-        self.allowed, self.forced = plan | ~requested, force
-        return {"thrust_allowed": self.allowed | force, "force_thrust": force}
+        return plan, force
 
     # ------------------------------------------------------------ attribution
     def attribute(self, t_entry, pair, horizon):
