@@ -68,6 +68,12 @@ def make_filter(name, cfg):
         pass  # the filter keeps its ODD assumptions; out-of-ODD runs test what happens when they are wrong
     if name in ("coast", "coast_strict"):
         return CoastFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "coast")
+    if name == "priority":
+        from priority_filter import PriorityFilter
+        return PriorityFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m)
+    if name in ("fleet", "fleet_strict"):
+        from fleet_filter import FleetFilter
+        return FleetFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "fleet")
     if name in ("reach", "reach_strict"):
         from reach_filter import ReachFilter
         return ReachFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "reach")
@@ -98,11 +104,14 @@ def run_episode(scenario, filt_name, seed, seconds):
                            "certified_entries": causes.count("certified"),
                            "best_effort_entries": causes.count("best_effort"),
                            "coast_entries": causes.count("coast_only"),
-                           "thrust_entries": causes.count("thrust")}
+                           "thrust_entries": causes.count("thrust"),
+                           "contact_speeds": [round(e[3], 4) for e in sim.events if e[1] == "contact"],
+                           "entry_speeds": [round(e[4], 4) for e in near]}
     if filt is not None:
         st = filt.stats
         out |= {"denied_frac": st["denied"] / max(st["requests"], 1), "odd_exits": st["odd_exits"],
-                "no_safe_action": st["no_safe_action"], "forced": st["forced"]}
+                "no_safe_action": st["no_safe_action"], "forced": st["forced"],
+                "fallback_uncertified": st.get("fallback_uncertified", 0)}
     else:
         out |= {"denied_frac": 0.0, "odd_exits": 0, "no_safe_action": 0, "forced": 0}
     return out
@@ -118,7 +127,17 @@ def summarize(rows):
             "episodes_with_entry": float((a("d_min_entries") > 0).mean()),
             "contacts_per_ep": float(a("contacts").mean()), "closest_m": float(a("closest_m").min()),
             "thrust_denied": float(a("denied_frac").mean()), "coverage": float(a("coverage").mean()),
-            "odd_exits_per_ep": float(a("odd_exits").mean()), "no_safe_action": float(a("no_safe_action").sum())}
+            "odd_exits_per_ep": float(a("odd_exits").mean()), "no_safe_action": float(a("no_safe_action").sum()),
+            "contact_speed_m_s": speed_stats([v for r in rows for v in r["contact_speeds"]]),
+            "entry_closing_speed_m_s": speed_stats([v for r in rows for v in r["entry_speeds"]])}
+
+
+def speed_stats(v):
+    v = np.array(v, float)
+    if len(v) == 0:
+        return {"n": 0}
+    return {"n": int(len(v)), "median": float(np.median(v)), "p90": float(np.percentile(v, 90)),
+            "max": float(v.max()), **{f"below_{int(t * 100)}cm_s": float((v < t).mean()) for t in (0.05, 0.10, 0.20)}}
 
 
 def main():
@@ -126,7 +145,7 @@ def main():
     ap.add_argument("--episodes", type=int, default=50)
     ap.add_argument("--seconds", type=float, default=180)
     ap.add_argument("--scenarios", nargs="*", default=list(SCENARIOS))
-    ap.add_argument("--filters", nargs="*", default=["none", "coast", "reach"])
+    ap.add_argument("--filters", nargs="*", default=["none", "coast", "reach", "fleet"])
     ap.add_argument("--out", default="safety/out")
     ap.add_argument("--horizon", type=float)
     ap.add_argument("--nu", type=float)

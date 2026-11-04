@@ -1,0 +1,247 @@
+{
+  "nominal": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.08,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 4,
+      "episodes_with_entry": 0.08,
+      "contacts_per_ep": 0.04,
+      "closest_m": 0.0902281406780175,
+      "thrust_denied": 0.41025873650268513,
+      "coverage": 0.08584,
+      "odd_exits_per_ep": 0.12,
+      "no_safe_action": 48178.0,
+      "contact_speed_m_s": {
+        "n": 2,
+        "median": 0.0282,
+        "p90": 0.04004,
+        "max": 0.043,
+        "below_5cm_s": 1.0,
+        "below_10cm_s": 1.0,
+        "below_20cm_s": 1.0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 4,
+        "median": 0.026549999999999997,
+        "p90": 0.052870000000000014,
+        "max": 0.0637,
+        "below_5cm_s": 0.75,
+        "below_10cm_s": 1.0,
+        "below_20cm_s": 1.0
+      }
+    }
+  },
+  "aggressive": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.2,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 1,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 9,
+      "episodes_with_entry": 0.18,
+      "contacts_per_ep": 0.14,
+      "closest_m": 0.09023040495186568,
+      "thrust_denied": 0.4312600190567587,
+      "coverage": 0.12771999999999997,
+      "odd_exits_per_ep": 0.1,
+      "no_safe_action": 45650.0,
+      "contact_speed_m_s": {
+        "n": 7,
+        "median": 0.0314,
+        "p90": 0.08706000000000001,
+        "max": 0.102,
+        "below_5cm_s": 0.7142857142857143,
+        "below_10cm_s": 0.8571428571428571,
+        "below_20cm_s": 1.0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 10,
+        "median": 0.03205,
+        "p90": 0.08889999999999999,
+        "max": 0.1078,
+        "below_5cm_s": 0.8,
+        "below_10cm_s": 0.9,
+        "below_20cm_s": 1.0
+      }
+    }
+  },
+  "dense": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.54,
+      "after_certified_burn": 1,
+      "after_best_effort_burn": 1,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 25,
+      "episodes_with_entry": 0.32,
+      "contacts_per_ep": 0.32,
+      "closest_m": 0.09019999999999914,
+      "thrust_denied": 0.7246638913060743,
+      "coverage": 0.20717999999999998,
+      "odd_exits_per_ep": 0.08,
+      "no_safe_action": 86577.0,
+      "contact_speed_m_s": {
+        "n": 16,
+        "median": 0.0471,
+        "p90": 0.0994,
+        "max": 0.2344,
+        "below_5cm_s": 0.5,
+        "below_10cm_s": 0.875,
+        "below_20cm_s": 0.9375
+      },
+      "entry_closing_speed_m_s": {
+        "n": 27,
+        "median": 0.037,
+        "p90": 0.1059200000000001,
+        "max": 0.2377,
+        "below_5cm_s": 0.6666666666666666,
+        "below_10cm_s": 0.8888888888888888,
+        "below_20cm_s": 0.9629629629629629
+      }
+    }
+  },
+  "adversarial": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 1.74,
+      "after_certified_burn": 5,
+      "after_best_effort_burn": 11,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 71,
+      "episodes_with_entry": 0.86,
+      "contacts_per_ep": 1.4,
+      "closest_m": 0.09019999999999487,
+      "thrust_denied": 0.8630302709484455,
+      "coverage": 0.14516,
+      "odd_exits_per_ep": 0.12,
+      "no_safe_action": 76976.0,
+      "contact_speed_m_s": {
+        "n": 70,
+        "median": 0.0727,
+        "p90": 0.21474000000000004,
+        "max": 0.3924,
+        "below_5cm_s": 0.32857142857142857,
+        "below_10cm_s": 0.6,
+        "below_20cm_s": 0.8571428571428571
+      },
+      "entry_closing_speed_m_s": {
+        "n": 87,
+        "median": 0.092,
+        "p90": 0.24124000000000004,
+        "max": 0.4231,
+        "below_5cm_s": 0.3448275862068966,
+        "below_10cm_s": 0.5402298850574713,
+        "below_20cm_s": 0.8505747126436781
+      }
+    }
+  },
+  "onboard": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.14,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 1,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 6,
+      "episodes_with_entry": 0.12,
+      "contacts_per_ep": 0.14,
+      "closest_m": 0.09030081516651758,
+      "thrust_denied": 0.43930305625698,
+      "coverage": 0.1286,
+      "odd_exits_per_ep": 0.12,
+      "no_safe_action": 45643.0,
+      "contact_speed_m_s": {
+        "n": 7,
+        "median": 0.0334,
+        "p90": 0.11000000000000001,
+        "max": 0.1199,
+        "below_5cm_s": 0.5714285714285714,
+        "below_10cm_s": 0.7142857142857143,
+        "below_20cm_s": 1.0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 7,
+        "median": 0.045,
+        "p90": 0.13956000000000002,
+        "max": 0.1452,
+        "below_5cm_s": 0.5714285714285714,
+        "below_10cm_s": 0.7142857142857143,
+        "below_20cm_s": 1.0
+      }
+    }
+  },
+  "out_of_odd": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.14,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 7,
+      "episodes_with_entry": 0.12,
+      "contacts_per_ep": 0.1,
+      "closest_m": 0.09024596761727059,
+      "thrust_denied": 0.593002312331186,
+      "coverage": 0.14564000000000002,
+      "odd_exits_per_ep": 22.76,
+      "no_safe_action": 54372.0,
+      "contact_speed_m_s": {
+        "n": 5,
+        "median": 0.0709,
+        "p90": 0.08248,
+        "max": 0.0884,
+        "below_5cm_s": 0.4,
+        "below_10cm_s": 1.0,
+        "below_20cm_s": 1.0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 7,
+        "median": 0.0505,
+        "p90": 0.08204,
+        "max": 0.092,
+        "below_5cm_s": 0.42857142857142855,
+        "below_10cm_s": 1.0,
+        "below_20cm_s": 1.0
+      }
+    }
+  },
+  "arena": {
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.36,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 10,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 8,
+      "episodes_with_entry": 0.06,
+      "contacts_per_ep": 0.6,
+      "closest_m": 0.09019999999999594,
+      "thrust_denied": 0.6438454605536436,
+      "coverage": 0.00682,
+      "odd_exits_per_ep": 0.08,
+      "no_safe_action": 82284.0,
+      "contact_speed_m_s": {
+        "n": 30,
+        "median": 0.1169,
+        "p90": 0.18877,
+        "max": 0.2964,
+        "below_5cm_s": 0.03333333333333333,
+        "below_10cm_s": 0.4666666666666667,
+        "below_20cm_s": 0.9333333333333333
+      },
+      "entry_closing_speed_m_s": {
+        "n": 18,
+        "median": 0.13119999999999998,
+        "p90": 0.18103,
+        "max": 0.2796,
+        "below_5cm_s": 0.16666666666666666,
+        "below_10cm_s": 0.2777777777777778,
+        "below_20cm_s": 0.9444444444444444
+      }
+    }
+  }
+}
