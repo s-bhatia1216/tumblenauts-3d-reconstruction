@@ -1,0 +1,18 @@
+{
+  "true": {
+    "drag_coeff": 0.0284,
+    "wall_restitution": 0.5
+  },
+  "fitted": {
+    "drag_coeff": 0.02439361417830616,
+    "drag_iqr": [
+      0.019796075614693112,
+      0.035737834705635255
+    ],
+    "drag_windows": 7,
+    "wall_restitution": 0.5375769214338889,
+    "bounces": 139
+  },
+  "drag_error_pct": 14.106992329907895,
+  "restitution_error_pct": 7.515384286777782
+}
