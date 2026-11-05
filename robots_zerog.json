@@ -1,0 +1,62 @@
+{
+  "Midnight (Z1)": [
+    "tag16h5:0",
+    "tag16h5:1",
+    "tag16h5:2",
+    "tag25h9:0"
+  ],
+  "Alpine (Z2)": [
+    "tag16h5:3",
+    "tag16h5:4",
+    "tag16h5:5",
+    "tag25h9:1"
+  ],
+  "Pembroke (Z3)": [
+    "tag16h5:6",
+    "tag16h5:7",
+    "tag16h5:8",
+    "tag25h9:2"
+  ],
+  "Wakanda (Z4)": [
+    "tag16h5:9",
+    "tag16h5:10",
+    "tag16h5:11",
+    "tag25h9:3"
+  ],
+  "Dora (Z5)": [
+    "tag16h5:12",
+    "tag16h5:13",
+    "tag16h5:14",
+    "tag25h9:4"
+  ],
+  "Barbie (Z6)": [
+    "tag16h5:15",
+    "tag16h5:16",
+    "tag16h5:17",
+    "tag25h9:5"
+  ],
+  "Sunset (Z7)": [
+    "tag16h5:18",
+    "tag16h5:19",
+    "tag16h5:20",
+    "tag25h9:6"
+  ],
+  "Baja (Z8)": [
+    "tag16h5:21",
+    "tag16h5:22",
+    "tag16h5:23",
+    "tag25h9:7"
+  ],
+  "Frozen (Z9)": [
+    "tag16h5:24",
+    "tag16h5:25",
+    "tag16h5:26",
+    "tag25h9:8"
+  ],
+  "Mermaid (Z10)": [
+    "tag16h5:27",
+    "tag16h5:28",
+    "tag16h5:29",
+    "tag25h9:9"
+  ]
+}

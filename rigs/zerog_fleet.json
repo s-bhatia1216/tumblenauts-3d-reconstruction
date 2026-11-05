@@ -1,0 +1,146 @@
+{
+  "source": "Tumblenaut Zero-G Info.xlsx and Tumblenaut-ESDP-Draft1.docx (2026-06)",
+  "notes": "up to 4 robots in the net at once (3 actuated + 1 passive drifter); 6 spares in a backpack; thrust measured on a precision scale in gram-force; LiPo variant measured 0.4 g",
+  "robots": [
+    {
+      "name": "Midnight",
+      "id": "Z1",
+      "mac": "14:C1:9F:4E:BC:70",
+      "side_tags_16h5": [
+        0,
+        1,
+        2
+      ],
+      "bottom_tag_25h9": 0,
+      "measured_thrust_g": 1.1,
+      "measured_thrust_mN": 10.79,
+      "comments": "new pcb; bottom missing a screw"
+    },
+    {
+      "name": "Alpine",
+      "id": "Z2",
+      "mac": "1C:DB:D4:74:FA:B4",
+      "side_tags_16h5": [
+        3,
+        4,
+        5
+      ],
+      "bottom_tag_25h9": 1,
+      "measured_thrust_g": 0.7,
+      "measured_thrust_mN": 6.87,
+      "comments": "old pcb; low thrust, needs verification; only fully inspected unit"
+    },
+    {
+      "name": "Pembroke",
+      "id": "Z3",
+      "mac": "A4:CB:8F:EA:92:AC",
+      "side_tags_16h5": [
+        6,
+        7,
+        8
+      ],
+      "bottom_tag_25h9": 2,
+      "measured_thrust_g": 1.0,
+      "measured_thrust_mN": 9.81,
+      "comments": ""
+    },
+    {
+      "name": "Wakanda",
+      "id": "Z4",
+      "mac": "14:C1:9F:42:7C:EC",
+      "side_tags_16h5": [
+        9,
+        10,
+        11
+      ],
+      "bottom_tag_25h9": 3,
+      "measured_thrust_g": 0.9,
+      "measured_thrust_mN": 8.83,
+      "comments": ""
+    },
+    {
+      "name": "Dora",
+      "id": "Z5",
+      "mac": "1C:DB:D4:74:54:B8",
+      "side_tags_16h5": [
+        12,
+        13,
+        14
+      ],
+      "bottom_tag_25h9": 4,
+      "measured_thrust_g": 1.1,
+      "measured_thrust_mN": 10.79,
+      "comments": ""
+    },
+    {
+      "name": "Barbie",
+      "id": "Z6",
+      "mac": "14:C1:9F:C5:03:10",
+      "side_tags_16h5": [
+        15,
+        16,
+        17
+      ],
+      "bottom_tag_25h9": 5,
+      "measured_thrust_g": null,
+      "measured_thrust_mN": null,
+      "comments": ""
+    },
+    {
+      "name": "Sunset",
+      "id": "Z7",
+      "mac": "1C:DB:D4:76:9E:80",
+      "side_tags_16h5": [
+        18,
+        19,
+        20
+      ],
+      "bottom_tag_25h9": 6,
+      "measured_thrust_g": null,
+      "measured_thrust_mN": null,
+      "comments": ""
+    },
+    {
+      "name": "Baja",
+      "id": "Z8",
+      "mac": "A4:CB:8F:EA:81:C0",
+      "side_tags_16h5": [
+        21,
+        22,
+        23
+      ],
+      "bottom_tag_25h9": 7,
+      "measured_thrust_g": null,
+      "measured_thrust_mN": null,
+      "comments": ""
+    },
+    {
+      "name": "Frozen",
+      "id": "Z9",
+      "mac": "E0:72:A1:FB:56:B0",
+      "side_tags_16h5": [
+        24,
+        25,
+        26
+      ],
+      "bottom_tag_25h9": 8,
+      "measured_thrust_g": null,
+      "measured_thrust_mN": null,
+      "comments": ""
+    },
+    {
+      "name": "Mermaid",
+      "id": "Z10",
+      "mac": "14:C1:9F:50:20:18",
+      "side_tags_16h5": [
+        27,
+        28,
+        29
+      ],
+      "bottom_tag_25h9": 9,
+      "measured_thrust_g": null,
+      "measured_thrust_mN": null,
+      "comments": "onboard camera fitted; drifter candidate; flywheel Z rubbing; bottom missing a screw"
+    }
+  ]
+}
