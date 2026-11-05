@@ -34,7 +34,7 @@ class SafetyFilter:
         self.forced = np.zeros(n, bool)
         self.burns = []  # (t, robot, "certified" | "best_effort")
         self.stats = {"steps": 0, "requests": 0, "denied": 0, "forced": 0, "odd_exits": 0,
-                      "no_safe_action": 0}
+                      "speed_exits": 0, "no_safe_action": 0}
         self._odd_active = False
 
     # ------------------------------------------------------------ estimation
@@ -72,16 +72,22 @@ class SafetyFilter:
         self.stats["steps"] += 1
         self.stats["requests"] += int(requested.sum())
 
-        if np.any(s.since_seen > b.T_max):  # ODD exit: lost awareness of a robot
+        est = self.estimate(s)
+        # ODD monitor: a robot unseen longer than T_max, or faster than the model's
+        # speed bound (allowing nu of estimate error), voids the assumptions -> all coast.
+        blind = np.any(s.since_seen > b.T_max)
+        fast = np.any(est["speed"] > b.v_max + b.nu)
+        if blind or fast:
             if not self._odd_active:
                 self.stats["odd_exits"] += 1
+                if fast and not blind:
+                    self.stats["speed_exits"] += 1
             self._odd_active = True
             self.allowed, self.forced = ~requested, np.zeros(n, bool)
             self.stats["denied"] += int(requested.sum())
             return {"thrust_allowed": self.allowed, "force_thrust": self.forced}
         self._odd_active = False
 
-        est = self.estimate(s)
         self.prepare(s, est)
         plan, force = self.decide(s, requested, s.mode == 0)
         self.stats["denied"] += int((requested & ~plan).sum())
