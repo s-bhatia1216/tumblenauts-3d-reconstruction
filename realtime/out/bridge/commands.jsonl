@@ -1,0 +1,960 @@
+{"t": 347.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 347.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 347.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 347.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 348.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 348.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 348.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 348.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 348.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 348.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 348.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 348.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 348.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 348.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 348.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 348.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 348.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 349.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 349.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 349.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 349.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 349.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 350.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 350.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 350.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 350.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 350.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 350.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 350.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 350.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 350.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 350.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 350.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 350.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 350.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 350.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 350.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 350.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 350.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 351.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 351.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 351.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 351.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 351.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 351.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 351.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 351.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 351.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 351.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 351.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 351.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 351.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 351.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 351.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 351.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 351.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 351.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 351.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 351.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 351.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 352.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 352.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 352.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 352.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 352.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 352.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 352.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 352.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 352.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 353.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 353.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 353.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 353.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 353.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 353.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 353.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 353.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 353.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 353.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 353.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 353.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 353.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 353.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 353.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 353.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 353.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 353.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 353.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 353.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 353.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 353.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 353.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 353.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 354.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 354.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 354.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 355.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 355.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 355.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 355.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 355.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 355.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 356.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 356.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 356.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 356.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 357.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 357.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 357.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 357.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 357.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 357.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 357.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 357.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 357.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 357.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 357.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 357.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 358.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 358.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 358.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 358.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 359.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 359.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 359.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 359.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 359.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 359.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 359.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 359.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 359.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 359.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 359.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 359.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 359.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 359.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 359.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 359.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 359.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 359.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 359.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 359.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 359.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 359.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 359.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 360.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 360.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 360.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 360.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 360.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 360.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 360.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 360.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 360.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 361.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 361.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 361.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 361.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 361.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 361.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 361.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 361.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 361.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 361.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 361.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 361.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 362.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 362.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 362.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 362.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 362.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 362.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 362.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 362.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 362.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 362.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 362.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 362.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 362.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 362.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 362.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 362.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 362.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 362.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 362.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 362.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 362.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 363.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 363.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 363.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 363.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 363.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 363.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 363.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 363.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 363.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 363.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 363.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 363.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 363.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 363.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 363.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 363.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 363.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 363.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 364.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 364.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 364.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 365.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 365.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 365.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 365.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 365.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 365.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 365.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 365.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 365.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 365.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 365.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 365.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 365.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 365.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 365.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 365.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 365.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 365.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 365.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 365.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 365.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 365.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 365.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 365.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 366.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 366.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 366.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 366.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 366.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 367.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 367.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 367.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 367.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 367.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 367.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 367.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 367.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 367.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 367.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 367.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 367.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 367.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 367.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 367.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 367.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 367.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 368.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 368.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 368.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 368.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 368.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 368.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 368.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 368.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 368.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 368.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 368.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 368.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 368.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 368.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 368.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 368.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 368.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 368.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 368.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 368.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 368.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 368.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 369.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 369.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 369.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 369.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 369.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 369.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 369.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 369.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 370.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 370.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 370.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 370.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 371.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 371.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 371.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 371.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 371.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 371.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 372.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 372.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 372.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 372.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 372.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 372.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 372.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 372.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 373.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 373.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 373.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 374.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 374.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 374.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 374.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 374.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 375.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 375.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 375.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 375.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 375.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 375.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 375.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 376.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 376.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 376.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 376.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 376.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 376.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 376.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 376.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 376.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 376.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.5, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 376.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 376.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.6, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 376.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 376.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 376.7, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 376.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 376.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 376.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 376.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 376.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 376.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 376.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 376.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 377.0, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 377.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 377.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 377.1, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 377.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 377.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 377.2, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 377.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 377.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 377.3, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 377.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 377.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 377.4, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 377.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 377.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 377.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 377.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 377.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 377.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 377.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 377.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 377.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 377.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 377.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 377.8, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 377.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 377.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 377.9, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 377.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 377.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.0, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.0, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.0, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.1, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.1, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.1, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.2, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.2, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.2, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.3, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.3, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.3, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.4, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.4, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.4, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.5, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.5, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.5, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.6, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.6, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.6, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.7, "robot": "Robot 7", "mac": null, "cmd": "allow"}
+{"t": 378.7, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "allow"}
+{"t": 378.7, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "allow"}
+{"t": 378.8, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 378.8, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 378.8, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}
+{"t": 378.9, "robot": "Robot 7", "mac": null, "cmd": "coast"}
+{"t": 378.9, "robot": "Robot A (tags 0-2)", "mac": null, "cmd": "coast"}
+{"t": 378.9, "robot": "Robot B (tags 3-5)", "mac": null, "cmd": "coast"}

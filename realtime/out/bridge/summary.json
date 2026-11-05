@@ -1,0 +1,18 @@
+{
+  "camera": "blue_rod",
+  "robots": [
+    "Robot 7",
+    "Robot A (tags 0-2)",
+    "Robot B (tags 3-5)"
+  ],
+  "steps": 320,
+  "window_s": 32.0,
+  "coast_commands": 266,
+  "coast_fraction": 0.277,
+  "latency_ms": {
+    "mean": 0.42,
+    "p95": 0.48,
+    "max": 9.95
+  },
+  "deadline_misses_over_100ms": 0
+}
