@@ -1,0 +1,5 @@
+adversarial / evade: 4 entries after a certified burn
+   {'episode': 15, 't_burn': 80.9, 't_entry': 83.73, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 15, 't_burn': 120.5, 't_entry': 121.42, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 16, 't_burn': 68.5, 't_entry': 71.33, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}
+   {'episode': 21, 't_burn': 114.2, 't_entry': 116.9, 'pair': (1, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}

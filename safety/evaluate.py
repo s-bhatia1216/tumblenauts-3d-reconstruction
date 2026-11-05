@@ -1,8 +1,11 @@
 """Monte Carlo evaluation of the safety filters against the no-filter baseline.
 
 Every scenario runs the same seeds for each filter, so results are paired.
-Failure-set entries are counted with TRUE positions (robot centres closer than
-d_min); the filters only ever see the camera estimates.
+The failure set has two parts, both counted from the TRUE simulator state (the
+filters only ever see the camera estimates):
+  proximity   two robot centres closer than d_min
+  awareness   a robot unseen by every camera for longer than T_max
+failure entries / episode = proximity + awareness.
 
 Scenarios
   nominal        microgravity, 3 robots, paper operating point (3.06 mN, r = 0.5)
@@ -12,14 +15,20 @@ Scenarios
   onboard        aggressive, plus assumed onboard cameras filling blind spots
   out_of_odd     aggressive, camera errors x2 and blind spots x3 (beyond the measured ODD)
   arena          suspended robots (measured pendulum), aggressive thrust, 0.15 m starting swing
+  flight         the ZeroG experiment as described in the ESDP: 3 actuated robots at their
+                 bench-measured thrusts (1.1 / 1.0 / 0.9 gram-force) plus one passive
+                 drifter, 20 s episodes (one parabola's microgravity phase)
 
 Metrics per scenario and filter
-  entries / episode     failure-set entries (true distance < d_min)
-  episodes with entry   fraction of episodes with at least one entry
+  entries / episode     proximity entries (true distance < d_min)
+  aware / episode       awareness entries (unseen > T_max)
+  failures / episode    proximity + awareness
+  episodes with entry   fraction of episodes with at least one proximity entry
   contacts / episode    physical contacts
   thrust denied         fraction of thrust requests the filter refused (cost of safety)
   coverage              fraction of 20 cm voxels visited (inspection performance, as in the paper)
-  odd exits / episode   blind spot longer than T_max
+  odd exits / episode   monitor trips (blind spot longer than T_max, or estimated
+                        speed above v_max + nu); the response is all robots coast
   no safe action        filter steps where even coasting failed the check
 
 Usage:
@@ -54,6 +63,9 @@ SCENARIOS = {
     "onboard": dict(thrust_n=0.014, run_resistance=0.1, onboard=True),
     "out_of_odd": dict(thrust_n=0.014, run_resistance=0.1, error_scale=2.0, blind_scale=3.0),
     "arena": dict(thrust_n=0.014, run_resistance=0.1, regime="arena"),
+    # ESDP: up to 4 robots in the net, one unactuated drifter; measured thrust 0.9 to 1.1 g
+    "flight": dict(thrust_n=(0.0108, 0.0098, 0.0088, 0.0), n_robots=4, run_resistance=0.1,
+                   _seconds=20.0),
 }
 
 
@@ -71,6 +83,11 @@ def make_filter(name, cfg):
     if name == "priority":
         from priority_filter import PriorityFilter
         return PriorityFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m)
+    if name == "evade":
+        from evade_filter import EvadeFilter
+        return EvadeFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m,
+                           reorient_s=cfg.evade_reorient_s, cone_deg=cfg.evade_cone_deg,
+                           burn_s=cfg.evade_burn_s)
     if name in ("fleet", "fleet_strict"):
         from fleet_filter import FleetFilter
         return FleetFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "fleet")
@@ -88,7 +105,11 @@ def coverage(p, box, voxel=0.2):
 
 
 def run_episode(scenario, filt_name, seed, seconds):
-    cfg = Config(blind_spots_json=BLIND, error_model_json=ERR, seed=seed, **SCENARIOS[scenario])
+    t_max = OVERRIDES.get("T_max", Bounds.from_error_model(ERR).T_max)
+    params = dict(SCENARIOS[scenario])
+    seconds = params.pop("_seconds", seconds)
+    cfg = Config(blind_spots_json=BLIND, error_model_json=ERR, seed=seed,
+                 unseen_fail_s=t_max, **params)
     filt = make_filter(filt_name, cfg)
     sim = Simulator(cfg, policy=filt)
     log = sim.run(seconds, log_every=24)  # 10 Hz log
@@ -110,16 +131,21 @@ def run_episode(scenario, filt_name, seed, seconds):
     if filt is not None:
         st = filt.stats
         out |= {"denied_frac": st["denied"] / max(st["requests"], 1), "odd_exits": st["odd_exits"],
+                "speed_exits": st.get("speed_exits", 0),
                 "no_safe_action": st["no_safe_action"], "forced": st["forced"],
                 "fallback_uncertified": st.get("fallback_uncertified", 0)}
     else:
-        out |= {"denied_frac": 0.0, "odd_exits": 0, "no_safe_action": 0, "forced": 0}
+        out |= {"denied_frac": 0.0, "odd_exits": 0, "speed_exits": 0, "no_safe_action": 0, "forced": 0}
     return out
 
 
 def summarize(rows):
     a = lambda k: np.array([r[k] for r in rows], float)  # noqa: E731
     return {"episodes": len(rows), "entries_per_ep": float(a("d_min_entries").mean()),
+            "aware_entries_per_ep": float(a("aware_entries").mean()),
+            "failure_entries_per_ep": float((a("d_min_entries") + a("aware_entries")).mean()),
+            "episodes_with_failure": float(((a("d_min_entries") + a("aware_entries")) > 0).mean()),
+            "speed_exits_per_ep": float(a("speed_exits").mean()),
             "after_certified_burn": int(a("certified_entries").sum()),
             "after_best_effort_burn": int(a("best_effort_entries").sum()),
             "unfiltered_after_thrust": int(a("thrust_entries").sum()),
@@ -170,7 +196,8 @@ def main():
                 bar.update()
             results[sc][fn] = summarize(rows)
             r = results[sc][fn]
-            msg = (f"{sc:12s} {fn:6s} entries/ep {r['entries_per_ep']:.3f} (eps {r['episodes_with_entry']:.0%}; "
+            msg = (f"{sc:12s} {fn:6s} entries/ep {r['entries_per_ep']:.3f} aware/ep {r['aware_entries_per_ep']:.3f} "
+                   f"(eps {r['episodes_with_entry']:.0%}; "
                    f"certified {r['after_certified_burn']}, best-effort {r['after_best_effort_burn']}, "
                    f"coast-only {r['coast_only_entries']}, unfiltered-thrust {r['unfiltered_after_thrust']}) "
                    f"contacts/ep {r['contacts_per_ep']:.3f} closest {r['closest_m']:.3f} m "

@@ -1,0 +1,215 @@
+{
+  "flight": {
+    "none": {
+      "episodes": 50,
+      "entries_per_ep": 0.1,
+      "aware_entries_per_ep": 0.12,
+      "failure_entries_per_ep": 0.22,
+      "episodes_with_failure": 0.16,
+      "speed_exits_per_ep": 0.0,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 5,
+      "coast_only_entries": 0,
+      "episodes_with_entry": 0.04,
+      "contacts_per_ep": 0.08,
+      "closest_m": 0.09046342875386247,
+      "thrust_denied": 0.0,
+      "coverage": 0.036359999999999996,
+      "odd_exits_per_ep": 0.0,
+      "no_safe_action": 0.0,
+      "contact_speed_m_s": {
+        "n": 4,
+        "median": 0.14335,
+        "p90": 0.27312000000000003,
+        "max": 0.2775,
+        "below_5cm_s": 0.5,
+        "below_10cm_s": 0.5,
+        "below_20cm_s": 0.5
+      },
+      "entry_closing_speed_m_s": {
+        "n": 5,
+        "median": 0.0373,
+        "p90": 0.2922,
+        "max": 0.3036,
+        "below_5cm_s": 0.6,
+        "below_10cm_s": 0.6,
+        "below_20cm_s": 0.6
+      }
+    },
+    "coast": {
+      "episodes": 50,
+      "entries_per_ep": 0.0,
+      "aware_entries_per_ep": 0.12,
+      "failure_entries_per_ep": 0.12,
+      "episodes_with_failure": 0.1,
+      "speed_exits_per_ep": 0.14,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 0,
+      "episodes_with_entry": 0.0,
+      "contacts_per_ep": 0.0,
+      "closest_m": 0.22229653274421454,
+      "thrust_denied": 0.6350638277902327,
+      "coverage": 0.020819999999999998,
+      "odd_exits_per_ep": 0.14,
+      "no_safe_action": 10170.0,
+      "contact_speed_m_s": {
+        "n": 0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 0
+      }
+    },
+    "reach": {
+      "episodes": 50,
+      "entries_per_ep": 0.08,
+      "aware_entries_per_ep": 0.12,
+      "failure_entries_per_ep": 0.2,
+      "episodes_with_failure": 0.2,
+      "speed_exits_per_ep": 0.16,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 2,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 2,
+      "episodes_with_entry": 0.08,
+      "contacts_per_ep": 0.08,
+      "closest_m": 0.09061512566011735,
+      "thrust_denied": 0.1429449983317478,
+      "coverage": 0.03496,
+      "odd_exits_per_ep": 0.18,
+      "no_safe_action": 14294.0,
+      "contact_speed_m_s": {
+        "n": 4,
+        "median": 0.1272,
+        "p90": 0.19374,
+        "max": 0.2055,
+        "below_5cm_s": 0.25,
+        "below_10cm_s": 0.5,
+        "below_20cm_s": 0.75
+      },
+      "entry_closing_speed_m_s": {
+        "n": 4,
+        "median": 0.1407,
+        "p90": 0.20829,
+        "max": 0.2259,
+        "below_5cm_s": 0.0,
+        "below_10cm_s": 0.25,
+        "below_20cm_s": 0.75
+      }
+    },
+    "fleet": {
+      "episodes": 50,
+      "entries_per_ep": 0.02,
+      "aware_entries_per_ep": 0.14,
+      "failure_entries_per_ep": 0.16,
+      "episodes_with_failure": 0.16,
+      "speed_exits_per_ep": 0.12,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 1,
+      "episodes_with_entry": 0.02,
+      "contacts_per_ep": 0.02,
+      "closest_m": 0.0902972676277044,
+      "thrust_denied": 0.4373360021631795,
+      "coverage": 0.0294,
+      "odd_exits_per_ep": 0.16,
+      "no_safe_action": 8581.0,
+      "contact_speed_m_s": {
+        "n": 1,
+        "median": 0.0467,
+        "p90": 0.0467,
+        "max": 0.0467,
+        "below_5cm_s": 1.0,
+        "below_10cm_s": 1.0,
+        "below_20cm_s": 1.0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 1,
+        "median": 0.048,
+        "p90": 0.048,
+        "max": 0.048,
+        "below_5cm_s": 1.0,
+        "below_10cm_s": 1.0,
+        "below_20cm_s": 1.0
+      }
+    },
+    "fleet_strict": {
+      "episodes": 50,
+      "entries_per_ep": 0.0,
+      "aware_entries_per_ep": 0.12,
+      "failure_entries_per_ep": 0.12,
+      "episodes_with_failure": 0.12,
+      "speed_exits_per_ep": 0.12,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 0,
+      "episodes_with_entry": 0.0,
+      "contacts_per_ep": 0.0,
+      "closest_m": 0.30893979573361874,
+      "thrust_denied": 0.9181076535984787,
+      "coverage": 0.0083,
+      "odd_exits_per_ep": 0.12,
+      "no_safe_action": 9290.0,
+      "contact_speed_m_s": {
+        "n": 0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 0
+      }
+    },
+    "priority": {
+      "episodes": 50,
+      "entries_per_ep": 0.0,
+      "aware_entries_per_ep": 0.12,
+      "failure_entries_per_ep": 0.12,
+      "episodes_with_failure": 0.1,
+      "speed_exits_per_ep": 0.16,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 0,
+      "episodes_with_entry": 0.0,
+      "contacts_per_ep": 0.0,
+      "closest_m": 0.22229653274421454,
+      "thrust_denied": 0.6756114188377093,
+      "coverage": 0.018460000000000004,
+      "odd_exits_per_ep": 0.16,
+      "no_safe_action": 8768.0,
+      "contact_speed_m_s": {
+        "n": 0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 0
+      }
+    },
+    "evade": {
+      "episodes": 50,
+      "entries_per_ep": 0.0,
+      "aware_entries_per_ep": 0.08,
+      "failure_entries_per_ep": 0.08,
+      "episodes_with_failure": 0.08,
+      "speed_exits_per_ep": 0.18,
+      "after_certified_burn": 0,
+      "after_best_effort_burn": 0,
+      "unfiltered_after_thrust": 0,
+      "coast_only_entries": 0,
+      "episodes_with_entry": 0.0,
+      "contacts_per_ep": 0.0,
+      "closest_m": 0.3544482410399694,
+      "thrust_denied": 0.5355943350886436,
+      "coverage": 0.021039999999999996,
+      "odd_exits_per_ep": 0.18,
+      "no_safe_action": 7348.0,
+      "contact_speed_m_s": {
+        "n": 0
+      },
+      "entry_closing_speed_m_s": {
+        "n": 0
+      }
+    }
+  }
+}

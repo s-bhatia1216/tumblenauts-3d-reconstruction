@@ -1,0 +1,28 @@
+dense / coast: 3 entries after a certified burn
+   {'episode': 26, 't_burn': 152.2, 't_entry': 154.01, 'pair': (1, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}
+   {'episode': 32, 't_burn': 114.3, 't_entry': 116.82, 'pair': (0, 5), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 42, 't_burn': 32.4, 't_entry': 34.98, 'pair': (3, 5), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 1, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+dense / coast_strict: 1 entries after a certified burn
+   {'episode': 42, 't_burn': 32.4, 't_entry': 34.98, 'pair': (3, 5), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 1, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+dense / fleet: 1 entries after a certified burn
+   {'episode': 41, 't_burn': 62.3, 't_entry': 63.9, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+adversarial / coast: 1 entries after a certified burn
+   {'episode': 41, 't_burn': 109.1, 't_entry': 110.58, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': True, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+adversarial / reach: 1 entries after a certified burn
+   {'episode': 32, 't_burn': 142.6, 't_entry': 143.94, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 1, 'contact_with_third_robot': False, 'tumbled_in_between': False}
+adversarial / coast_strict: 2 entries after a certified burn
+   {'episode': 33, 't_burn': 105.9, 't_entry': 105.97, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}
+   {'episode': 33, 't_burn': 105.9, 't_entry': 106.25, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': True, 'tumbled_in_between': False}
+adversarial / reach_strict: 4 entries after a certified burn
+   {'episode': 14, 't_burn': 118.0, 't_entry': 120.97, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': True, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 21, 't_burn': 103.7, 't_entry': 105.75, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 23, 't_burn': 153.8, 't_entry': 156.21, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 34, 't_burn': 155.6, 't_entry': 157.86, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': True, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}
+adversarial / fleet: 5 entries after a certified burn
+   {'episode': 3, 't_burn': 142.1, 't_entry': 144.29, 'pair': (1, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}
+   {'episode': 4, 't_burn': 103.4, 't_entry': 105.75, 'pair': (1, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 31, 't_burn': 32.9, 't_entry': 35.83, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': True, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 46, 't_burn': 30.5, 't_entry': 33.38, 'pair': (0, 1), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+   {'episode': 47, 't_burn': 142.7, 't_entry': 145.68, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': False, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': True}
+out_of_odd / coast: 1 entries after a certified burn
+   {'episode': 30, 't_burn': 118.0, 't_entry': 118.01, 'pair': (0, 2), 'position_bound_exceeded': True, 'velocity_bound_exceeded': True, 'net_bounces': 0, 'contact_with_third_robot': False, 'tumbled_in_between': False}
