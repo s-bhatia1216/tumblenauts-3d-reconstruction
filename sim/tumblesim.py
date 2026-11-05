@@ -33,8 +33,8 @@ from pathlib import Path
 
 import numpy as np
 
-RUN, TUMBLE, COAST = 0, 1, 2
-MODE_NAMES = {RUN: "run", TUMBLE: "tumble", COAST: "coast"}
+RUN, TUMBLE, COAST, EVADE = 0, 1, 2, 3
+MODE_NAMES = {RUN: "run", TUMBLE: "tumble", COAST: "coast", EVADE: "evade"}
 
 
 @dataclass
@@ -48,6 +48,12 @@ class Config:
     # --- actuation (Ramshanker et al. 2026) ---
     mass_kg: float = 0.16                   # paper: 160 g
     thrust_n: float = 0.00306               # paper: 0.060 mN per motor unit; 20% power (51/255) = 3.06 mN
+    #     thrust_n may also be a tuple, one value per robot (measured per-unit thrust;
+    #     ESDP bench tests give 0.9 to 1.1 gram-force = 8.8 to 10.8 mN). 0 = passive drifter.
+    # --- commanded evasive tumble (flywheel reorientation; ASSUMED until firmware tests) ---
+    evade_reorient_s: float = 1.0           # time to slew to a commanded heading
+    evade_cone_deg: float = 30.0            # heading error after the slew
+    evade_burn_s: float = 0.5               # burn length after the slew
     thrust_max_n: float = 0.014             # paper: up to 14 mN (worst case for safety bounds)
     drag_coeff: float = 0.0284              # quadratic drag per mass [1/m]: 82 cm/s terminal at 3.06 mN
     run_s: float = 15.0                     # run phase, fitted to paper Fig. 4C (motion/run_tumble_fit.json)
@@ -67,6 +73,7 @@ class Config:
     blind_spots_json: str = ""              # measured blind spots (any camera); empty = always seen
     error_scale: float = 1.0                # multiply measured errors (out-of-ODD stress tests)
     blind_scale: float = 1.0                # multiply blind-spot durations (out-of-ODD stress tests)
+    unseen_fail_s: float = 0.0              # > 0: a robot unseen longer than this is an "aware" failure event
     # --- onboard cameras (ASSUMED: OV2640 looking along the thrust axis; no onboard footage yet) ---
     camera_fps: float = 59.94               # fixes arrive only on camera frames
     onboard: bool = False
@@ -93,6 +100,7 @@ class State:
     seen: np.ndarray         # (N,) bool, seen this step
     vis_left: np.ndarray     # (N,) seconds left in the current seen/unseen interval
     tier: list = None        # (N,) camera tier of the current seen interval
+    evade_dir: np.ndarray = None  # (N, 3) commanded evade heading (NaN = none)
 
 
 class SensorModel:
@@ -149,6 +157,7 @@ class Simulator:
     def __init__(self, cfg: Config, policy=None):  # policy(sim, state) -> dict(thrust_allowed, force_thrust, force_tumble)
         self.cfg = cfg
         self.rng = np.random.default_rng(cfg.seed)
+        self.thrust = np.resize(np.array(cfg.thrust_n, float), cfg.n_robots)  # per-robot; 0 = drifter
         self.sensor = SensorModel(cfg, self.rng)
         self.policy = policy  # f(sim, state) -> dict(thrust_allowed=(N,) bool, force_tumble=(N,) bool)
         n = cfg.n_robots
@@ -193,7 +202,8 @@ class Simulator:
             heading /= np.linalg.norm(heading, axis=1, keepdims=True)
         st = State(t=0.0, p=p, v=np.zeros((n, 3)), heading=heading,
                    mode=np.full(n, RUN), mode_left=rng.uniform(0, c.run_s, n),  # random phase
-                   firing=rng.random(n) > c.run_resistance,
+                   firing=(rng.random(n) > c.run_resistance) & (self.thrust > 0),
+                   evade_dir=np.full((n, 3), np.nan),
                    p_hat=p.copy(), v_hat=np.zeros((n, 3)), since_seen=np.zeros(n),
                    seen=np.ones(n, bool), vis_left=np.array([self.sensor.draw(i, True) for i in range(n)]),
                    tier=[self.sensor.draw_tier(i) for i in range(n)])
@@ -206,12 +216,37 @@ class Simulator:
         allowed = cmd.get("thrust_allowed", np.ones(n, bool))
         force_tumble = cmd.get("force_tumble", np.zeros(n, bool))
         force_thrust = cmd.get("force_thrust", np.zeros(n, bool))  # run resistance 0: fire during a run
+        evade_cmd = cmd.get("command_evade")  # (N, 3) headings, NaN rows = no command
+        if evade_cmd is not None:
+            for i in np.flatnonzero(np.isfinite(evade_cmd).all(axis=1)):
+                if s.mode[i] != EVADE and self.thrust[i] > 0:
+                    d = np.array(evade_cmd[i], float)
+                    if c.regime == "arena":
+                        d[2] = 0
+                    s.evade_dir[i] = d / (np.linalg.norm(d) + 1e-12)
+                    s.mode[i], s.mode_left[i] = EVADE, c.evade_reorient_s
 
         # mode transitions
         s.mode_left -= c.dt
         for i in range(n):
             if force_tumble[i] and s.mode[i] != TUMBLE:
                 s.mode[i], s.mode_left[i] = TUMBLE, c.tumble_s
+            elif s.mode[i] == EVADE and s.mode_left[i] <= 0:
+                # slew complete: heading is the commanded one, within the cone; then burn
+                d = s.evade_dir[i]
+                perp = np.cross(d, random_unit(rng, 1)[0])
+                while np.linalg.norm(perp) < 1e-6:
+                    perp = np.cross(d, random_unit(rng, 1)[0])
+                perp /= np.linalg.norm(perp)
+                ang = np.radians(c.evade_cone_deg) * rng.random()
+                h = np.cos(ang) * d + np.sin(ang) * perp
+                if c.regime == "arena":
+                    h[2] = 0
+                    h /= np.linalg.norm(h)
+                s.heading[i] = h
+                s.mode[i], s.mode_left[i] = RUN, c.evade_burn_s
+                s.firing[i] = self.thrust[i] > 0
+                s.evade_dir[i] = np.nan
             elif s.mode[i] == RUN and s.mode_left[i] <= 0:
                 s.mode[i], s.mode_left[i] = TUMBLE, c.tumble_s
             elif s.mode[i] in (TUMBLE, COAST) and s.mode_left[i] <= 0:
@@ -226,12 +261,12 @@ class Simulator:
                     h /= np.linalg.norm(h)
                 s.heading[i] = h
                 s.mode[i], s.mode_left[i] = RUN, c.run_s
-                s.firing[i] = rng.random() > c.run_resistance  # paper: run iff u > r
+                s.firing[i] = (rng.random() > c.run_resistance) and self.thrust[i] > 0  # paper: run iff u > r
 
         thrusting = (s.mode == RUN) & (s.firing | force_thrust) & allowed
         self.last_thrusting = thrusting
         self.last_thrust_t[thrusting] = s.t
-        a = np.where(thrusting[:, None], s.heading * (c.thrust_n / c.mass_kg), 0.0)
+        a = np.where(thrusting[:, None], s.heading * (self.thrust / c.mass_kg)[:, None], 0.0)
         speed = np.linalg.norm(s.v, axis=1, keepdims=True)
         a -= c.drag_coeff * speed * s.v
         if c.regime == "arena":
@@ -310,6 +345,7 @@ class Simulator:
     def _sense(self):
         c, s, rng = self.cfg, self.state, self.rng
         s.vis_left -= c.dt
+        prev_unseen = s.since_seen.copy()
         new_frame = int((s.t + c.dt) * c.camera_fps) != int(s.t * c.camera_fps)
         for i in range(c.n_robots):
             if s.vis_left[i] <= 0:
@@ -336,6 +372,10 @@ class Simulator:
                 s.since_seen[i] = 0.0
             else:
                 s.since_seen[i] += c.dt
+        if c.unseen_fail_s > 0:  # loss of awareness is part of the failure set
+            for i in range(c.n_robots):
+                if prev_unseen[i] <= c.unseen_fail_s < s.since_seen[i]:
+                    self.events.append((s.t, "aware", i, float(s.since_seen[i])))
 
     def _onboard(self, i):
         """Robot i seen by a neighbour's onboard camera (camera along its heading)?"""
@@ -375,4 +415,5 @@ class Simulator:
     def summary(self):
         kinds = [e[1] for e in self.events]
         return {"t_end": self.state.t, "d_min_entries": kinds.count("near"),
+                "aware_entries": kinds.count("aware"),
                 "contacts": kinds.count("contact"), "wall_hits": kinds.count("wall")}
