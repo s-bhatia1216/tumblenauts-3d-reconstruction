@@ -1,0 +1,9 @@
+{
+  "dense_seed": 10013,
+  "evp_seed": 10000,
+  "first_evade_s": 0.30000000000000016,
+  "forced_collision": {
+    "seed": 10001,
+    "t_entry_s": 142.27
+  }
+}
