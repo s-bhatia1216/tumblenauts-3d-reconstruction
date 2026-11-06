@@ -39,7 +39,7 @@ TRAIL_S = 4.0
 ROBOT_NAMES = ["Robot A", "Robot B", "Robot 7"]
 ROBOT_COLORS = ["#3B4756", "#D23C8C", "#E46E22", "#2E8B57", "#2F6FA8", "#8E44AD"]
 DANGER, WARN, INK, MUTED = "#C8323F", "#C98A00", "#16202B", "#5A6878"
-MODE = ["run", "tumble", "coast"]
+MODE = ["run", "tumble", "coast", "evade (slew)"]
 
 
 # ---------------------------------------------------------------- recording
@@ -226,10 +226,15 @@ class Replay:
         plt.show()
 
     # ------------------------------------------------------------ video
-    def save(self, path, fps=HZ, orbit_deg_per_s=6.0):
+    def save(self, path, fps=HZ, orbit_deg_per_s=6.0, width_px=None):
         import video_io
         from tqdm import tqdm
-        self.fig.set_size_inches(14, 7.6)
+        if width_px:
+            w_in = (2 * (width_px // 2)) / 100
+            self.fig.set_size_inches(w_in, 2 * int(w_in * 7.6 / 14 / 2 * 100) / 100 / 1.0)
+        else:
+            self.fig.set_size_inches(14, 7.6)
+        dup = max(int(round(fps / HZ)), 1)  # duplicate frames to reach the container fps
         for c, ax in enumerate(self.axes):
             ax.set_position([0.01 + 0.5 * c, 0.25, 0.48, 0.61])
         self.fig.canvas.draw()
@@ -239,7 +244,8 @@ class Replay:
             self.draw(k, azim=self.view[1] + orbit_deg_per_s * k / HZ)
             self.fig.canvas.draw()
             img = np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3]
-            writer.write(img[:, :, ::-1])
+            for _ in range(dup):
+                writer.write(img[:, :, ::-1])
         writer.release()
 
 
@@ -251,16 +257,25 @@ def main():
     ap.add_argument("--seconds", type=float, default=60)
     ap.add_argument("--show", action="store_true", help="open the interactive window")
     ap.add_argument("--save", help="write an MP4 (H.264) instead")
+    ap.add_argument("--title", help="replace the default title bar")
+    ap.add_argument("--save-fps", type=int, help="container fps (frames duplicated from the 15 Hz recording)")
+    ap.add_argument("--width-px", type=int, help="output width in pixels (default 1400)")
     args = ap.parse_args()
     if args.save:
         matplotlib.use("Agg")
     cfg, none_run = record(args.scenario, "none", args.seed, args.seconds)
     _, filt_run = record(args.scenario, args.filter, args.seed, args.seconds)
-    name = {"coast": "Filter A: coast barrier", "reach": "Filter B: reachability"}.get(args.filter, args.filter)
+    name = {"none": "No filter", "coast": "Filter A: coast barrier", "reach": "Filter B: reachability",
+            "coast_strict": "Filter A (strict)", "reach_strict": "Filter B (strict)",
+            "fleet": "Filter F: fleet predictive monitor", "fleet_strict": "Filter F (strict)",
+            "priority": "Filter P: priority recovery", "evade": "Filter E: evasive tumble"}.get(args.filter,
+                                                                                                args.filter)
     print(f"no filter: {len(none_run['entries'])} entries, {name}: {len(filt_run['entries'])} entries")
     rp = Replay(cfg, [none_run, filt_run], ["No filter", name], args.scenario)
+    if args.title:
+        rp.fig.suptitle(args.title, fontsize=13, y=0.975)
     if args.save:
-        rp.save(args.save)
+        rp.save(args.save, fps=args.save_fps or HZ, width_px=args.width_px)
         print(f"wrote {args.save}")
     else:
         rp.interactive()
