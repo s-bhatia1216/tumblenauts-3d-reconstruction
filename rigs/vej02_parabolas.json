@@ -1,0 +1,630 @@
+{
+  "note": "0g windows from mid-band engine-noise dips on the reference camera, validated against PA 'injection' calls; times are seconds into each camera's file (camera clocks differ; offsets from audio cross-correlation, spread <= 5 ms). Window edges include ~3-5 s of spool margin.",
+  "fps": 50.0,
+  "parabolas": [
+    {
+      "parabola": 0,
+      "half": "half1",
+      "ref_start_s": 70.9,
+      "ref_end_s": 91.9,
+      "dur_s": 21.0,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120031933_0008_D.MP4",
+          "start_s": 70.9,
+          "end_s": 91.9
+        },
+        "pink_rod": {
+          "file": "DJI_20261120031955_0016_D.MP4",
+          "start_s": 57.47,
+          "end_s": 78.47
+        },
+        "blue_polka": {
+          "file": "DJI_20261120031947_0007_D.MP4",
+          "start_s": 52.2,
+          "end_s": 73.2
+        },
+        "pink_polka": {
+          "file": "DJI_20261120032019_0008_D_PP01.MP4",
+          "start_s": 30.55,
+          "end_s": 51.55
+        },
+        "black_polka": {
+          "file": "DJI_20261120032015_0007_D.MP4",
+          "start_s": 25.71,
+          "end_s": 46.71
+        },
+        "body_cam": {
+          "file": "DJI_20261120031923_0008_D.MP4",
+          "start_s": 102.18,
+          "end_s": 123.18
+        }
+      }
+    },
+    {
+      "parabola": 1,
+      "half": "half1",
+      "ref_start_s": 937.7,
+      "ref_end_s": 969.7,
+      "dur_s": 32.0,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120031933_0008_D.MP4",
+          "start_s": 937.7,
+          "end_s": 969.7
+        },
+        "pink_rod": {
+          "file": "DJI_20261120031955_0016_D.MP4",
+          "start_s": 924.27,
+          "end_s": 956.27
+        },
+        "blue_polka": {
+          "file": "DJI_20261120031947_0007_D.MP4",
+          "start_s": 919.0,
+          "end_s": 951.0
+        },
+        "pink_polka": {
+          "file": "DJI_20261120032019_0008_D_PP01.MP4",
+          "start_s": 897.35,
+          "end_s": 929.35
+        },
+        "black_polka": {
+          "file": "DJI_20261120032015_0007_D.MP4",
+          "start_s": 892.51,
+          "end_s": 924.51
+        },
+        "body_cam": {
+          "file": "DJI_20261120031923_0008_D.MP4",
+          "start_s": 968.98,
+          "end_s": 1000.98
+        }
+      }
+    },
+    {
+      "parabola": 2,
+      "half": "half1",
+      "ref_start_s": 1120.5,
+      "ref_end_s": 1145.9,
+      "dur_s": 25.3,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120031933_0008_D.MP4",
+          "start_s": 1120.5,
+          "end_s": 1145.9
+        },
+        "pink_rod": {
+          "file": "DJI_20261120031955_0016_D.MP4",
+          "start_s": 1107.07,
+          "end_s": 1132.47
+        },
+        "blue_polka": {
+          "file": "DJI_20261120031947_0007_D.MP4",
+          "start_s": 1101.8,
+          "end_s": 1127.2
+        },
+        "pink_polka": {
+          "file": "DJI_20261120032019_0008_D_PP01.MP4",
+          "start_s": 1080.15,
+          "end_s": 1105.55
+        },
+        "black_polka": {
+          "file": "DJI_20261120032015_0007_D.MP4",
+          "start_s": 1075.31,
+          "end_s": 1100.71
+        },
+        "body_cam": {
+          "file": "DJI_20261120031923_0008_D.MP4",
+          "start_s": 1151.78,
+          "end_s": 1177.18
+        }
+      }
+    },
+    {
+      "parabola": 3,
+      "half": "half1",
+      "ref_start_s": 1298.7,
+      "ref_end_s": 1325.8,
+      "dur_s": 27.1,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120031933_0008_D.MP4",
+          "start_s": 1298.7,
+          "end_s": 1325.8
+        },
+        "pink_rod": {
+          "file": "DJI_20261120031955_0016_D.MP4",
+          "start_s": 1285.27,
+          "end_s": 1312.37
+        },
+        "blue_polka": {
+          "file": "DJI_20261120031947_0007_D.MP4",
+          "start_s": 1280.0,
+          "end_s": 1307.1
+        },
+        "pink_polka": {
+          "file": "DJI_20261120032019_0008_D_PP01.MP4",
+          "start_s": 1258.35,
+          "end_s": 1285.45
+        },
+        "black_polka": {
+          "file": "DJI_20261120032015_0007_D.MP4",
+          "start_s": 1253.51,
+          "end_s": 1280.61
+        },
+        "body_cam": {
+          "file": "DJI_20261120031923_0008_D.MP4",
+          "start_s": 1329.98,
+          "end_s": 1357.08
+        }
+      }
+    },
+    {
+      "parabola": 4,
+      "half": "half1",
+      "ref_start_s": 1480.4,
+      "ref_end_s": 1507.1,
+      "dur_s": 26.6,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120031933_0008_D.MP4",
+          "start_s": 1480.4,
+          "end_s": 1507.1
+        },
+        "pink_rod": {
+          "file": "DJI_20261120031955_0016_D.MP4",
+          "start_s": 1466.97,
+          "end_s": 1493.67
+        },
+        "blue_polka": {
+          "file": "DJI_20261120031947_0007_D.MP4",
+          "start_s": 1461.7,
+          "end_s": 1488.4
+        },
+        "pink_polka": {
+          "file": "DJI_20261120032019_0008_D_PP01.MP4",
+          "start_s": 1440.05,
+          "end_s": 1466.75
+        },
+        "black_polka": {
+          "file": "DJI_20261120032015_0007_D.MP4",
+          "start_s": 1435.21,
+          "end_s": 1461.91
+        },
+        "body_cam": {
+          "file": "DJI_20261120031923_0008_D.MP4",
+          "start_s": 1511.68,
+          "end_s": 1538.38
+        }
+      }
+    },
+    {
+      "parabola": 5,
+      "half": "half1",
+      "ref_start_s": 1658.6,
+      "ref_end_s": 1681.2,
+      "dur_s": 22.5,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120031933_0008_D.MP4",
+          "start_s": 1658.6,
+          "end_s": 1681.2
+        },
+        "pink_rod": {
+          "file": "DJI_20261120031955_0016_D.MP4",
+          "start_s": 1645.17,
+          "end_s": 1667.77
+        },
+        "blue_polka": {
+          "file": "DJI_20261120031947_0007_D.MP4",
+          "start_s": 1639.9,
+          "end_s": 1662.5
+        },
+        "pink_polka": {
+          "file": "DJI_20261120032019_0008_D_PP01.MP4",
+          "start_s": 1618.25,
+          "end_s": 1640.85
+        },
+        "black_polka": {
+          "file": "DJI_20261120032015_0007_D.MP4",
+          "start_s": 1613.41,
+          "end_s": 1636.01
+        },
+        "body_cam": {
+          "file": "DJI_20261120031923_0008_D.MP4",
+          "start_s": 1689.88,
+          "end_s": 1712.48
+        }
+      }
+    },
+    {
+      "parabola": 6,
+      "half": "half2",
+      "ref_start_s": 20.2,
+      "ref_end_s": 45.6,
+      "dur_s": 25.3,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 20.2,
+          "end_s": 45.6
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 8.26,
+          "end_s": 33.66
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 0.13,
+          "end_s": 25.53
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": -17.48,
+          "end_s": 7.92
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": -22.77,
+          "end_s": 2.63
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": -82.66,
+          "end_s": -57.26
+        }
+      }
+    },
+    {
+      "parabola": 7,
+      "half": "half2",
+      "ref_start_s": 258.8,
+      "ref_end_s": 274.2,
+      "dur_s": 15.4,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 258.8,
+          "end_s": 274.2
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 246.86,
+          "end_s": 262.26
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 238.73,
+          "end_s": 254.13
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 221.12,
+          "end_s": 236.52
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 215.83,
+          "end_s": 231.23
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 155.94,
+          "end_s": 171.34
+        }
+      }
+    },
+    {
+      "parabola": 8,
+      "half": "half2",
+      "ref_start_s": 438.3,
+      "ref_end_s": 466.7,
+      "dur_s": 28.4,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 438.3,
+          "end_s": 466.7
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 426.36,
+          "end_s": 454.76
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 418.23,
+          "end_s": 446.63
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 400.62,
+          "end_s": 429.02
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 395.33,
+          "end_s": 423.73
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 335.44,
+          "end_s": 363.84
+        }
+      }
+    },
+    {
+      "parabola": 9,
+      "half": "half2",
+      "ref_start_s": 616.2,
+      "ref_end_s": 642.3,
+      "dur_s": 26.1,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 616.2,
+          "end_s": 642.3
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 604.26,
+          "end_s": 630.36
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 596.13,
+          "end_s": 622.23
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 578.52,
+          "end_s": 604.62
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 573.23,
+          "end_s": 599.33
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 513.34,
+          "end_s": 539.44
+        }
+      }
+    },
+    {
+      "parabola": 10,
+      "half": "half2",
+      "ref_start_s": 798.7,
+      "ref_end_s": 824.6,
+      "dur_s": 25.9,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 798.7,
+          "end_s": 824.6
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 786.76,
+          "end_s": 812.66
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 778.63,
+          "end_s": 804.53
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 761.02,
+          "end_s": 786.92
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 755.73,
+          "end_s": 781.63
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 695.84,
+          "end_s": 721.74
+        }
+      }
+    },
+    {
+      "parabola": 11,
+      "half": "half2",
+      "ref_start_s": 1218.0,
+      "ref_end_s": 1243.9,
+      "dur_s": 25.9,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 1218.0,
+          "end_s": 1243.9
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 1206.06,
+          "end_s": 1231.96
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 1197.93,
+          "end_s": 1223.83
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 1180.32,
+          "end_s": 1206.22
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 1175.03,
+          "end_s": 1200.93
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 1115.14,
+          "end_s": 1141.04
+        }
+      }
+    },
+    {
+      "parabola": 12,
+      "half": "half2",
+      "ref_start_s": 1401.3,
+      "ref_end_s": 1423.9,
+      "dur_s": 22.5,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 1401.3,
+          "end_s": 1423.9
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 1389.36,
+          "end_s": 1411.96
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 1381.23,
+          "end_s": 1403.83
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 1363.62,
+          "end_s": 1386.22
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 1358.33,
+          "end_s": 1380.93
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 1298.44,
+          "end_s": 1321.04
+        }
+      }
+    },
+    {
+      "parabola": 13,
+      "half": "half2",
+      "ref_start_s": 1575.4,
+      "ref_end_s": 1606.4,
+      "dur_s": 31.0,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 1575.4,
+          "end_s": 1606.4
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 1563.46,
+          "end_s": 1594.46
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 1555.33,
+          "end_s": 1586.33
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 1537.72,
+          "end_s": 1568.72
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 1532.43,
+          "end_s": 1563.43
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 1472.54,
+          "end_s": 1503.54
+        }
+      }
+    },
+    {
+      "parabola": 14,
+      "half": "half2",
+      "ref_start_s": 1757.2,
+      "ref_end_s": 1782.0,
+      "dur_s": 24.8,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 1757.2,
+          "end_s": 1782.0
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 1745.26,
+          "end_s": 1770.06
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 1737.13,
+          "end_s": 1761.93
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 1719.52,
+          "end_s": 1744.32
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 1714.23,
+          "end_s": 1739.03
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 1654.34,
+          "end_s": 1679.14
+        }
+      }
+    },
+    {
+      "parabola": 15,
+      "half": "half2",
+      "ref_start_s": 1939.5,
+      "ref_end_s": 1975.6,
+      "dur_s": 36.1,
+      "cameras": {
+        "blue_rod": {
+          "file": "DJI_20261120035358_0009_D.MP4",
+          "start_s": 1939.5,
+          "end_s": 1975.6
+        },
+        "pink_rod": {
+          "file": "DJI_20261120035418_0017_D.MP4",
+          "start_s": 1927.56,
+          "end_s": 1963.66
+        },
+        "blue_polka": {
+          "file": "DJI_20261120035413_0008_D.MP4",
+          "start_s": 1919.43,
+          "end_s": 1955.53
+        },
+        "pink_polka": {
+          "file": "DJI_20261120035441_0009_D_PP01.MP4",
+          "start_s": 1901.82,
+          "end_s": 1937.92
+        },
+        "black_polka": {
+          "file": "DJI_20261120035437_0008_D.MP4",
+          "start_s": 1896.53,
+          "end_s": 1932.63
+        },
+        "body_cam": {
+          "file": "DJI_20261120035601_0009_D.MP4",
+          "start_s": 1836.64,
+          "end_s": 1872.74
+        }
+      }
+    }
+  ]
+}

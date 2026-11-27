@@ -1,0 +1,99 @@
+{
+  "sr": 8000,
+  "halves": {
+    "half1": {
+      "reference": "Blue/DJI_20261120031933_0008_D.MP4",
+      "offsets_s": {
+        "blue_rod": {
+          "offset": 0.0,
+          "spread": 0.0,
+          "file": "DJI_20261120031933_0008_D.MP4"
+        },
+        "pink_rod": {
+          "offset": 13.433,
+          "spread": 0.001,
+          "guess_from_filenames": 22,
+          "n_windows": 3,
+          "file": "DJI_20261120031955_0016_D.MP4"
+        },
+        "blue_polka": {
+          "offset": 18.699,
+          "spread": 0.001,
+          "guess_from_filenames": 14,
+          "n_windows": 3,
+          "file": "DJI_20261120031947_0007_D.MP4"
+        },
+        "pink_polka": {
+          "offset": 40.352,
+          "spread": 0.004,
+          "guess_from_filenames": 46,
+          "n_windows": 3,
+          "file": "DJI_20261120032019_0008_D_PP01.MP4"
+        },
+        "black_polka": {
+          "offset": 45.194,
+          "spread": 0.003,
+          "guess_from_filenames": 42,
+          "n_windows": 3,
+          "file": "DJI_20261120032015_0007_D.MP4"
+        },
+        "body_cam": {
+          "offset": -31.275,
+          "spread": 0.002,
+          "guess_from_filenames": -10,
+          "n_windows": 3,
+          "file": "DJI_20261120031923_0008_D.MP4"
+        }
+      },
+      "parabolas": [],
+      "n_bursts": 0
+    },
+    "half2": {
+      "reference": "Blue/DJI_20261120035358_0009_D.MP4",
+      "offsets_s": {
+        "blue_rod": {
+          "offset": 0.0,
+          "spread": 0.0,
+          "file": "DJI_20261120035358_0009_D.MP4"
+        },
+        "pink_rod": {
+          "offset": 11.944,
+          "spread": 0.001,
+          "guess_from_filenames": 20,
+          "n_windows": 3,
+          "file": "DJI_20261120035418_0017_D.MP4"
+        },
+        "blue_polka": {
+          "offset": 20.066,
+          "spread": 0.003,
+          "guess_from_filenames": 15,
+          "n_windows": 3,
+          "file": "DJI_20261120035413_0008_D.MP4"
+        },
+        "pink_polka": {
+          "offset": 37.682,
+          "spread": 0.003,
+          "guess_from_filenames": 43,
+          "n_windows": 3,
+          "file": "DJI_20261120035441_0009_D_PP01.MP4"
+        },
+        "black_polka": {
+          "offset": 42.971,
+          "spread": 0.001,
+          "guess_from_filenames": 39,
+          "n_windows": 3,
+          "file": "DJI_20261120035437_0008_D.MP4"
+        },
+        "body_cam": {
+          "offset": 102.859,
+          "spread": 0.005,
+          "guess_from_filenames": 123,
+          "n_windows": 3,
+          "file": "DJI_20261120035601_0009_D.MP4"
+        }
+      },
+      "parabolas": [],
+      "n_bursts": 0
+    }
+  }
+}
