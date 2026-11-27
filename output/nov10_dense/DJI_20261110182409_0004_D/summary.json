@@ -1,0 +1,20 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/runs nov 10/blue rod camera/DJI_20261110182409_0004_D.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 119.88,
+  "frames_processed": 1199,
+  "frames_with_any_tag": 205,
+  "pct_frames_with_tag": 17.1,
+  "detections_per_tag": {
+    "tag16h5:0": 11,
+    "tag16h5:2": 86,
+    "tag16h5:20": 3,
+    "tag16h5:25": 1,
+    "tag16h5:28": 1,
+    "tag16h5:3": 7,
+    "tag16h5:4": 31,
+    "tag16h5:5": 24,
+    "tag25h9:3": 43
+  }
+}
