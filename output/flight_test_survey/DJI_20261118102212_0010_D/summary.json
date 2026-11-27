@@ -1,0 +1,14 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/testing videos on plane setup/DJI_20261118102212_0010_D.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 50.0,
+  "frames_processed": 95,
+  "frames_with_any_tag": 36,
+  "pct_frames_with_tag": 37.9,
+  "detections_per_tag": {
+    "tag16h5:3": 14,
+    "tag16h5:5": 8,
+    "tag25h9:1": 18
+  }
+}

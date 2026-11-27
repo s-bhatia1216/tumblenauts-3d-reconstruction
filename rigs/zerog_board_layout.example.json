@@ -1,0 +1,11 @@
+{
+  "comment": "Template for the mattress ChArUco layout. origin_xy_m is the printed chess area's lower-left corner (reading the print) measured from the net origin corner; yaw_deg rotates the print's reading axis from world +x. Fill from the launch-day measurements.",
+  "boards": [
+    {"name": "B1", "origin_xy_m": [0.30, 0.30], "yaw_deg": 0.0, "squares": [5, 4],
+     "square_m": 0.100, "marker_ratio": 0.75, "legacy": true, "dict": "DICT_4X4_50",
+     "marker_id_start": 0},
+    {"name": "B2", "origin_xy_m": [1.20, 1.20], "yaw_deg": 0.0, "squares": [5, 4],
+     "square_m": 0.100, "marker_ratio": 0.75, "legacy": true, "dict": "DICT_4X4_50",
+     "marker_id_start": 10}
+  ]
+}
