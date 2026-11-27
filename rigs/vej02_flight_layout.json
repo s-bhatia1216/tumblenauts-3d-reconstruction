@@ -1,0 +1,63 @@
+{
+  "_source": "Filled 'Zero-G Flight Checklists' packet (VEJ02 campaign), scanned 2026-11-26; flight flown 2026-11-20 from Bordeaux (Novespace).",
+  "_conventions": {
+    "units": "cm on the sheets; tag/camera xyz as written, NOT yet reconciled",
+    "world_frame_per_sheet": "printed on both sheets: origin at tag 0's UPPER-LEFT corner, x parallel to the rod edge pointing tag 0 -> tag 1, y parallel to the polka edge POSITIVE AWAY FROM THE RODS (rod cameras have negative y), z up; lens h = lens height above the FLOOR; tilt = degrees below horizontal; tags measured to their upper-left corner",
+    "ambiguity": "tag 0's own row reads (+18,-6,0) even though the frame nominally starts at its UL corner, and a handwritten 'global origin' marks the arena corner on the tag-0 edge - so the handwritten numbers are likely from that arena corner, offset (18,-6) from tag 0. Resolve empirically: solve each camera from tags 0/1, then check predicted vs measured positions of tags 2,4-9.",
+    "anchor_tag_size_m": 0.182,
+    "anchor_tag_note": "FLIGHT anchors are fresh 190 mm prints, black square 182 mm (packet p.2). The lab anchors were 155 mm - do NOT reuse --tag-size 0.155 on flight footage."
+  },
+  "camera_settings_as_flown": {
+    "resolution": "4K 16:9", "fps": 50, "stabilization": "OFF", "fov": "Ultrawide",
+    "exposure": "Manual 1/50 s, ISO 400", "white_balance": "Manual 3200 K",
+    "image_adjustment": "+2", "audio": "ON",
+    "note": "Novespace-recommended LED settings; 1/50 shutter = full-frame-time blur on fast motion"
+  },
+  "arena_cm": {
+    "polka_edge_length": 200, "rod_edge_length": 215,
+    "mattress_height_floor_to_top": 10, "net_height_above_mattress": [155, 210]
+  },
+  "cameras": {
+    "pink_polka": {"mount": "floor sticky+stand", "xy_cm": [215, -55], "lens_h_cm": 34.5, "tilt": null,
+                    "note": "no plain tilt; orientation handwritten as Euler xyz (x:+20deg, z:+36deg), right-hand rule"},
+    "black_polka": {"mount": "floor sticky+stand", "xy_cm": [215, -99], "lens_h_cm": 22, "tilt": 0},
+    "blue_polka": {"mount": "floor sticky+stand", "xy_cm": [0, -93], "lens_h_cm": 21, "tilt": 0},
+    "blue_rod": {"mount": "clamp", "xy_cm": [127, -143], "lens_h_cm": 157.5, "tilt": 0},
+    "pink_rod": {"mount": "clamp", "xy_cm": [51, -143], "lens_h_cm": 157.5, "tilt": 0},
+    "body_cam": {"mount": "chest, Op2 (Sneha)", "note": "moving camera; pose per-frame from anchors"}
+  },
+  "anchor_tags_tag36h11_cm_UL_corner": {
+    "0": {"xyz": [18, -6, 0], "where": "mattress, origin end"},
+    "1": {"xyz": [161, -7, 0], "where": "mattress, +x"},
+    "2": {"xyz": [30, -86, 0], "where": "mattress"},
+    "3": {"xyz": null, "where": "REMOVED - not taped, fell off"},
+    "4": {"xyz": [27, 0, 161], "facing": "-y"},
+    "5": {"xyz": [122, 0, 159], "facing": "-y"},
+    "6": {"xyz": [0, -98, 104.5], "facing": "+x"},
+    "7": {"xyz": [215, -93.5, 104], "facing": "-x"},
+    "8": {"xyz": [70, 0, 103], "facing": "-y"},
+    "9": {"xyz": [0, -154.5, 68.5], "facing": "+x"}
+  },
+  "camera_check_1_tags_seen": {
+    "pink_polka": [6, 8], "black_polka": [6, 8], "blue_polka": [8, 5, 7, 2],
+    "blue_rod": [0, 1, 4, 5, 7, 8], "pink_rod": [0, 1, 4, 5, 6]
+  },
+  "fleet_rounds": {
+    "round_1": {"active": ["Z3 Pembroke", "Z4 Wakanda", "Z5 Dora"], "drifter": "Z6 Barbie"},
+    "round_2": {"active": ["Z1 Midnight", "Z7 Sunset", "Z10 Mermaid"], "drifter": "Z9 Frozen"},
+    "spares": ["Z2 Alpine", "Z8 Baja"]
+  },
+  "parabola_log_partial": {
+    "0": {"program": "motor sweep (test run)"},
+    "1": {"program": "motor sweep-150", "note": "on-floor start - escaped"},
+    "2": {"program": "motor sweep-150"},
+    "3": {"program": "motor sweep-250", "note": "now holding Pembroke + Wakanda (impulse 2 s or 4 s unclear, 2 items)"},
+    "sets": "Set 1 = motor sweep #1-2 then random walk from #3; Sets 2-3 random walk; rows 4-15 to be filled from video/audio",
+    "rhythm": "~24 s pull-up 1.8 g, ~22 s 0g, ~24 s pull-out; parabolas 3 min apart in series of 5, ~8 min between series"
+  },
+  "audio_cues": {
+    "sync": "'Mark, sync one' + 3 claps ~1 s apart + 5 s robot LED hold; repeated after any camera restart and at final sync",
+    "pa_words_for_0g_window": "PA calls: pull up, 30deg, 40deg, INJECTION (start of 0g), 20, 30, pull out (end). 0g sections are short - segment by the word 'injection'",
+    "slate": "'Mark, session start/parabola [n]/set [n]...' spoken near a rig camera in 1 g phases"
+  }
+}
