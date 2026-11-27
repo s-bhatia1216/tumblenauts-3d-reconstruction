@@ -175,6 +175,8 @@ def main():
     ap.add_argument("--out", default="safety/out")
     ap.add_argument("--horizon", type=float)
     ap.add_argument("--nu", type=float)
+    ap.add_argument("--save-episodes", action="store_true",
+                    help="also store per-episode arrays in results.json (for error bars and paired tests)")
     args = ap.parse_args()
     if args.horizon:
         OVERRIDES["horizon"] = args.horizon
@@ -195,6 +197,13 @@ def main():
                 rows.append(run_episode(sc, fn, 10_000 + ep, args.seconds))
                 bar.update()
             results[sc][fn] = summarize(rows)
+            if args.save_episodes:
+                results[sc][fn]["per_episode"] = {
+                    "proximity_entries": [r["d_min_entries"] for r in rows],
+                    "aware_entries": [r["aware_entries"] for r in rows],
+                    "fast_contacts": [sum(1 for v in r["contact_speeds"] if v >= 0.10) for r in rows],
+                    "denied_pct": [round(100 * r["denied_frac"], 3) for r in rows],
+                    "coverage_pct": [round(100 * r["coverage"], 3) for r in rows]}
             r = results[sc][fn]
             msg = (f"{sc:12s} {fn:6s} entries/ep {r['entries_per_ep']:.3f} aware/ep {r['aware_entries_per_ep']:.3f} "
                    f"(eps {r['episodes_with_entry']:.0%}; "
