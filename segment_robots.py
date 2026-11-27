@@ -142,6 +142,10 @@ def main():
     mask_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "legend.json").write_text(json.dumps(legend, indent=2))
 
+    if not todo:
+        print(f"{video.name}: no frames with robot detections, nothing to segment")
+        return
+
     model_path = Path("models") / args.model
     predictor = SAM2Predictor(overrides=dict(
         model=str(model_path if model_path.exists() else args.model),
@@ -156,7 +160,7 @@ def main():
         csv_w.writerow(["frame", "time_s", "robot", "tags", "x0", "y0", "x1", "y1",
                         "area_px", "cx", "cy", "sam_score"])
         done = 0
-        for idx, frame in video_io.frames(video, color=True):
+        for idx, frame in video_io.frames(video, color=True, start_frame=todo[0] if todo else 0):
             if idx > todo[-1]:
                 break
             if idx not in todo_set:
