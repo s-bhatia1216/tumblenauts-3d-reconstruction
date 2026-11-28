@@ -40,7 +40,7 @@ for n, cam, video, out in jobs:
         time.sleep(60)
     time.sleep(5)   # let the writer finish the csv
     print(f"== p{n:02d} {cam}", flush=True)
-    r = subprocess.run([PY, str(REPO / "segment_robots.py"), str(video),
+    r = subprocess.run([PY, str(REPO / "reconstruction/segment_robots.py"), str(video),
                         "--out", str(out), "--robots", str(REPO / "robots_zerog.json"),
                         "--stride", "1", "--device", "mps"],
                        cwd=REPO, capture_output=True, text=True)

@@ -29,7 +29,7 @@ for n, cam, video, s, e in jobs:
         print(f"skip p{n:02d} {cam}", flush=True)
         continue
     print(f"== p{n:02d} {cam} {s:.1f}-{e:.1f}s", flush=True)
-    r = subprocess.run([PY, str(REPO / "detect_tags.py"), str(video),
+    r = subprocess.run([PY, str(REPO / "reconstruction/detect_tags.py"), str(video),
                         "--robots", str(REPO / "robots_zerog.json"),
                         "--out", str(out), "--stride", "5",
                         "--start-s", f"{s:.2f}", "--end-s", f"{e:.2f}",

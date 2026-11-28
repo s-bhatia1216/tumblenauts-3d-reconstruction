@@ -30,7 +30,7 @@ for i, (n, cam, video) in enumerate(jobs):
         print(f"skip {key} (already dense)", flush=True)
         continue
     print(f"== {key}  [{i}/{len(jobs)}  {(time.time()-t0)/60:.0f} min]", flush=True)
-    r = subprocess.run([PY, str(REPO / "segment_robots.py"), str(video),
+    r = subprocess.run([PY, str(REPO / "reconstruction/segment_robots.py"), str(video),
                         "--out", str(out), "--detections", str(det),
                         "--robots", str(REPO / "robots_zerog.json"),
                         "--coast-s", "4", "--device", "mps"],

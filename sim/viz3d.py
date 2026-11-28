@@ -26,7 +26,7 @@ import matplotlib
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "reconstruction"))
 sys.path.insert(0, str(ROOT / "sim"))
 sys.path.insert(0, str(ROOT / "safety"))
 import evaluate as ev  # noqa: E402

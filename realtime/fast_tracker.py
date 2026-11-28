@@ -33,7 +33,7 @@ import numpy as np
 from pupil_apriltags import Detector
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "reconstruction"))
 import video_io  # noqa: E402
 from calibrate_from_tags import tag_object_points  # noqa: E402
 from detect_tags import side_length  # noqa: E402

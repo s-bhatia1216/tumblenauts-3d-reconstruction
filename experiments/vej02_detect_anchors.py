@@ -10,7 +10,7 @@ import numpy as np
 from pupil_apriltags import Detector
 
 import sys
-sys.path.insert(0, "/Users/sonalbhatia/Desktop/tumblenauts/tumblenauts-3d-reconstruction")
+sys.path.insert(0, "/Users/sonalbhatia/Desktop/tumblenauts/tumblenauts-3d-reconstruction/reconstruction")
 import video_io  # noqa: E402
 
 ROOT = Path("/Users/sonalbhatia/Desktop/tumblenauts/Nov26ZeroG/DJICameras_RawVideos")

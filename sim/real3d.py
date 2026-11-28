@@ -32,8 +32,7 @@ import matplotlib
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "tracks"))
+sys.path.insert(0, str(ROOT / "reconstruction"))
 import video_io  # noqa: E402
 import relative_tracks as rt  # noqa: E402
 from calibrate_from_tags import tag_object_points  # noqa: E402

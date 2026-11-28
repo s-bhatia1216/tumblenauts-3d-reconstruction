@@ -55,32 +55,61 @@ checkpoints in `models/tap/` (download links are in `experiments/tap_velocity.py
 
 ## Repository map
 
+The work has two research branches, and the tree is split along that line:
+
+**Branch 1 — ZeroG 3D reconstruction** (microgravity validation of the robots,
+the data analysis behind the next paper after the ants paper). All code in
+`reconstruction/`, all data in `rigs/`, `output/`, `tracks/`, `calib/`:
+
 ```
-video_io.py              fast video reading (hardware decode) and H.264 writing
-detect_tags.py           AprilTag detection, one video or a folder
-segment_robots.py        SAM 2 robot outlines from tag detections
-sync_cameras.py          audio-based multi-camera sync, trim, audio removal
-detect_synced.py         tag detection at the same instants in every camera
-progress.py              live progress bars for long jobs
-robots.json              which tags belong to which robot
-rigs/                    camera layouts (tape-measured for 2026-10-15)
+reconstruction/
+  video_io.py            fast video reading (hardware decode) and H.264 writing
+  detect_tags.py         AprilTag detection, one video or a folder
+  segment_robots.py      SAM 2 robot outlines from tag detections; --coast-s
+                         propagates masks between tag fixes
+  sync_cameras.py        audio-based multi-camera sync, trim, audio removal
+  detect_synced.py       tag detection at the same instants in every camera
+  progress.py            live progress bars for long jobs
+  calibrate_cameras.py   lens calibration from a ChArUco board video
+  calibrate_from_tags.py lens calibration from the robots' tags (experimental)
+  bundle_adjust.py       joint multi-camera calibration (superseded by rig_bundle)
+  camera_poses.py        camera world poses from the printed anchor tags
+  anchor_bridge.py       bridge anchor tags between cameras (rig_bundle init)
+  rig_bundle.py          joint two-half bundle adjustment of the flight rig
+                         (lens + tag poses + camera poses)
+  triangulate_robots.py  whole-robot 3D tracks by crossing SAM 2 mask rays
+  world_tracks.py        world-frame tracks from tag PnP
+  relative_tracks.py     relative 3D tracks (pre-flight sessions)
+  error_model.py         measured tracking-error model
 
-calibrate_cameras.py     lens calibration from a ChArUco board video
-calibrate_from_tags.py   lens calibration from the robots' tags (experimental)
-bundle_adjust.py         joint multi-camera calibration (experimental, not converging yet)
-calib/                   calibration results (only a provisional one so far)
-
-tracks/                  relative 3D tracks and the measured tracking-error model
-motion/                  swing (pendulum) fit, blind spots, run and tumble timing
-sim/                     swarm simulator and the 2D / 3D replay tools
-safety/                  safety filters, Monte Carlo evaluation, diagnosis
-realtime/                fast tag tracker for live use
-experiments/             TAP point-tracking velocity test
-
+rigs/                    camera layouts; vej02_* = the flown rig (layout, solved
+                         lens+poses, parabola windows)
+calib/                   lens calibration results
+tracks/                  track data; vej02_tracks/ = flight whole-robot tracks
+output/                  per-clip detections and masks; vej02_para/ (tag-only),
+                         vej02_dense/ (coast mode) = flight windows
+experiments/vej02_*.py   the VEJ02 flight processing runbook, in run order:
+                         transcribe, flight_sync, detect_anchors, detect_robots,
+                         segment_robots/segment_dense, tag_vs_mask, drift
+robots_zerog.json        flight fleet tag map (robots.json = lab robots)
 videos/                  2026-09-21 and 2026-09-23 footage (Git LFS)
-output/                  detection, segmentation and tracking results per clip
 models/                  SAM 2.1 weights (Git LFS) and TAP checkpoints (local)
 ```
+
+**Branch 2 — safety filtering** (collision-safety filters for the swarm,
+Fisac-course work and onward):
+
+```
+safety/                  safety filters, Monte Carlo evaluation, diagnosis
+sim/                     swarm simulator and the 2D / 3D replay tools
+realtime/                fast tag tracker and command bridge for live use
+motion/                  motion-model fits feeding the simulator (pendulum,
+                         blind spots, run/tumble; vej02_drift.json = flight
+                         free-drift results, produced by branch 1)
+```
+
+`sim/` and `motion/` sit on the boundary: the simulator consumes branch-1
+tracks and motion fits, and the filters are evaluated inside it.
 
 ## Data and sessions
 
@@ -114,9 +143,9 @@ repository root with the `tumblenauts` environment active.
 ### 1. Detect tags
 
 ```bash
-python detect_tags.py videos/2026-09-23 --annotate
-python detect_tags.py "<video>" --decimate 1 --min-side 20          # arena footage, small tags
-python detect_tags.py "<video>" --start-s 347 --end-s 379 --out output/fullrate   # one time window
+python reconstruction/detect_tags.py videos/2026-09-23 --annotate
+python reconstruction/detect_tags.py "<video>" --decimate 1 --min-side 20          # arena footage, small tags
+python reconstruction/detect_tags.py "<video>" --start-s 347 --end-s 379 --out output/fullrate   # one time window
 ```
 
 Output in `output/<clip>/`: `detections.csv` (every tag in every frame, with
@@ -127,7 +156,7 @@ corners and size), `summary.json` (share of frames with a tag), and with
 ### 2. Outline robots (SAM 2)
 
 ```bash
-python segment_robots.py "<video>" --stride 5
+python reconstruction/segment_robots.py "<video>" --stride 5
 ```
 
 Output in `output/<clip>/`: `masks/<frame>.png`, `robots.csv` (box, area and
@@ -136,9 +165,9 @@ centre per robot) and `segmented.mp4`. About 1.5 s per 4K frame.
 ### 3. Sync the cameras
 
 ```bash
-python sync_cameras.py --ref blue_rod --start 70 --out synced --prefix 2026-09-29 \
+python reconstruction/sync_cameras.py --ref blue_rod --start 70 --out synced --prefix 2026-09-29 \
     black_floor="<file>" blue_floor="<file>" blue_rod="<file>" pink_rod="<file>" pink_floor="<file>"
-python sync_cameras.py ... --analyze-only          # offsets only, no re-encode
+python reconstruction/sync_cameras.py ... --analyze-only          # offsets only, no re-encode
 ```
 
 Measures each camera's start offset and clock drift from the audio, then
@@ -149,7 +178,7 @@ sub-frame phase per camera). Accuracy is about half a frame plus 1 to 2 ms.
 ### 4. Detect tags at the same instants in every camera
 
 ```bash
-python detect_synced.py output/2026-10-15_sync/sync.json --every 0.25 --out output/2026-10-15_synced_tags
+python reconstruction/detect_synced.py output/2026-10-15_sync/sync.json --every 0.25 --out output/2026-10-15_synced_tags
 ```
 
 Output: one `detections.csv` per camera with an `instant` column, for
@@ -304,7 +333,7 @@ coast with thrust cut, which no filter can prevent without brakes.
 `progress.json` as they run:
 
 ```bash
-python progress.py output/2026-09-29_*
+python reconstruction/progress.py output/2026-09-29_*
 ```
 
 Other long jobs write progress bars to a log file, for example

@@ -40,8 +40,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "tracks"))
+sys.path.insert(0, str(ROOT / "reconstruction"))
 from calibrate_from_tags import tag_object_points  # noqa: E402
 from relative_tracks import load  # noqa: E402
 

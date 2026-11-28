@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / "tracks"))
+sys.path.insert(0, str(REPO / "reconstruction"))
 from triangulate_robots import load_rig, make_ray, cross_rays  # noqa: E402
 
 K, D, rig_cams = load_rig(REPO / "rigs/vej02_rig_solution.json")

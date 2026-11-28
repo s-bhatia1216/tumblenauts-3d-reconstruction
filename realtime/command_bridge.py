@@ -30,9 +30,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "reconstruction"))
 sys.path.insert(0, str(ROOT / "safety"))
-sys.path.insert(0, str(ROOT / "tracks"))
+sys.path.insert(0, str(ROOT / "reconstruction"))
 from common import Bounds  # noqa: E402
 from coast_filter import CoastFilter  # noqa: E402
 from calibrate_from_tags import tag_object_points  # noqa: E402

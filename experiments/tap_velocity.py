@@ -33,7 +33,7 @@ import torch
 from scipy.signal import savgol_filter
 from tqdm import tqdm
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "reconstruction"))
 import video_io  # noqa: E402
 
 TAG_CORNERS = np.float32([[-1, 1], [1, 1], [1, -1], [-1, -1]])  # pupil_apriltags corner order
