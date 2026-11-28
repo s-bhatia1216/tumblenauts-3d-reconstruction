@@ -2,6 +2,11 @@
 
 Run detect_tags.py first; this reads output/<video_stem>/detections.csv.
 
+With --coast-s S, frames between tag fixes are segmented too: each robot is
+prompted from its previous mask (inflated bbox + centroid) for up to S seconds
+after its last tag confirmation, with an IoU/area continuity gate that drops
+the track rather than let it drift. robots.csv rows carry source=tag|coast.
+
 Usage:
     python segment_robots.py "TN Videos 09:23/4k_60fps/DJI_20260923141040_0003_D.MP4"
     python segment_robots.py VIDEO --stride 4 --model sam2.1_t.pt   # faster preview
@@ -118,6 +123,11 @@ def main():
                    help="sam2.1_t/s/b/l.pt (tiny is fastest, large most accurate)")
     p.add_argument("--device", default="mps")
     p.add_argument("--stride", type=int, default=1, help="segment every Nth tagged frame")
+    p.add_argument("--coast-s", type=float, default=0,
+                   help="also segment untagged frames, prompting each robot from its previous "
+                        "mask for up to this many seconds since its last tag fix")
+    p.add_argument("--grid", type=int, default=0,
+                   help="frame step for the coast grid (default: smallest gap between tagged frames)")
     p.add_argument("--min-tag-frames", type=int, default=3,
                    help="ignore tags read in fewer than this many frames of the clip")
     p.add_argument("--no-video", action="store_true")
@@ -133,11 +143,17 @@ def main():
     robots = sorted({r for f in by_frame.values() for r in f})
     legend = {i + 1: r for i, r in enumerate(robots)}  # 0 = background
     index = {r: i for i, r in legend.items()}
-    todo = sorted(by_frame)[::args.stride]
-    todo_set = set(todo)
-    print(f"{video.name}: {len(todo)} frames to segment, robots: {robots}")
-
     w, h, fps, _ = video_io.probe(video)
+    tagged = sorted(by_frame)
+    if args.coast_s > 0 and tagged:
+        step = args.grid or (int(min(np.diff(tagged))) if len(tagged) > 1 else 1)
+        todo = sorted(set(range(tagged[0], tagged[-1] + 1, step)) | set(tagged))
+    else:
+        todo = tagged[::args.stride]
+    todo_set = set(todo)
+    coast_frames = int(args.coast_s * fps)
+    print(f"{video.name}: {len(todo)} frames to segment "
+          f"({len(tagged)} tagged, coast {args.coast_s:g} s), robots: {robots}")
     mask_dir = out_dir / "masks"
     mask_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "legend.json").write_text(json.dumps(legend, indent=2))
@@ -158,31 +174,62 @@ def main():
     with open(out_dir / "robots.csv", "w", newline="") as fh:
         csv_w = csv.writer(fh)
         csv_w.writerow(["frame", "time_s", "robot", "tags", "x0", "y0", "x1", "y1",
-                        "area_px", "cx", "cy", "sam_score"])
+                        "area_px", "cx", "cy", "sam_score", "source"])
         done = 0
+        track = {}  # robot -> {mask, area, last_tag} for coast mode
         for idx, frame in video_io.frames(video, color=True, start_frame=todo[0] if todo else 0):
             if idx > todo[-1]:
                 break
             if idx not in todo_set:
                 continue
+
+            # Prompts: tag homography where a tag was read, previous mask otherwise.
+            prompts = {}
+            for robot, tags in by_frame.get(idx, {}).items():
+                box, points = robot_prompt(tags, w, h)
+                if box is not None:
+                    prompts[robot] = ("tag", tags, box, points)
+            for robot, tr in list(track.items()):
+                if robot in prompts:
+                    continue
+                if idx - tr["last_tag"] > coast_frames:
+                    del track[robot]
+                    continue
+                ys, xs = np.nonzero(tr["mask"])
+                mx, my = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+                hw, hh = 0.65 * (xs.max() - xs.min() + 20), 0.65 * (ys.max() - ys.min() + 20)
+                box = [max(mx - hw, 0), max(my - hh, 0), min(mx + hw, w - 1), min(my + hh, h - 1)]
+                prompts[robot] = ("coast", [], box, [[float(xs.mean()), float(ys.mean())]])
+            if not prompts:
+                continue
+
             predictor.set_image(frame)
             label = np.zeros((h, w), np.uint8)
             vis = frame.copy() if writer is not None else None
 
-            for robot, tags in by_frame[idx].items():
-                box, points = robot_prompt(tags, w, h)
-                if box is None:
-                    continue
+            for robot, (source, tags, box, points) in prompts.items():
                 kw = {"bboxes": [box]}
                 if points:
                     kw.update(points=[points], labels=[[1] * len(points)])
                 res = predictor(**kw)[0]
-                if res.masks is None:
+                if res.masks is None or len(res.masks.data) == 0:
                     continue
                 mask = res.masks.data[0].cpu().numpy() > 0
                 if mask.shape != (h, w):
                     mask = cv2.resize(mask.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
                 mask = largest_component(mask)
+                area = int(mask.sum())
+                if source == "coast":
+                    # Continuity gate: a coasted mask must still look like the same object.
+                    tr = track[robot]
+                    inter = int((mask & tr["mask"]).sum())
+                    iou = inter / (area + tr["area"] - inter + 1e-9)
+                    if area == 0 or iou < 0.25 or not 0.35 < area / tr["area"] < 2.8:
+                        del track[robot]
+                        continue
+                    track[robot] = {"mask": mask, "area": area, "last_tag": tr["last_tag"]}
+                elif area:
+                    track[robot] = {"mask": mask, "area": area, "last_tag": idx}
                 label[mask] = index[robot]
 
                 ys, xs = np.nonzero(mask)
@@ -190,7 +237,7 @@ def main():
                 if len(xs):
                     csv_w.writerow([idx, round(idx / fps, 4), robot, " ".join(t[1] for t in tags),
                                     xs.min(), ys.min(), xs.max(), ys.max(), len(xs),
-                                    round(xs.mean(), 1), round(ys.mean(), 1), round(score, 3)])
+                                    round(xs.mean(), 1), round(ys.mean(), 1), round(score, 3), source])
                 if vis is not None:
                     color = np.array(PALETTE[(index[robot] - 1) % len(PALETTE)])
                     vis[mask] = (0.45 * vis[mask] + 0.55 * color).astype(np.uint8)
