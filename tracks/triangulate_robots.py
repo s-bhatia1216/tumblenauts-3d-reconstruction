@@ -57,10 +57,10 @@ def cross_rays(p1, d1, p2, d2):
     return (q1 + q2) / 2, float(np.linalg.norm(q1 - q2)), st
 
 
-def load_obs(para, cam, offset):
+def load_obs(para, cam, offset, obs_root):
     """[(t_ref, (cx, cy)), ...] per robot for one camera's window."""
     stem = Path(para["cameras"][cam]["file"]).stem
-    path = REPO / "output/vej02_para" / f"p{para['parabola']:02d}_{cam}" / stem / "robots.csv"
+    path = REPO / obs_root / f"p{para['parabola']:02d}_{cam}" / stem / "robots.csv"
     if not path.exists():
         return None
     out = defaultdict(list)
@@ -89,8 +89,11 @@ def main():
     ap.add_argument("--parabolas", default="rigs/vej02_parabolas.json")
     ap.add_argument("--sync", default="output/flight_sync/sync.json")
     ap.add_argument("--parabola", type=int, help="only this parabola number")
-    ap.add_argument("--max-gap", type=float, default=0.30,
-                    help="max ray-to-ray distance, m")
+    ap.add_argument("--max-gap", type=float, default=0.05,
+                    help="max ray-to-ray distance, m (true crossings sit under ~4 cm; "
+                         "coast-drifted masks produce a 6-30 cm tail)")
+    ap.add_argument("--obs-root", default="output/vej02_para",
+                    help="root of per-window robots.csv trees")
     ap.add_argument("--out", default="tracks/vej02_tracks")
     args = ap.parse_args()
 
@@ -108,7 +111,7 @@ def main():
         offsets = sync["halves"][half]["offsets_s"]
         obs = {}
         for cam in CAMS:
-            o = load_obs(para, cam, offsets[cam]["offset"])
+            o = load_obs(para, cam, offsets[cam]["offset"], args.obs_root)
             if o is not None:
                 obs[cam] = o
         if len(obs) < 2:
