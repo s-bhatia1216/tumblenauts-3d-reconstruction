@@ -1,0 +1,177 @@
+"""Replay the real VEJ02 flight tracks through a safety filter.
+
+Feeds the whole-robot 3D tracks (tracks/vej02_tracks/, 10 Hz, world frame)
+into a filter exactly as the simulator would: measured positions arrive as
+camera fixes, gaps grow since_seen, the filter runs its own velocity
+estimator, ODD monitor, and pairwise barriers. Reports, per parabola:
+
+  - real minimum pair distance and failure-set entries (d_min, d_min + e_pair)
+  - fraction of control periods the filter was in ODD exit (robot unseen
+    > T_max with our real camera coverage)
+  - thrust denial rate under the conservative assumption that every active
+    robot requests thrust every period (drifters never do)
+  - the filter's minimum coast barrier h and whether it went negative
+    before each real close approach
+
+Headings are unknown from vision, so thrust reachability grows isotropically
+(the conservative branch of robot_ball). World -> box transform puts the
+arena in [0, box] coordinates; points outside (real escapes) hit the
+filter's near-net branch, which is the conservative path.
+
+Usage:
+    python safety/replay_flight.py                 # all parabolas, coast filter
+    python safety/replay_flight.py --filter reach --parabola 6
+"""
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "safety"))
+from common import Bounds  # noqa: E402
+from coast_filter import CoastFilter  # noqa: E402
+
+ERR = ROOT / "tracks/error_model.json"
+TRACKS = ROOT / "tracks/vej02_tracks"
+DRIFTERS = ("Barbie (Z6)", "Frozen (Z9)")
+# world frame (tag0 corner, y negative into the arena) -> box frame [0, BOX]
+OFFSET = np.array([0.35, 2.00, 0.20])
+BOX = (2.30, 2.00, 2.20)
+DT = 0.1
+MIN_PTS = 20
+
+
+def make_filter(name, b, n):
+    if name == "coast":
+        return CoastFilter(b, n, arena=BOX, radius=0.0451)
+    if name == "reach":
+        from reach_filter import ReachFilter
+        return ReachFilter(b, n, arena=BOX, radius=0.0451)
+    raise ValueError(name)
+
+
+def load_parabola(n):
+    path = TRACKS / f"p{n:02d}.csv"
+    if not path.exists():
+        return None
+    by = defaultdict(dict)
+    for r in csv.DictReader(open(path)):
+        by[r["robot"]][round(float(r["t_ref_s"]) * 10)] = np.array(
+            [float(r["x_m"]), float(r["y_m"]), float(r["z_m"])]) + OFFSET
+    return {rob: pts for rob, pts in by.items() if len(pts) >= MIN_PTS}
+
+
+def replay(n, para, filt_name, b):
+    tracks = load_parabola(n)
+    if not tracks or len(tracks) < 2:
+        return None
+    robots = sorted(tracks)
+    N = len(robots)
+    filt = make_filter(filt_name, b, N)
+    firing = np.array([rob not in DRIFTERS for rob in robots])
+    ticks = sorted({t for pts in tracks.values() for t in pts})
+    t0, t1 = ticks[0], ticks[-1]
+
+    # Before a robot's first fix the filter is blind to it (since_seen > T_max
+    # -> ODD all-coast), which is the honest live behaviour; seed p_hat with
+    # the first fix so the arrays are well-formed.
+    p_hat = np.array([tracks[rob][min(tracks[rob])] for rob in robots])
+    since = np.full(N, 10.0)
+    denied = odd = steps = 0
+    h_min = np.inf
+    h_neg_times = []
+    real_min = (np.inf, None, None)
+    entries_hard = defaultdict(int)
+    entries_obs = defaultdict(int)
+    below_hard = defaultdict(bool)
+    below_obs = defaultdict(bool)
+
+    for tt in range(t0, t1 + 1):
+        t = tt / 10.0
+        seen = np.zeros(N, bool)
+        for i, rob in enumerate(robots):
+            pt = tracks[rob].get(tt)
+            if pt is not None:
+                p_hat[i], since[i], seen[i] = pt, 0.0, True
+        s = SimpleNamespace(t=t, p_hat=p_hat.copy(), since_seen=since.copy(),
+                            seen=seen, tier=["trusted"] * N,
+                            heading=[None] * N, mode=np.zeros(N, int),
+                            firing=firing.copy())
+        out = filt(None, s)
+        steps += 1
+        if filt._odd_active:
+            odd += 1
+        else:
+            denied += int((firing & ~out["thrust_allowed"]).sum())
+            h = min((filt.pair_h(filt.balls0[i], filt.balls0[j])
+                     for i in range(N) for j in range(i + 1, N)), default=np.inf)
+            h_min = min(h_min, h)
+            if h <= 0:
+                h_neg_times.append(t)
+        # ground truth from simultaneous fixes
+        for i in range(N):
+            for j in range(i + 1, N):
+                if seen[i] and seen[j]:
+                    d = float(np.linalg.norm(p_hat[i] - p_hat[j]))
+                    if d < real_min[0]:
+                        real_min = (d, robots[i], robots[j])
+                    if d < b.d_min and not below_hard[(i, j)]:
+                        entries_hard[(i, j)] += 1
+                    if d < b.d_min + b.e_pair["trusted"] and not below_obs[(i, j)]:
+                        entries_obs[(i, j)] += 1
+                    below_hard[(i, j)] = d < b.d_min
+                    below_obs[(i, j)] = d < b.d_min + b.e_pair["trusted"]
+        since += DT
+
+    n_active = max(int(firing.sum()), 1)
+    return {"robots": robots, "steps": steps, "odd_frac": round(odd / max(steps, 1), 3),
+            "denied_per_period": round(denied / (max(steps - odd, 1) * n_active), 3),
+            "min_pair_m": round(real_min[0], 3), "min_pair": real_min[1:],
+            "entries_d_min": int(sum(entries_hard.values())),
+            "entries_observable": int(sum(entries_obs.values())),
+            "filter_h_min_m": round(float(h_min), 3) if np.isfinite(h_min) else None,
+            "h_negative_s": round(0.1 * len(h_neg_times), 1),
+            "stats": {k: int(v) for k, v in filt.stats.items()}}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--filter", default="coast", choices=["coast", "reach"])
+    ap.add_argument("--parabola", type=int)
+    ap.add_argument("--out", default="safety/out_flight_replay")
+    args = ap.parse_args()
+    b = Bounds.from_error_model(ERR)
+    results = {}
+    print(f"{'par':>3} {'robots':>6} {'steps':>5} {'ODD%':>5} {'deny/ctl':>8} "
+          f"{'min pair':>8} {'h_min':>6} {'h<0 s':>6}")
+    for n in range(16):
+        if args.parabola is not None and n != args.parabola:
+            continue
+        r = replay(n, None, args.filter, b)
+        if r is None:
+            continue
+        results[n] = r
+        print(f"{n:3d} {len(r['robots']):6d} {r['steps']:5d} {100*r['odd_frac']:5.1f} "
+              f"{r['denied_per_period']:8.3f} {r['min_pair_m']:8.3f} "
+              f"{r['filter_h_min_m'] if r['filter_h_min_m'] is not None else float('nan'):6.2f} "
+              f"{r['h_negative_s']:6.1f}")
+    mins = [r["min_pair_m"] for r in results.values()]
+    print(f"\nclosest real approach across flight: {min(mins):.3f} m "
+          f"(d_min {b.d_min} m, observable bound {b.d_min + b.e_pair['trusted']:.3f} m)")
+    out = ROOT / args.out
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"replay_{args.filter}.json").write_text(json.dumps(
+        {"filter": args.filter, "box": BOX, "offset": OFFSET.tolist(),
+         "parabolas": results}, indent=1))
+    print(f"-> {out}/replay_{args.filter}.json")
+
+
+if __name__ == "__main__":
+    main()
