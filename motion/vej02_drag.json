@@ -1,0 +1,175 @@
+{
+ "drifters": [
+  "Barbie (Z6)",
+  "Frozen (Z9)"
+ ],
+ "segments_drifter": 6,
+ "segments_active": 14,
+ "k_per_s": -0.1693,
+ "k_se": 0.2365,
+ "k95_per_s": 0.2198,
+ "decay_time_lower_bound_s": 4.6,
+ "active_a_par_median_mps2": 0.0163,
+ "rows": [
+  {
+   "speed": 0.173,
+   "a_par": 0.0671,
+   "rms_cm": 3.37,
+   "parabola": 1,
+   "robot": "Pembroke (Z3)",
+   "drifter": false
+  },
+  {
+   "speed": 0.052,
+   "a_par": 0.0002,
+   "rms_cm": 5.17,
+   "parabola": 5,
+   "robot": "Pembroke (Z3)",
+   "drifter": false
+  },
+  {
+   "speed": 0.218,
+   "a_par": -0.0027,
+   "rms_cm": 6.68,
+   "parabola": 5,
+   "robot": "Wakanda (Z4)",
+   "drifter": false
+  },
+  {
+   "speed": 0.109,
+   "a_par": -0.0532,
+   "rms_cm": 4.43,
+   "parabola": 6,
+   "robot": "Dora (Z5)",
+   "drifter": false
+  },
+  {
+   "speed": 0.025,
+   "a_par": -0.0017,
+   "rms_cm": 4.48,
+   "parabola": 6,
+   "robot": "Pembroke (Z3)",
+   "drifter": false
+  },
+  {
+   "speed": 0.026,
+   "a_par": 0.0535,
+   "rms_cm": 2.78,
+   "parabola": 7,
+   "robot": "Barbie (Z6)",
+   "drifter": true
+  },
+  {
+   "speed": 0.373,
+   "a_par": 0.2108,
+   "rms_cm": 6.51,
+   "parabola": 7,
+   "robot": "Pembroke (Z3)",
+   "drifter": false
+  },
+  {
+   "speed": 0.077,
+   "a_par": 0.0412,
+   "rms_cm": 2.4,
+   "parabola": 8,
+   "robot": "Barbie (Z6)",
+   "drifter": true
+  },
+  {
+   "speed": 0.144,
+   "a_par": 0.0761,
+   "rms_cm": 3.67,
+   "parabola": 8,
+   "robot": "Dora (Z5)",
+   "drifter": false
+  },
+  {
+   "speed": 0.16,
+   "a_par": -0.0988,
+   "rms_cm": 8.28,
+   "parabola": 9,
+   "robot": "Barbie (Z6)",
+   "drifter": true
+  },
+  {
+   "speed": 0.25,
+   "a_par": -0.2547,
+   "rms_cm": 7.89,
+   "parabola": 9,
+   "robot": "Dora (Z5)",
+   "drifter": false
+  },
+  {
+   "speed": 0.207,
+   "a_par": 0.109,
+   "rms_cm": 3.29,
+   "parabola": 10,
+   "robot": "Barbie (Z6)",
+   "drifter": true
+  },
+  {
+   "speed": 0.161,
+   "a_par": 0.0615,
+   "rms_cm": 3.16,
+   "parabola": 10,
+   "robot": "Dora (Z5)",
+   "drifter": false
+  },
+  {
+   "speed": 0.108,
+   "a_par": -0.019,
+   "rms_cm": 2.45,
+   "parabola": 10,
+   "robot": "Pembroke (Z3)",
+   "drifter": false
+  },
+  {
+   "speed": 0.122,
+   "a_par": 0.0324,
+   "rms_cm": 2.2,
+   "parabola": 11,
+   "robot": "Midnight (Z1)",
+   "drifter": false
+  },
+  {
+   "speed": 0.155,
+   "a_par": -0.0912,
+   "rms_cm": 3.36,
+   "parabola": 12,
+   "robot": "Frozen (Z9)",
+   "drifter": true
+  },
+  {
+   "speed": 0.163,
+   "a_par": 0.3658,
+   "rms_cm": 2.48,
+   "parabola": 13,
+   "robot": "Midnight (Z1)",
+   "drifter": false
+  },
+  {
+   "speed": 0.22,
+   "a_par": 0.0256,
+   "rms_cm": 6.86,
+   "parabola": 14,
+   "robot": "Frozen (Z9)",
+   "drifter": true
+  },
+  {
+   "speed": 0.173,
+   "a_par": 0.0347,
+   "rms_cm": 5.04,
+   "parabola": 14,
+   "robot": "Mermaid (Z10)",
+   "drifter": false
+  },
+  {
+   "speed": 0.161,
+   "a_par": -0.0487,
+   "rms_cm": 4.01,
+   "parabola": 15,
+   "robot": "Mermaid (Z10)",
+   "drifter": false
+  }
+ ]
+}

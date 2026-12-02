@@ -1,0 +1,32 @@
+{
+ "mover": "Wakanda (Z4)",
+ "pinned": "Pembroke (Z3)",
+ "pinned_drift_cm_over_s": [
+  4.0,
+  5.6
+ ],
+ "pre": {
+  "fixes": 18,
+  "fit_rms_cm": 4.79,
+  "v_mps": [
+   -0.1275,
+   0.3228,
+   -0.4487
+  ],
+  "speed_mps": 0.5672,
+  "v_net_normal_mps": -0.4487
+ },
+ "post": {
+  "fixes": 2,
+  "fit_rms_cm": 0.0,
+  "v_mps": [
+   0.0039,
+   0.0954,
+   0.0044
+  ],
+  "speed_mps": 0.0956,
+  "v_net_normal_mps": 0.0044
+ },
+ "effective_restitution_speed_ratio": 0.169,
+ "kinetic_energy_retained": 0.028
+}
