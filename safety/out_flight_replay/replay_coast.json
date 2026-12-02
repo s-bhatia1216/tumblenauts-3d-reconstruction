@@ -11,6 +11,87 @@
   0.2
  ],
  "parabolas": {
+  "1": {
+   "robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 201,
+   "odd_frac": 0.915,
+   "denied_per_period": 1.0,
+   "min_pair_m": Infinity,
+   "min_pair": [
+    null,
+    null
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -2.603,
+   "h_negative_s": 1.7,
+   "stats": {
+    "steps": 201,
+    "requests": 201,
+    "denied": 201,
+    "forced": 0,
+    "odd_exits": 3,
+    "speed_exits": 0,
+    "no_safe_action": 34
+   }
+  },
+  "2": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)"
+   ],
+   "steps": 166,
+   "odd_frac": 0.886,
+   "denied_per_period": 1.0,
+   "min_pair_m": Infinity,
+   "min_pair": [
+    null,
+    null
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -3.33,
+   "h_negative_s": 1.9,
+   "stats": {
+    "steps": 166,
+    "requests": 166,
+    "denied": 166,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "no_safe_action": 38
+   }
+  },
+  "3": {
+   "robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 271,
+   "odd_frac": 0.827,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.365,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -1.808,
+   "h_negative_s": 4.7,
+   "stats": {
+    "steps": 271,
+    "requests": 271,
+    "denied": 271,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "no_safe_action": 94
+   }
+  },
   "4": {
    "robots": [
     "Barbie (Z6)",
@@ -18,7 +99,7 @@
     "Pembroke (Z3)"
    ],
    "steps": 194,
-   "odd_frac": 0.902,
+   "odd_frac": 0.84,
    "denied_per_period": 1.0,
    "min_pair_m": 0.363,
    "min_pair": [
@@ -27,16 +108,16 @@
    ],
    "entries_d_min": 0,
    "entries_observable": 0,
-   "filter_h_min_m": -2.905,
-   "h_negative_s": 1.9,
+   "filter_h_min_m": -2.157,
+   "h_negative_s": 3.1,
    "stats": {
     "steps": 194,
     "requests": 388,
     "denied": 388,
     "forced": 0,
-    "odd_exits": 4,
-    "speed_exits": 1,
-    "no_safe_action": 57
+    "odd_exits": 5,
+    "speed_exits": 2,
+    "no_safe_action": 93
    }
   },
   "5": {
@@ -46,9 +127,9 @@
     "Pembroke (Z3)",
     "Wakanda (Z4)"
    ],
-   "steps": 248,
-   "odd_frac": 1.0,
-   "denied_per_period": 0.0,
+   "steps": 298,
+   "odd_frac": 0.909,
+   "denied_per_period": 1.0,
    "min_pair_m": 0.452,
    "min_pair": [
     "Pembroke (Z3)",
@@ -56,16 +137,16 @@
    ],
    "entries_d_min": 0,
    "entries_observable": 0,
-   "filter_h_min_m": null,
-   "h_negative_s": 0.0,
+   "filter_h_min_m": -1.957,
+   "h_negative_s": 2.7,
    "stats": {
-    "steps": 248,
-    "requests": 744,
-    "denied": 744,
+    "steps": 298,
+    "requests": 894,
+    "denied": 894,
     "forced": 0,
-    "odd_exits": 1,
+    "odd_exits": 2,
     "speed_exits": 0,
-    "no_safe_action": 0
+    "no_safe_action": 108
    }
   },
   "6": {
@@ -74,8 +155,8 @@
     "Dora (Z5)",
     "Pembroke (Z3)"
    ],
-   "steps": 99,
-   "odd_frac": 0.434,
+   "steps": 297,
+   "odd_frac": 0.838,
    "denied_per_period": 1.0,
    "min_pair_m": 0.199,
    "min_pair": [
@@ -85,15 +166,15 @@
    "entries_d_min": 0,
    "entries_observable": 2,
    "filter_h_min_m": -2.133,
-   "h_negative_s": 5.6,
+   "h_negative_s": 4.8,
    "stats": {
-    "steps": 99,
-    "requests": 198,
-    "denied": 198,
+    "steps": 297,
+    "requests": 594,
+    "denied": 594,
     "forced": 0,
-    "odd_exits": 2,
-    "speed_exits": 0,
-    "no_safe_action": 168
+    "odd_exits": 3,
+    "speed_exits": 1,
+    "no_safe_action": 144
    }
   },
   "7": {
@@ -102,8 +183,8 @@
     "Pembroke (Z3)",
     "Wakanda (Z4)"
    ],
-   "steps": 179,
-   "odd_frac": 0.765,
+   "steps": 224,
+   "odd_frac": 0.759,
    "denied_per_period": 1.0,
    "min_pair_m": 0.089,
    "min_pair": [
@@ -112,25 +193,26 @@
    ],
    "entries_d_min": 1,
    "entries_observable": 1,
-   "filter_h_min_m": -2.542,
-   "h_negative_s": 4.2,
+   "filter_h_min_m": -2.434,
+   "h_negative_s": 5.4,
    "stats": {
-    "steps": 179,
-    "requests": 358,
-    "denied": 358,
+    "steps": 224,
+    "requests": 448,
+    "denied": 448,
     "forced": 0,
     "odd_exits": 2,
     "speed_exits": 0,
-    "no_safe_action": 126
+    "no_safe_action": 162
    }
   },
   "8": {
    "robots": [
     "Barbie (Z6)",
-    "Dora (Z5)"
+    "Dora (Z5)",
+    "Wakanda (Z4)"
    ],
    "steps": 144,
-   "odd_frac": 0.438,
+   "odd_frac": 0.451,
    "denied_per_period": 1.0,
    "min_pair_m": 0.506,
    "min_pair": [
@@ -139,27 +221,28 @@
    ],
    "entries_d_min": 0,
    "entries_observable": 0,
-   "filter_h_min_m": -1.539,
-   "h_negative_s": 8.0,
+   "filter_h_min_m": -2.204,
+   "h_negative_s": 7.9,
    "stats": {
     "steps": 144,
-    "requests": 144,
-    "denied": 144,
+    "requests": 288,
+    "denied": 288,
     "forced": 0,
-    "odd_exits": 3,
+    "odd_exits": 4,
     "speed_exits": 0,
-    "no_safe_action": 160
+    "no_safe_action": 237
    }
   },
   "9": {
    "robots": [
     "Barbie (Z6)",
     "Dora (Z5)",
-    "Pembroke (Z3)"
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
    ],
-   "steps": 166,
-   "odd_frac": 0.843,
-   "denied_per_period": 0.904,
+   "steps": 261,
+   "odd_frac": 1.0,
+   "denied_per_period": 0.0,
    "min_pair_m": 0.527,
    "min_pair": [
     "Barbie (Z6)",
@@ -167,16 +250,16 @@
    ],
    "entries_d_min": 0,
    "entries_observable": 0,
-   "filter_h_min_m": -2.469,
-   "h_negative_s": 2.6,
+   "filter_h_min_m": null,
+   "h_negative_s": 0.0,
    "stats": {
-    "steps": 166,
-    "requests": 332,
-    "denied": 327,
+    "steps": 261,
+    "requests": 783,
+    "denied": 783,
     "forced": 0,
-    "odd_exits": 3,
+    "odd_exits": 1,
     "speed_exits": 0,
-    "no_safe_action": 73
+    "no_safe_action": 0
    }
   },
   "10": {
@@ -185,9 +268,9 @@
     "Dora (Z5)",
     "Pembroke (Z3)"
    ],
-   "steps": 129,
-   "odd_frac": 0.891,
-   "denied_per_period": 1.0,
+   "steps": 144,
+   "odd_frac": 0.854,
+   "denied_per_period": 0.976,
    "min_pair_m": 0.465,
    "min_pair": [
     "Barbie (Z6)",
@@ -195,16 +278,16 @@
    ],
    "entries_d_min": 0,
    "entries_observable": 0,
-   "filter_h_min_m": -2.38,
-   "h_negative_s": 1.4,
+   "filter_h_min_m": -3.34,
+   "h_negative_s": 2.1,
    "stats": {
-    "steps": 129,
-    "requests": 258,
-    "denied": 258,
+    "steps": 144,
+    "requests": 288,
+    "denied": 287,
     "forced": 0,
     "odd_exits": 2,
     "speed_exits": 0,
-    "no_safe_action": 42
+    "no_safe_action": 62
    }
   },
   "11": {
@@ -213,8 +296,8 @@
     "Midnight (Z1)",
     "Sunset (Z7)"
    ],
-   "steps": 129,
-   "odd_frac": 0.907,
+   "steps": 131,
+   "odd_frac": 0.908,
    "denied_per_period": 1.0,
    "min_pair_m": 0.243,
    "min_pair": [
@@ -226,9 +309,9 @@
    "filter_h_min_m": -1.898,
    "h_negative_s": 1.2,
    "stats": {
-    "steps": 129,
-    "requests": 387,
-    "denied": 387,
+    "steps": 131,
+    "requests": 393,
+    "denied": 393,
     "forced": 0,
     "odd_exits": 2,
     "speed_exits": 1,
@@ -242,8 +325,8 @@
     "Sunset (Z7)"
    ],
    "steps": 194,
-   "odd_frac": 0.856,
-   "denied_per_period": 0.982,
+   "odd_frac": 0.845,
+   "denied_per_period": 0.983,
    "min_pair_m": 0.519,
    "min_pair": [
     "Midnight (Z1)",
@@ -251,8 +334,8 @@
    ],
    "entries_d_min": 0,
    "entries_observable": 0,
-   "filter_h_min_m": -1.818,
-   "h_negative_s": 2.8,
+   "filter_h_min_m": -2.242,
+   "h_negative_s": 3.0,
    "stats": {
     "steps": 194,
     "requests": 388,
@@ -260,7 +343,7 @@
     "forced": 0,
     "odd_exits": 2,
     "speed_exits": 1,
-    "no_safe_action": 84
+    "no_safe_action": 90
    }
   },
   "13": {
@@ -295,7 +378,7 @@
     "Frozen (Z9)",
     "Mermaid (Z10)"
    ],
-   "steps": 100,
+   "steps": 103,
    "odd_frac": 1.0,
    "denied_per_period": 0.0,
    "min_pair_m": Infinity,
@@ -308,9 +391,9 @@
    "filter_h_min_m": null,
    "h_negative_s": 0.0,
    "stats": {
-    "steps": 100,
-    "requests": 100,
-    "denied": 100,
+    "steps": 103,
+    "requests": 103,
+    "denied": 103,
     "forced": 0,
     "odd_exits": 1,
     "speed_exits": 0,

@@ -62,8 +62,9 @@ def load_parabola(n):
         return None
     by = defaultdict(dict)
     for r in csv.DictReader(open(path)):
-        by[r["robot"]][round(float(r["t_ref_s"]) * 10)] = np.array(
-            [float(r["x_m"]), float(r["y_m"]), float(r["z_m"])]) + OFFSET
+        by[r["robot"]][round(float(r["t_ref_s"]) * 10)] = (
+            np.array([float(r["x_m"]), float(r["y_m"]), float(r["z_m"])]) + OFFSET,
+            r.get("tier", "trusted"))
     return {rob: pts for rob, pts in by.items() if len(pts) >= MIN_PTS}
 
 
@@ -81,7 +82,8 @@ def replay(n, para, filt_name, b):
     # Before a robot's first fix the filter is blind to it (since_seen > T_max
     # -> ODD all-coast), which is the honest live behaviour; seed p_hat with
     # the first fix so the arrays are well-formed.
-    p_hat = np.array([tracks[rob][min(tracks[rob])] for rob in robots])
+    p_hat = np.array([tracks[rob][min(tracks[rob])][0] for rob in robots])
+    tier = ["trusted"] * N
     since = np.full(N, 10.0)
     denied = odd = steps = 0
     h_min = np.inf
@@ -96,11 +98,12 @@ def replay(n, para, filt_name, b):
         t = tt / 10.0
         seen = np.zeros(N, bool)
         for i, rob in enumerate(robots):
-            pt = tracks[rob].get(tt)
-            if pt is not None:
-                p_hat[i], since[i], seen[i] = pt, 0.0, True
+            fix = tracks[rob].get(tt)
+            if fix is not None:
+                p_hat[i], tier[i] = fix
+                since[i], seen[i] = 0.0, True
         s = SimpleNamespace(t=t, p_hat=p_hat.copy(), since_seen=since.copy(),
-                            seen=seen, tier=["trusted"] * N,
+                            seen=seen, tier=list(tier),
                             heading=[None] * N, mode=np.zeros(N, int),
                             firing=firing.copy())
         out = filt(None, s)
@@ -109,15 +112,19 @@ def replay(n, para, filt_name, b):
             odd += 1
         else:
             denied += int((firing & ~out["thrust_allowed"]).sum())
-            h = min((filt.pair_h(filt.balls0[i], filt.balls0[j])
-                     for i in range(N) for j in range(i + 1, N)), default=np.inf)
+            if filt_name == "coast":
+                h = min((filt.pair_h(filt.balls0[i], filt.balls0[j])
+                         for i in range(N) for j in range(i + 1, N)), default=np.inf)
+            else:  # reach: coast-coast barrier between i and j
+                h = min((filt.pair_h(i, j, False, False)
+                         for i in range(N) for j in range(i + 1, N)), default=np.inf)
             h_min = min(h_min, h)
             if h <= 0:
                 h_neg_times.append(t)
-        # ground truth from simultaneous fixes
+        # ground truth from simultaneous trusted fixes (low-trust are ~10 cm)
         for i in range(N):
             for j in range(i + 1, N):
-                if seen[i] and seen[j]:
+                if seen[i] and seen[j] and tier[i] == tier[j] == "trusted":
                     d = float(np.linalg.norm(p_hat[i] - p_hat[j]))
                     if d < real_min[0]:
                         real_min = (d, robots[i], robots[j])

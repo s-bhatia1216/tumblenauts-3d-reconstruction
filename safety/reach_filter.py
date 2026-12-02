@@ -143,11 +143,17 @@ class ReachFilter(SafetyFilter):
         P = e["p"][j] - e["p"][i]
         V = e["v"][j] - e["v"][i]
         unc_v = e["nu"][i] + e["nu"][j]
+        unc_p = 0.0
         for sign, th, k in ((-1, ti, i), (1, tj, j)):
-            if th:  # known-heading burn for the next control period
-                P = P + sign * 0.5 * b.a_max * dt ** 2 * e["heading"][k]
-                V = V + sign * b.a_max * dt * e["heading"][k]
-                unc_v += b.a_max * dt * cone
+            if th:
+                hd = e["heading"][k]
+                if hd is None:  # heading unknown: the burn may point anywhere
+                    unc_v += b.a_max * dt
+                    unc_p += 0.5 * b.a_max * dt ** 2
+                else:  # known-heading burn for the next control period
+                    P = P + sign * 0.5 * b.a_max * dt ** 2 * hd
+                    V = V + sign * b.a_max * dt * hd
+                    unc_v += b.a_max * dt * cone
         P = P + V * dt  # advance through the control period
         rhat = P / max(np.linalg.norm(P), 1e-9)
         tdir = V - (V @ rhat) * rhat
@@ -159,7 +165,7 @@ class ReachFilter(SafetyFilter):
         w = float(np.min(self.W_at(self.K, np.repeat(P[None], len(Vs), 0), Vs)))
         r0 = np.linalg.norm(e["p"][j] - e["p"][i])
         w = min(w, r0)  # include the current distance
-        return w - self.margin - e["rho"][i] - e["rho"][j] - b.d_min - unc_v * dt
+        return w - self.margin - e["rho"][i] - e["rho"][j] - b.d_min - unc_v * dt - unc_p
 
     def barrier(self, i, thrust_i, plan):
         return min((self.pair_h(i, j, thrust_i, bool(plan[j])) for j in range(self.n) if j != i), default=np.inf)
