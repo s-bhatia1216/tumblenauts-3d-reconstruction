@@ -1,63 +1,617 @@
 {
-  "_source": "Filled 'Zero-G Flight Checklists' packet (VEJ02 campaign), scanned 2026-11-26; flight flown 2026-11-20 from Bordeaux (Novespace).",
-  "_conventions": {
-    "units": "cm on the sheets; tag/camera xyz as written, NOT yet reconciled",
-    "world_frame_per_sheet": "printed on both sheets: origin at tag 0's UPPER-LEFT corner, x parallel to the rod edge pointing tag 0 -> tag 1, y parallel to the polka edge POSITIVE AWAY FROM THE RODS (rod cameras have negative y), z up; lens h = lens height above the FLOOR; tilt = degrees below horizontal; tags measured to their upper-left corner",
-    "ambiguity": "tag 0's own row reads (+18,-6,0) even though the frame nominally starts at its UL corner, and a handwritten 'global origin' marks the arena corner on the tag-0 edge - so the handwritten numbers are likely from that arena corner, offset (18,-6) from tag 0. Resolve empirically: solve each camera from tags 0/1, then check predicted vs measured positions of tags 2,4-9.",
-    "anchor_tag_size_m": 0.182,
-    "anchor_tag_note": "FLIGHT anchors are fresh 190 mm prints, black square 182 mm (packet p.2). The lab anchors were 155 mm - do NOT reuse --tag-size 0.155 on flight footage."
+ "_source": "Filled 'Zero-G Flight Checklists' packet (VEJ02 campaign), scanned 2026-11-26; flight flown 2026-11-20 from Bordeaux (Novespace).",
+ "_conventions": {
+  "units": "cm on the sheets; tag/camera xyz as written, NOT yet reconciled",
+  "world_frame_per_sheet": "printed on both sheets: origin at tag 0's UPPER-LEFT corner, x parallel to the rod edge pointing tag 0 -> tag 1, y parallel to the polka edge POSITIVE AWAY FROM THE RODS (rod cameras have negative y), z up; lens h = lens height above the FLOOR; tilt = degrees below horizontal; tags measured to their upper-left corner",
+  "ambiguity": "tag 0's own row reads (+18,-6,0) even though the frame nominally starts at its UL corner, and a handwritten 'global origin' marks the arena corner on the tag-0 edge - so the handwritten numbers are likely from that arena corner, offset (18,-6) from tag 0. Resolve empirically: solve each camera from tags 0/1, then check predicted vs measured positions of tags 2,4-9.",
+  "anchor_tag_size_m": 0.182,
+  "anchor_tag_note": "FLIGHT anchors are fresh 190 mm prints, black square 182 mm (packet p.2). The lab anchors were 155 mm - do NOT reuse --tag-size 0.155 on flight footage."
+ },
+ "camera_settings_as_flown": {
+  "resolution": "4K 16:9",
+  "fps": 50,
+  "stabilization": "OFF",
+  "fov": "Ultrawide",
+  "exposure": "Manual 1/50 s, ISO 400",
+  "white_balance": "Manual 3200 K",
+  "image_adjustment": "+2",
+  "audio": "ON",
+  "note": "Novespace-recommended LED settings; 1/50 shutter = full-frame-time blur on fast motion"
+ },
+ "arena_cm": {
+  "polka_edge_length": 200,
+  "rod_edge_length": 215,
+  "mattress_height_floor_to_top": 10,
+  "net_height_above_mattress": [
+   155,
+   210
+  ]
+ },
+ "cameras": {
+  "pink_polka": {
+   "mount": "floor sticky+stand",
+   "xy_cm": [
+    215,
+    -55
+   ],
+   "lens_h_cm": 34.5,
+   "tilt": null,
+   "note": "no plain tilt; orientation handwritten as Euler xyz (x:+20deg, z:+36deg), right-hand rule"
   },
-  "camera_settings_as_flown": {
-    "resolution": "4K 16:9", "fps": 50, "stabilization": "OFF", "fov": "Ultrawide",
-    "exposure": "Manual 1/50 s, ISO 400", "white_balance": "Manual 3200 K",
-    "image_adjustment": "+2", "audio": "ON",
-    "note": "Novespace-recommended LED settings; 1/50 shutter = full-frame-time blur on fast motion"
+  "black_polka": {
+   "mount": "floor sticky+stand",
+   "xy_cm": [
+    215,
+    -99
+   ],
+   "lens_h_cm": 22,
+   "tilt": 0
   },
-  "arena_cm": {
-    "polka_edge_length": 200, "rod_edge_length": 215,
-    "mattress_height_floor_to_top": 10, "net_height_above_mattress": [155, 210]
+  "blue_polka": {
+   "mount": "floor sticky+stand",
+   "xy_cm": [
+    0,
+    -93
+   ],
+   "lens_h_cm": 21,
+   "tilt": 0
   },
-  "cameras": {
-    "pink_polka": {"mount": "floor sticky+stand", "xy_cm": [215, -55], "lens_h_cm": 34.5, "tilt": null,
-                    "note": "no plain tilt; orientation handwritten as Euler xyz (x:+20deg, z:+36deg), right-hand rule"},
-    "black_polka": {"mount": "floor sticky+stand", "xy_cm": [215, -99], "lens_h_cm": 22, "tilt": 0},
-    "blue_polka": {"mount": "floor sticky+stand", "xy_cm": [0, -93], "lens_h_cm": 21, "tilt": 0},
-    "blue_rod": {"mount": "clamp", "xy_cm": [127, -143], "lens_h_cm": 157.5, "tilt": 0},
-    "pink_rod": {"mount": "clamp", "xy_cm": [51, -143], "lens_h_cm": 157.5, "tilt": 0},
-    "body_cam": {"mount": "chest, Op2 (Sneha)", "note": "moving camera; pose per-frame from anchors"}
+  "blue_rod": {
+   "mount": "clamp",
+   "xy_cm": [
+    127,
+    -143
+   ],
+   "lens_h_cm": 157.5,
+   "tilt": 0
   },
-  "anchor_tags_tag36h11_cm_UL_corner": {
-    "0": {"xyz": [18, -6, 0], "where": "mattress, origin end"},
-    "1": {"xyz": [161, -7, 0], "where": "mattress, +x"},
-    "2": {"xyz": [30, -86, 0], "where": "mattress"},
-    "3": {"xyz": null, "where": "REMOVED - not taped, fell off"},
-    "4": {"xyz": [27, 0, 161], "facing": "-y"},
-    "5": {"xyz": [122, 0, 159], "facing": "-y"},
-    "6": {"xyz": [0, -98, 104.5], "facing": "+x"},
-    "7": {"xyz": [215, -93.5, 104], "facing": "-x"},
-    "8": {"xyz": [70, 0, 103], "facing": "-y"},
-    "9": {"xyz": [0, -154.5, 68.5], "facing": "+x"}
+  "pink_rod": {
+   "mount": "clamp",
+   "xy_cm": [
+    51,
+    -143
+   ],
+   "lens_h_cm": 157.5,
+   "tilt": 0
   },
-  "camera_check_1_tags_seen": {
-    "pink_polka": [6, 8], "black_polka": [6, 8], "blue_polka": [8, 5, 7, 2],
-    "blue_rod": [0, 1, 4, 5, 7, 8], "pink_rod": [0, 1, 4, 5, 6]
-  },
-  "fleet_rounds": {
-    "round_1": {"active": ["Z3 Pembroke", "Z4 Wakanda", "Z5 Dora"], "drifter": "Z6 Barbie"},
-    "round_2": {"active": ["Z1 Midnight", "Z7 Sunset", "Z10 Mermaid"], "drifter": "Z9 Frozen"},
-    "spares": ["Z2 Alpine", "Z8 Baja"]
-  },
-  "parabola_log_partial": {
-    "0": {"program": "motor sweep (test run)"},
-    "1": {"program": "motor sweep-150", "note": "on-floor start - escaped"},
-    "2": {"program": "motor sweep-150"},
-    "3": {"program": "motor sweep-250", "note": "now holding Pembroke + Wakanda (impulse 2 s or 4 s unclear, 2 items)"},
-    "sets": "Set 1 = motor sweep #1-2 then random walk from #3; Sets 2-3 random walk; rows 4-15 to be filled from video/audio",
-    "rhythm": "~24 s pull-up 1.8 g, ~22 s 0g, ~24 s pull-out; parabolas 3 min apart in series of 5, ~8 min between series"
-  },
-  "audio_cues": {
-    "sync": "'Mark, sync one' + 3 claps ~1 s apart + 5 s robot LED hold; repeated after any camera restart and at final sync",
-    "pa_words_for_0g_window": "PA calls: pull up, 30deg, 40deg, INJECTION (start of 0g), 20, 30, pull out (end). 0g sections are short - segment by the word 'injection'",
-    "slate": "'Mark, session start/parabola [n]/set [n]...' spoken near a rig camera in 1 g phases"
+  "body_cam": {
+   "mount": "chest, Op2 (Sneha)",
+   "note": "moving camera; pose per-frame from anchors"
   }
+ },
+ "anchor_tags_tag36h11_cm_UL_corner": {
+  "0": {
+   "xyz": [
+    18,
+    -6,
+    0
+   ],
+   "where": "mattress, origin end"
+  },
+  "1": {
+   "xyz": [
+    161,
+    -7,
+    0
+   ],
+   "where": "mattress, +x"
+  },
+  "2": {
+   "xyz": [
+    30,
+    -86,
+    0
+   ],
+   "where": "mattress"
+  },
+  "3": {
+   "xyz": null,
+   "where": "REMOVED - not taped, fell off"
+  },
+  "4": {
+   "xyz": [
+    27,
+    0,
+    161
+   ],
+   "facing": "-y"
+  },
+  "5": {
+   "xyz": [
+    122,
+    0,
+    159
+   ],
+   "facing": "-y"
+  },
+  "6": {
+   "xyz": [
+    0,
+    -98,
+    104.5
+   ],
+   "facing": "+x"
+  },
+  "7": {
+   "xyz": [
+    215,
+    -93.5,
+    104
+   ],
+   "facing": "-x"
+  },
+  "8": {
+   "xyz": [
+    70,
+    0,
+    103
+   ],
+   "facing": "-y"
+  },
+  "9": {
+   "xyz": [
+    0,
+    -154.5,
+    68.5
+   ],
+   "facing": "+x"
+  }
+ },
+ "camera_check_1_tags_seen": {
+  "pink_polka": [
+   6,
+   8
+  ],
+  "black_polka": [
+   6,
+   8
+  ],
+  "blue_polka": [
+   8,
+   5,
+   7,
+   2
+  ],
+  "blue_rod": [
+   0,
+   1,
+   4,
+   5,
+   7,
+   8
+  ],
+  "pink_rod": [
+   0,
+   1,
+   4,
+   5,
+   6
+  ]
+ },
+ "fleet_rounds": {
+  "round_1": {
+   "active": [
+    "Z3 Pembroke",
+    "Z4 Wakanda",
+    "Z5 Dora"
+   ],
+   "drifter": "Z6 Barbie"
+  },
+  "round_2": {
+   "active": [
+    "Z1 Midnight",
+    "Z7 Sunset",
+    "Z10 Mermaid"
+   ],
+   "drifter": "Z9 Frozen"
+  },
+  "spares": [
+   "Z2 Alpine",
+   "Z8 Baja"
+  ]
+ },
+ "parabola_log_partial": {
+  "0": {
+   "program": "motor sweep (test run)",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 21.0,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 13,
+      "low_trust": 3
+     },
+     "Dora (Z5)": {
+      "trusted": 6,
+      "low_trust": 0
+     },
+     "Pembroke (Z3)": {
+      "trusted": 19,
+      "low_trust": 0
+     },
+     "Wakanda (Z4)": {
+      "trusted": 19,
+      "low_trust": 1
+     }
+    },
+    "median_drift_speed_mps": null,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "1": {
+   "program": "motor sweep-150",
+   "note": "on-floor start - escaped",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 32.0,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 18,
+      "low_trust": 10
+     },
+     "Pembroke (Z3)": {
+      "trusted": 44,
+      "low_trust": 8
+     }
+    },
+    "median_drift_speed_mps": 0.173,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30",
+    "events": "on-floor start - escaped (sheet note)"
+   }
+  },
+  "2": {
+   "program": "motor sweep-150",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 25.4,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 34,
+      "low_trust": 12
+     },
+     "Dora (Z5)": {
+      "trusted": 0,
+      "low_trust": 22
+     },
+     "Pembroke (Z3)": {
+      "trusted": 11,
+      "low_trust": 5
+     },
+     "Wakanda (Z4)": {
+      "trusted": 0,
+      "low_trust": 3
+     }
+    },
+    "median_drift_speed_mps": null,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "3": {
+   "program": "motor sweep-250",
+   "note": "now holding Pembroke + Wakanda (impulse 2 s or 4 s unclear, 2 items)",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 27.1,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 15,
+      "low_trust": 50
+     },
+     "Pembroke (Z3)": {
+      "trusted": 26,
+      "low_trust": 12
+     },
+     "Wakanda (Z4)": {
+      "trusted": 7,
+      "low_trust": 0
+     }
+    },
+    "median_drift_speed_mps": null,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "sets": "Set 1 = motor sweep #1-2 then random walk from #3; Sets 2-3 random walk; rows 4-15 to be filled from video/audio",
+  "rhythm": "~24 s pull-up 1.8 g, ~22 s 0g, ~24 s pull-out; parabolas 3 min apart in series of 5, ~8 min between series",
+  "4": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 26.7,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 29,
+      "low_trust": 7
+     },
+     "Dora (Z5)": {
+      "trusted": 54,
+      "low_trust": 27
+     },
+     "Pembroke (Z3)": {
+      "trusted": 28,
+      "low_trust": 4
+     }
+    },
+    "median_drift_speed_mps": null,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "5": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 22.6,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 47,
+      "low_trust": 42
+     },
+     "Dora (Z5)": {
+      "trusted": 30,
+      "low_trust": 43
+     },
+     "Pembroke (Z3)": {
+      "trusted": 76,
+      "low_trust": 8
+     },
+     "Wakanda (Z4)": {
+      "trusted": 25,
+      "low_trust": 0
+     }
+    },
+    "median_drift_speed_mps": 0.135,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "6": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 25.4,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 69,
+      "low_trust": 6
+     },
+     "Dora (Z5)": {
+      "trusted": 39,
+      "low_trust": 0
+     },
+     "Pembroke (Z3)": {
+      "trusted": 95,
+      "low_trust": 1
+     }
+    },
+    "median_drift_speed_mps": 0.067,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "7": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 15.4,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 93,
+      "low_trust": 23
+     },
+     "Pembroke (Z3)": {
+      "trusted": 115,
+      "low_trust": 34
+     },
+     "Wakanda (Z4)": {
+      "trusted": 20,
+      "low_trust": 0
+     }
+    },
+    "median_drift_speed_mps": 0.111,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30",
+    "events": "Wakanda hit net-pinned Pembroke at 0.57 m/s; effective restitution 0.17, KE retained 3% (vej02_contact.py)"
+   }
+  },
+  "8": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 28.4,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 47,
+      "low_trust": 22
+     },
+     "Dora (Z5)": {
+      "trusted": 108,
+      "low_trust": 0
+     },
+     "Pembroke (Z3)": {
+      "trusted": 0,
+      "low_trust": 13
+     },
+     "Wakanda (Z4)": {
+      "trusted": 0,
+      "low_trust": 36
+     }
+    },
+    "median_drift_speed_mps": 0.077,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30",
+    "events": "Pembroke and Wakanda seen only by polka fill-in pairs (low trust); the rod cameras never paired them"
+   }
+  },
+  "9": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 26.1,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 49,
+      "low_trust": 9
+     },
+     "Dora (Z5)": {
+      "trusted": 48,
+      "low_trust": 0
+     },
+     "Pembroke (Z3)": {
+      "trusted": 31,
+      "low_trust": 2
+     },
+     "Wakanda (Z4)": {
+      "trusted": 15,
+      "low_trust": 10
+     }
+    },
+    "median_drift_speed_mps": 0.205,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "10": {
+   "program": "random walk",
+   "derived": {
+    "round": 1,
+    "zero_g_dur_s": 25.9,
+    "robots_tracked": {
+     "Barbie (Z6)": {
+      "trusted": 49,
+      "low_trust": 22
+     },
+     "Dora (Z5)": {
+      "trusted": 41,
+      "low_trust": 7
+     },
+     "Pembroke (Z3)": {
+      "trusted": 28,
+      "low_trust": 7
+     },
+     "Wakanda (Z4)": {
+      "trusted": 0,
+      "low_trust": 6
+     }
+    },
+    "median_drift_speed_mps": 0.161,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "11": {
+   "program": "random walk",
+   "derived": {
+    "round": 2,
+    "zero_g_dur_s": 25.9,
+    "robots_tracked": {
+     "Frozen (Z9)": {
+      "trusted": 12,
+      "low_trust": 4
+     },
+     "Mermaid (Z10)": {
+      "trusted": 45,
+      "low_trust": 6
+     },
+     "Midnight (Z1)": {
+      "trusted": 42,
+      "low_trust": 0
+     },
+     "Sunset (Z7)": {
+      "trusted": 31,
+      "low_trust": 2
+     }
+    },
+    "median_drift_speed_mps": 0.122,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "12": {
+   "program": "random walk",
+   "derived": {
+    "round": 2,
+    "zero_g_dur_s": 22.6,
+    "robots_tracked": {
+     "Frozen (Z9)": {
+      "trusted": 48,
+      "low_trust": 2
+     },
+     "Mermaid (Z10)": {
+      "trusted": 10,
+      "low_trust": 0
+     },
+     "Midnight (Z1)": {
+      "trusted": 26,
+      "low_trust": 0
+     },
+     "Sunset (Z7)": {
+      "trusted": 24,
+      "low_trust": 3
+     }
+    },
+    "median_drift_speed_mps": 0.155,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "13": {
+   "program": "random walk",
+   "derived": {
+    "round": 2,
+    "zero_g_dur_s": 31.0,
+    "robots_tracked": {
+     "Frozen (Z9)": {
+      "trusted": 27,
+      "low_trust": 1
+     },
+     "Mermaid (Z10)": {
+      "trusted": 15,
+      "low_trust": 1
+     },
+     "Midnight (Z1)": {
+      "trusted": 24,
+      "low_trust": 0
+     }
+    },
+    "median_drift_speed_mps": 0.163,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30",
+    "events": "Mermaid smooth excursion past x=0 (left the tracked arena volume); Midnight burn signature +0.37 m/s^2 along track (vej02_drag.py)"
+   }
+  },
+  "14": {
+   "program": "random walk",
+   "derived": {
+    "round": 2,
+    "zero_g_dur_s": 24.8,
+    "robots_tracked": {
+     "Frozen (Z9)": {
+      "trusted": 34,
+      "low_trust": 3
+     },
+     "Mermaid (Z10)": {
+      "trusted": 39,
+      "low_trust": 0
+     }
+    },
+    "median_drift_speed_mps": 0.197,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30"
+   }
+  },
+  "15": {
+   "program": "random walk",
+   "derived": {
+    "round": 2,
+    "zero_g_dur_s": 36.1,
+    "robots_tracked": {
+     "Frozen (Z9)": {
+      "trusted": 0,
+      "low_trust": 3
+     },
+     "Mermaid (Z10)": {
+      "trusted": 71,
+      "low_trust": 11
+     }
+    },
+    "median_drift_speed_mps": 0.082,
+    "source": "dense tracks + drift/contact analyses, 2026-11-30",
+    "events": "only Mermaid robustly tracked (Frozen traces at low trust); longest 0g window (36 s)"
+   }
+  }
+ },
+ "audio_cues": {
+  "sync": "'Mark, sync one' + 3 claps ~1 s apart + 5 s robot LED hold; repeated after any camera restart and at final sync",
+  "pa_words_for_0g_window": "PA calls: pull up, 30deg, 40deg, INJECTION (start of 0g), 20, 30, pull out (end). 0g sections are short - segment by the word 'injection'",
+  "slate": "'Mark, session start/parabola [n]/set [n]...' spoken near a rig camera in 1 g phases"
+ }
 }
