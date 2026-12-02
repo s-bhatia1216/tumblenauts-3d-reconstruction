@@ -98,6 +98,62 @@
    }
   }
  },
+ "mono_ray_perp_error_m": {
+  "half1": {
+   "black_polka": {
+    "n": 149,
+    "median_m": 0.3407,
+    "p95_m": 0.7693
+   },
+   "blue_polka": {
+    "n": 197,
+    "median_m": 0.2159,
+    "p95_m": 0.3835
+   },
+   "blue_rod": {
+    "n": 501,
+    "median_m": 0.0747,
+    "p95_m": 0.0885
+   },
+   "pink_polka": {
+    "n": 226,
+    "median_m": 0.2269,
+    "p95_m": 0.9192
+   },
+   "pink_rod": {
+    "n": 501,
+    "median_m": 0.0747,
+    "p95_m": 0.0885
+   }
+  },
+  "half2": {
+   "black_polka": {
+    "n": 511,
+    "median_m": 0.2321,
+    "p95_m": 0.9277
+   },
+   "blue_polka": {
+    "n": 882,
+    "median_m": 0.2067,
+    "p95_m": 0.8565
+   },
+   "blue_rod": {
+    "n": 1285,
+    "median_m": 0.0747,
+    "p95_m": 0.0889
+   },
+   "pink_polka": {
+    "n": 877,
+    "median_m": 0.2004,
+    "p95_m": 0.6402
+   },
+   "pink_rod": {
+    "n": 1285,
+    "median_m": 0.0747,
+    "p95_m": 0.0889
+   }
+  }
+ },
  "joint_calibration": {
   "half1": {
    "n": 176,

@@ -54,6 +54,13 @@ def main():
     # low-trust JOINT solve, is |joint - trusted| <= min(class p95 of its
     # accepted pairs)? Collected only after the class p95s exist (pass 2).
     joint = {"half1": [], "half2": []}  # (used pair keys, joint error)
+    # per-camera MONOCULAR ray error: PERPENDICULAR distance (m) from the
+    # trusted point to the camera's mask ray, inflated by the trusted point's
+    # own position error. Metric, not angular: the pose part of a camera's
+    # error does not scale with depth, so meters pool across depths where
+    # degrees do not. Consumed by the audit's single-camera clearance test.
+    trusted_e95_pre = em["pair_distance_error_m"]["trusted"]["p95"] / 2
+    mono = {"half1": defaultdict(list), "half2": defaultdict(list)}
     for para in table["parabolas"]:
         half = para["half"]
         offsets = sync["halves"][half]["offsets_s"]
@@ -79,6 +86,13 @@ def main():
                 w, gap, st = cross_rays(*rays[ROD[0]], *rays[ROD[1]])
                 if gap > MAX_GAP or not (0.3 < st[0] < 8 and 0.3 < st[1] < 8):
                     continue
+                for cam, (o, d) in rays.items():
+                    v = w - o
+                    if float(np.linalg.norm(v)) < 0.3:
+                        continue
+                    perp = float(np.linalg.norm(v - (v @ d) * d))
+                    # worst-case contribution of the trusted point's own error
+                    mono[half][cam].append(perp + trusted_e95_pre)
                 inlier_pairs, inlier_cams = [], set()
                 for ca, cb in combinations(sorted(rays), 2):
                     if {ca, cb} == set(ROD):
@@ -108,6 +122,18 @@ def main():
                  "p95_m": round(float(np.percentile(v, 95)), 4)}
             out["halves"][half][k] = e
             print(f"   {k:28s} n={e['n']:5d}  median {100*e['median_m']:5.1f} cm  "
+                  f"p95 {100*e['p95_m']:5.1f} cm")
+    # monocular perpendicular ray error per camera (single-camera clearance)
+    out["mono_ray_perp_error_m"] = {}
+    for half in ("half1", "half2"):
+        out["mono_ray_perp_error_m"][half] = {}
+        print(f"== {half} monocular ray perpendicular error (vs trusted point, inflated)")
+        for cam in sorted(mono[half]):
+            v = np.array(mono[half][cam])
+            e = {"n": int(len(v)), "median_m": round(float(np.median(v)), 4),
+                 "p95_m": round(float(np.percentile(v, 95)), 4)}
+            out["mono_ray_perp_error_m"][half][cam] = e
+            print(f"   {cam:14s} n={e['n']:5d}  median {100*e['median_m']:5.1f} cm  "
                   f"p95 {100*e['p95_m']:5.1f} cm")
     # calibration: per-point estimator = min class p95 over the point's pairs
     out["joint_calibration"] = {}
