@@ -1,0 +1,98 @@
+48 detection windows
+[1/48] p00 blue_polka 47.2-78.2s (0 min elapsed)
+   tag seen in 73/311 frames (23.5%), per tag: {'tag16h5:14': 38, 'tag16h5:17': 65, 'tag16h5:20': 2, 'tag16h5:3': 1, 'tag25h9:4': 2, 'tag25h9:5': 1}
+[2/48] p00 pink_polka 25.6-56.5s (2 min elapsed)
+   tag seen in 101/310 frames (32.6%), per tag: {'tag16h5:10': 2, 'tag16h5:13': 4, 'tag16h5:15': 68, 'tag16h5:16': 7, 'tag16h5:17': 1, 'tag16h5:20': 2, 'tag16h5:28': 1, 'tag16h5:5': 2, 'tag16h5:7': 3, 'tag16h5:9': 64}
+[3/48] p00 black_polka 20.7-51.7s (3 min elapsed)
+   tag seen in 309/311 frames (99.4%), per tag: {'tag16h5:10': 1, 'tag16h5:12': 147, 'tag16h5:14': 1, 'tag16h5:15': 160, 'tag16h5:16': 22, 'tag16h5:17': 1, 'tag16h5:18': 2, 'tag16h5:19': 1, 'tag16h5:2': 1, 'tag16h5:6': 148, 'tag16h5:7': 2, 'tag16h5:8': 1, 'tag16h5:9': 168}
+[4/48] p01 blue_polka 914.0-956.0s (5 min elapsed)
+   tag seen in 246/421 frames (58.4%), per tag: {'tag16h5:11': 94, 'tag16h5:14': 179, 'tag16h5:29': 1, 'tag16h5:8': 26, 'tag25h9:3': 2, 'tag25h9:4': 4, 'tag25h9:5': 62}
+[5/48] p01 pink_polka 892.4-934.4s (7 min elapsed)
+   tag seen in 176/420 frames (41.9%), per tag: {'tag16h5:10': 2, 'tag16h5:12': 127, 'tag16h5:13': 15, 'tag16h5:16': 5, 'tag16h5:19': 1, 'tag16h5:21': 1, 'tag16h5:25': 1, 'tag16h5:27': 1, 'tag16h5:6': 11, 'tag16h5:7': 52, 'tag25h9:2': 20, 'tag25h9:3': 2}
+[6/48] p01 black_polka 887.5-929.5s (9 min elapsed)
+   tag seen in 184/421 frames (43.7%), per tag: {'tag16h5:12': 80, 'tag16h5:13': 3, 'tag16h5:15': 178, 'tag16h5:16': 43, 'tag16h5:2': 1, 'tag16h5:20': 1, 'tag16h5:24': 1, 'tag16h5:6': 14, 'tag16h5:7': 141, 'tag16h5:9': 89, 'tag25h9:2': 10}
+[7/48] p02 blue_polka 1096.8-1132.2s (14 min elapsed)
+   tag seen in 200/355 frames (56.3%), per tag: {'tag16h5:10': 5, 'tag16h5:11': 2, 'tag16h5:14': 91, 'tag16h5:15': 35, 'tag16h5:16': 3, 'tag16h5:17': 103, 'tag16h5:20': 1, 'tag16h5:27': 1, 'tag16h5:6': 2, 'tag16h5:8': 13, 'tag16h5:9': 7, 'tag25h9:2': 13, 'tag25h9:4': 12, 'tag25h9:5': 21}
+[8/48] p02 pink_polka 1075.2-1110.5s (19 min elapsed)
+   tag seen in 78/354 frames (22.0%), per tag: {'tag16h5:10': 1, 'tag16h5:11': 1, 'tag16h5:12': 1, 'tag16h5:13': 12, 'tag16h5:14': 1, 'tag16h5:15': 6, 'tag16h5:17': 1, 'tag16h5:20': 3, 'tag16h5:7': 2, 'tag16h5:8': 1, 'tag25h9:2': 3, 'tag25h9:3': 16, 'tag25h9:4': 36}
+[9/48] p02 black_polka 1070.3-1105.7s (26 min elapsed)
+   tag seen in 147/355 frames (41.4%), per tag: {'tag16h5:10': 3, 'tag16h5:11': 2, 'tag16h5:12': 127, 'tag16h5:13': 2, 'tag16h5:14': 1, 'tag16h5:20': 2, 'tag16h5:5': 1, 'tag16h5:7': 11, 'tag25h9:2': 2, 'tag25h9:3': 8, 'tag25h9:4': 13}
+[10/48] p03 blue_polka 1275.0-1312.1s (27 min elapsed)
+   tag seen in 123/372 frames (33.1%), per tag: {'tag16h5:10': 7, 'tag16h5:11': 5, 'tag16h5:12': 55, 'tag16h5:13': 1, 'tag16h5:16': 88, 'tag16h5:27': 1, 'tag16h5:5': 1, 'tag16h5:7': 77, 'tag16h5:8': 1, 'tag16h5:9': 63, 'tag25h9:2': 4, 'tag25h9:3': 3, 'tag25h9:4': 14, 'tag25h9:5': 4}
+[11/48] p03 pink_polka 1253.3-1290.5s (28 min elapsed)
+   tag seen in 127/371 frames (34.2%), per tag: {'tag16h5:10': 8, 'tag16h5:11': 1, 'tag16h5:13': 3, 'tag16h5:14': 1, 'tag16h5:17': 79, 'tag16h5:18': 1, 'tag16h5:24': 1, 'tag16h5:6': 63, 'tag16h5:7': 2, 'tag16h5:8': 85, 'tag25h9:2': 7, 'tag25h9:4': 4, 'tag25h9:5': 29}
+[12/48] p03 black_polka 1248.5-1285.6s (29 min elapsed)
+   tag seen in 187/372 frames (50.3%), per tag: {'tag16h5:10': 23, 'tag16h5:12': 4, 'tag16h5:13': 61, 'tag16h5:14': 2, 'tag16h5:22': 1, 'tag16h5:23': 1, 'tag16h5:4': 1, 'tag16h5:6': 69, 'tag16h5:8': 79, 'tag25h9:2': 8, 'tag25h9:3': 3, 'tag25h9:4': 9, 'tag25h9:5': 22}
+[13/48] p04 blue_polka 1456.7-1493.4s (30 min elapsed)
+   tag seen in 166/368 frames (45.1%), per tag: {'tag16h5:10': 80, 'tag16h5:14': 54, 'tag16h5:15': 1, 'tag16h5:16': 1, 'tag16h5:20': 1, 'tag16h5:7': 1, 'tag25h9:4': 34, 'tag25h9:5': 3}
+[14/48] p04 pink_polka 1435.0-1471.8s (31 min elapsed)
+   tag seen in 117/367 frames (31.9%), per tag: {'tag16h5:10': 1, 'tag16h5:11': 56, 'tag16h5:12': 2, 'tag16h5:13': 4, 'tag16h5:14': 3, 'tag16h5:15': 1, 'tag16h5:17': 90, 'tag16h5:20': 1, 'tag16h5:9': 1, 'tag25h9:2': 8, 'tag25h9:4': 6, 'tag25h9:5': 8}
+[15/48] p04 black_polka 1430.2-1466.9s (32 min elapsed)
+   tag seen in 112/368 frames (30.4%), per tag: {'tag16h5:11': 1, 'tag16h5:13': 15, 'tag16h5:14': 1, 'tag16h5:17': 91, 'tag16h5:18': 1, 'tag16h5:22': 1, 'tag16h5:5': 1, 'tag16h5:6': 7, 'tag16h5:7': 53, 'tag16h5:8': 5, 'tag25h9:2': 9, 'tag25h9:3': 1, 'tag25h9:4': 9}
+[16/48] p05 blue_polka 1634.9-1667.5s (32 min elapsed)
+   tag seen in 181/294 frames (61.6%), per tag: {'tag16h5:10': 1, 'tag16h5:12': 123, 'tag16h5:13': 10, 'tag16h5:14': 3, 'tag16h5:15': 84, 'tag16h5:16': 56, 'tag16h5:17': 2, 'tag16h5:20': 1, 'tag16h5:24': 1, 'tag16h5:25': 1, 'tag16h5:6': 59, 'tag16h5:7': 1, 'tag16h5:8': 4, 'tag25h9:3': 37, 'tag25h9:4': 23, 'tag25h9:5': 9}
+[17/48] p05 pink_polka 1613.2-1645.8s (33 min elapsed)
+   tag seen in 163/326 frames (50.0%), per tag: {'tag16h5:12': 4, 'tag16h5:13': 7, 'tag16h5:14': 127, 'tag16h5:17': 116, 'tag16h5:18': 1, 'tag16h5:20': 1, 'tag16h5:28': 1, 'tag16h5:5': 1, 'tag16h5:7': 4, 'tag25h9:2': 14, 'tag25h9:5': 19}
+[18/48] p05 black_polka 1608.4-1641.0s (34 min elapsed)
+   tag seen in 78/327 frames (23.9%), per tag: {'tag16h5:13': 1, 'tag16h5:15': 3, 'tag16h5:17': 25, 'tag16h5:18': 1, 'tag16h5:19': 1, 'tag16h5:20': 2, 'tag16h5:25': 1, 'tag16h5:5': 1, 'tag16h5:6': 5, 'tag25h9:2': 4, 'tag25h9:3': 2, 'tag25h9:4': 30, 'tag25h9:5': 11}
+[19/48] p06 blue_polka 0.0-30.5s (35 min elapsed)
+   tag seen in 304/306 frames (99.3%), per tag: {'tag16h5:10': 285, 'tag16h5:12': 6, 'tag16h5:13': 254, 'tag16h5:14': 13, 'tag16h5:15': 18, 'tag16h5:16': 79, 'tag16h5:17': 2, 'tag16h5:18': 1, 'tag16h5:19': 1, 'tag16h5:22': 1, 'tag16h5:7': 304, 'tag16h5:8': 1, 'tag16h5:9': 51, 'tag25h9:4': 8, 'tag25h9:5': 38}
+[20/48] p06 pink_polka 0.0-12.9s (35 min elapsed)
+   tag seen in 130/130 frames (100.0%), per tag: {'tag16h5:11': 94, 'tag16h5:12': 29, 'tag16h5:13': 7, 'tag16h5:14': 50, 'tag16h5:15': 4, 'tag16h5:17': 2, 'tag16h5:27': 1, 'tag16h5:6': 7, 'tag16h5:8': 130, 'tag25h9:2': 18, 'tag25h9:4': 17, 'tag25h9:5': 1}
+[21/48] p06 black_polka 0.0-7.6s (36 min elapsed)
+   tag seen in 77/77 frames (100.0%), per tag: {'tag16h5:11': 77, 'tag16h5:12': 13, 'tag16h5:13': 7, 'tag16h5:14': 7, 'tag16h5:15': 58, 'tag16h5:17': 4, 'tag25h9:4': 3, 'tag25h9:5': 68}
+[22/48] p07 blue_polka 233.7-259.1s (36 min elapsed)
+   tag seen in 164/254 frames (64.6%), per tag: {'tag16h5:10': 3, 'tag16h5:11': 9, 'tag16h5:13': 6, 'tag16h5:15': 9, 'tag16h5:16': 93, 'tag16h5:29': 1, 'tag16h5:6': 4, 'tag16h5:7': 125, 'tag16h5:9': 15, 'tag25h9:2': 3, 'tag25h9:3': 40, 'tag25h9:4': 3, 'tag25h9:5': 13}
+[23/48] p07 pink_polka 216.1-241.5s (37 min elapsed)
+   tag seen in 185/254 frames (72.8%), per tag: {'tag16h5:10': 7, 'tag16h5:14': 8, 'tag16h5:15': 86, 'tag16h5:17': 12, 'tag16h5:26': 1, 'tag16h5:28': 1, 'tag16h5:8': 158, 'tag25h9:2': 24, 'tag25h9:5': 36}
+[24/48] p07 black_polka 210.8-236.2s (37 min elapsed)
+   tag seen in 88/254 frames (34.6%), per tag: {'tag16h5:14': 47, 'tag16h5:15': 2, 'tag16h5:17': 6, 'tag16h5:19': 1, 'tag16h5:20': 2, 'tag16h5:25': 1, 'tag16h5:8': 13, 'tag16h5:9': 3, 'tag25h9:3': 3, 'tag25h9:4': 1, 'tag25h9:5': 19}
+[25/48] p08 blue_polka 413.2-451.6s (38 min elapsed)
+   tag seen in 316/384 frames (82.3%), per tag: {'tag16h5:10': 9, 'tag16h5:12': 2, 'tag16h5:13': 97, 'tag16h5:15': 1, 'tag16h5:16': 15, 'tag16h5:17': 7, 'tag16h5:20': 1, 'tag16h5:27': 1, 'tag16h5:6': 53, 'tag16h5:7': 2, 'tag16h5:8': 1, 'tag25h9:2': 53, 'tag25h9:3': 75, 'tag25h9:4': 161, 'tag25h9:5': 15}
+[26/48] p08 pink_polka 395.6-434.0s (39 min elapsed)
+   tag seen in 336/384 frames (87.5%), per tag: {'tag16h5:10': 5, 'tag16h5:11': 12, 'tag16h5:14': 159, 'tag16h5:15': 6, 'tag16h5:16': 6, 'tag16h5:17': 138, 'tag16h5:20': 3, 'tag16h5:6': 97, 'tag16h5:7': 4, 'tag16h5:8': 11, 'tag16h5:9': 6, 'tag25h9:2': 117, 'tag25h9:3': 29, 'tag25h9:4': 1, 'tag25h9:5': 76}
+[27/48] p08 black_polka 390.3-428.7s (40 min elapsed)
+   tag seen in 314/384 frames (81.8%), per tag: {'tag16h5:10': 3, 'tag16h5:11': 21, 'tag16h5:12': 1, 'tag16h5:15': 14, 'tag16h5:16': 10, 'tag16h5:17': 135, 'tag16h5:20': 3, 'tag16h5:25': 2, 'tag16h5:26': 1, 'tag16h5:6': 121, 'tag16h5:7': 48, 'tag16h5:9': 2, 'tag25h9:2': 31, 'tag25h9:3': 21, 'tag25h9:5': 4}
+[28/48] p09 blue_polka 591.1-627.2s (41 min elapsed)
+   tag seen in 194/361 frames (53.7%), per tag: {'tag16h5:12': 5, 'tag16h5:13': 11, 'tag16h5:14': 102, 'tag16h5:15': 6, 'tag16h5:16': 18, 'tag16h5:17': 16, 'tag16h5:6': 47, 'tag16h5:7': 4, 'tag16h5:8': 6, 'tag16h5:9': 19, 'tag25h9:2': 10, 'tag25h9:3': 46, 'tag25h9:4': 21, 'tag25h9:5': 11}
+[29/48] p09 pink_polka 573.5-609.6s (41 min elapsed)
+   tag seen in 243/361 frames (67.3%), per tag: {'tag16h5:10': 2, 'tag16h5:12': 62, 'tag16h5:13': 12, 'tag16h5:14': 24, 'tag16h5:15': 35, 'tag16h5:17': 4, 'tag16h5:20': 1, 'tag16h5:27': 1, 'tag16h5:6': 2, 'tag16h5:7': 21, 'tag16h5:8': 20, 'tag16h5:9': 39, 'tag25h9:2': 1, 'tag25h9:3': 4, 'tag25h9:4': 19, 'tag25h9:5': 45}
+[30/48] p09 black_polka 568.2-604.3s (42 min elapsed)
+   tag seen in 260/361 frames (72.0%), per tag: {'tag16h5:10': 2, 'tag16h5:11': 1, 'tag16h5:14': 11, 'tag16h5:15': 197, 'tag16h5:17': 3, 'tag16h5:20': 3, 'tag16h5:27': 1, 'tag16h5:6': 14, 'tag16h5:7': 111, 'tag16h5:8': 1, 'tag16h5:9': 14, 'tag25h9:2': 2, 'tag25h9:3': 3, 'tag25h9:4': 26, 'tag25h9:5': 40}
+[31/48] p10 blue_polka 773.6-809.5s (43 min elapsed)
+   tag seen in 247/359 frames (68.8%), per tag: {'tag16h5:10': 5, 'tag16h5:12': 108, 'tag16h5:13': 24, 'tag16h5:14': 6, 'tag16h5:15': 17, 'tag16h5:16': 1, 'tag16h5:17': 4, 'tag16h5:24': 2, 'tag16h5:28': 1, 'tag16h5:6': 28, 'tag16h5:8': 1, 'tag16h5:9': 21, 'tag25h9:2': 38, 'tag25h9:3': 75, 'tag25h9:4': 90, 'tag25h9:5': 14}
+[32/48] p10 pink_polka 756.0-791.9s (44 min elapsed)
+   tag seen in 232/359 frames (64.6%), per tag: {'tag16h5:10': 38, 'tag16h5:13': 17, 'tag16h5:14': 80, 'tag16h5:15': 2, 'tag16h5:16': 4, 'tag16h5:17': 110, 'tag16h5:2': 1, 'tag16h5:20': 2, 'tag16h5:5': 1, 'tag16h5:6': 5, 'tag16h5:7': 23, 'tag16h5:8': 23, 'tag25h9:2': 9, 'tag25h9:3': 1, 'tag25h9:4': 26, 'tag25h9:5': 33}
+[33/48] p10 black_polka 750.7-786.6s (45 min elapsed)
+   tag seen in 219/359 frames (61.0%), per tag: {'tag16h5:10': 62, 'tag16h5:11': 1, 'tag16h5:13': 14, 'tag16h5:14': 76, 'tag16h5:15': 56, 'tag16h5:17': 100, 'tag16h5:20': 1, 'tag16h5:6': 9, 'tag16h5:7': 38, 'tag16h5:8': 26, 'tag25h9:2': 7, 'tag25h9:4': 16, 'tag25h9:5': 36}
+[34/48] p11 blue_polka 1192.9-1228.8s (46 min elapsed)
+   tag seen in 130/359 frames (36.2%), per tag: {'tag16h5:0': 4, 'tag16h5:1': 4, 'tag16h5:11': 1, 'tag16h5:14': 2, 'tag16h5:18': 6, 'tag16h5:19': 2, 'tag16h5:2': 8, 'tag16h5:20': 5, 'tag16h5:24': 92, 'tag16h5:25': 90, 'tag16h5:27': 83, 'tag16h5:28': 3, 'tag16h5:29': 1, 'tag25h9:0': 7, 'tag25h9:8': 14, 'tag25h9:9': 3}
+[35/48] p11 pink_polka 1175.3-1211.2s (47 min elapsed)
+   tag seen in 144/359 frames (40.1%), per tag: {'tag16h5:17': 1, 'tag16h5:2': 1, 'tag16h5:22': 1, 'tag16h5:26': 80, 'tag16h5:27': 7, 'tag16h5:29': 82, 'tag16h5:8': 1, 'tag25h9:0': 2, 'tag25h9:6': 41, 'tag25h9:8': 36, 'tag25h9:9': 19}
+[36/48] p11 black_polka 1170.0-1205.9s (48 min elapsed)
+   tag seen in 142/359 frames (39.6%), per tag: {'tag16h5:0': 1, 'tag16h5:1': 7, 'tag16h5:12': 1, 'tag16h5:15': 1, 'tag16h5:18': 1, 'tag16h5:19': 1, 'tag16h5:20': 2, 'tag16h5:22': 1, 'tag16h5:26': 5, 'tag16h5:27': 1, 'tag16h5:28': 3, 'tag16h5:3': 1, 'tag25h9:0': 1, 'tag25h9:6': 40, 'tag25h9:8': 70, 'tag25h9:9': 14}
+[37/48] p12 blue_polka 1376.2-1408.8s (49 min elapsed)
+   tag seen in 133/326 frames (40.8%), per tag: {'tag16h5:2': 46, 'tag16h5:20': 11, 'tag16h5:24': 1, 'tag16h5:26': 52, 'tag16h5:5': 1, 'tag25h9:0': 5, 'tag25h9:8': 75, 'tag25h9:9': 23}
+[38/48] p12 pink_polka 1358.6-1391.2s (50 min elapsed)
+   tag seen in 183/326 frames (56.1%), per tag: {'tag16h5:0': 7, 'tag16h5:1': 44, 'tag16h5:13': 1, 'tag16h5:14': 1, 'tag16h5:15': 1, 'tag16h5:18': 31, 'tag16h5:24': 142, 'tag16h5:25': 54, 'tag16h5:27': 8, 'tag16h5:29': 26, 'tag25h9:0': 3, 'tag25h9:6': 29, 'tag25h9:8': 13, 'tag25h9:9': 27}
+[39/48] p12 black_polka 1353.3-1385.9s (51 min elapsed)
+   tag seen in 147/326 frames (45.1%), per tag: {'tag16h5:0': 7, 'tag16h5:1': 1, 'tag16h5:14': 1, 'tag16h5:18': 13, 'tag16h5:19': 3, 'tag16h5:2': 23, 'tag16h5:20': 18, 'tag16h5:24': 122, 'tag16h5:26': 2, 'tag16h5:27': 6, 'tag16h5:28': 29, 'tag16h5:29': 11, 'tag25h9:6': 22, 'tag25h9:8': 9, 'tag25h9:9': 13}
+[40/48] p13 blue_polka 1550.3-1591.3s (52 min elapsed)
+   tag seen in 211/410 frames (51.5%), per tag: {'tag16h5:1': 52, 'tag16h5:12': 1, 'tag16h5:16': 1, 'tag16h5:2': 1, 'tag16h5:20': 2, 'tag16h5:25': 33, 'tag16h5:26': 106, 'tag16h5:27': 1, 'tag16h5:28': 60, 'tag16h5:6': 1, 'tag25h9:6': 89, 'tag25h9:8': 3}
+[41/48] p13 pink_polka 1532.7-1573.7s (53 min elapsed)
+   tag seen in 142/410 frames (34.6%), per tag: {'tag16h5:0': 3, 'tag16h5:14': 3, 'tag16h5:18': 26, 'tag16h5:19': 3, 'tag16h5:2': 1, 'tag16h5:20': 7, 'tag16h5:21': 1, 'tag16h5:24': 99, 'tag16h5:25': 1, 'tag16h5:26': 1, 'tag16h5:28': 1, 'tag16h5:29': 7, 'tag16h5:6': 1, 'tag16h5:7': 1, 'tag25h9:0': 7, 'tag25h9:6': 2, 'tag25h9:8': 8, 'tag25h9:9': 58}
+[42/48] p13 black_polka 1527.4-1568.4s (55 min elapsed)
+   tag seen in 220/410 frames (53.7%), per tag: {'tag16h5:0': 4, 'tag16h5:14': 1, 'tag16h5:18': 12, 'tag16h5:2': 33, 'tag16h5:20': 86, 'tag16h5:24': 87, 'tag16h5:25': 2, 'tag16h5:26': 90, 'tag16h5:29': 75, 'tag25h9:6': 4, 'tag25h9:8': 9, 'tag25h9:9': 8}
+[43/48] p14 blue_polka 1732.1-1766.9s (56 min elapsed)
+   tag seen in 145/348 frames (41.7%), per tag: {'tag16h5:0': 2, 'tag16h5:1': 15, 'tag16h5:15': 1, 'tag16h5:19': 21, 'tag16h5:20': 62, 'tag16h5:24': 7, 'tag16h5:25': 5, 'tag16h5:26': 4, 'tag16h5:27': 1, 'tag16h5:28': 29, 'tag16h5:29': 5, 'tag25h9:0': 9, 'tag25h9:8': 4, 'tag25h9:9': 12}
+[44/48] p14 pink_polka 1714.5-1749.3s (57 min elapsed)
+   tag seen in 261/348 frames (75.0%), per tag: {'tag16h5:0': 8, 'tag16h5:1': 19, 'tag16h5:13': 1, 'tag16h5:14': 1, 'tag16h5:18': 78, 'tag16h5:2': 4, 'tag16h5:20': 2, 'tag16h5:24': 17, 'tag16h5:25': 3, 'tag16h5:26': 5, 'tag16h5:27': 1, 'tag16h5:28': 1, 'tag25h9:0': 18, 'tag25h9:6': 22, 'tag25h9:8': 142, 'tag25h9:9': 45}
+[45/48] p14 black_polka 1709.2-1744.0s (58 min elapsed)
+   tag seen in 240/348 frames (69.0%), per tag: {'tag16h5:0': 9, 'tag16h5:1': 42, 'tag16h5:17': 1, 'tag16h5:18': 64, 'tag16h5:2': 16, 'tag16h5:20': 1, 'tag16h5:24': 87, 'tag16h5:25': 3, 'tag16h5:26': 7, 'tag16h5:28': 1, 'tag16h5:29': 3, 'tag16h5:3': 1, 'tag16h5:6': 2, 'tag16h5:8': 2, 'tag25h9:0': 20, 'tag25h9:6': 18, 'tag25h9:8': 125, 'tag25h9:9': 84}
+[46/48] p15 blue_polka 1914.4-1960.5s (59 min elapsed)
+   tag seen in 301/461 frames (65.3%), per tag: {'tag16h5:0': 1, 'tag16h5:1': 4, 'tag16h5:14': 1, 'tag16h5:2': 1, 'tag16h5:20': 111, 'tag16h5:24': 4, 'tag16h5:25': 5, 'tag16h5:26': 89, 'tag16h5:27': 10, 'tag16h5:28': 2, 'tag16h5:29': 1, 'tag16h5:6': 1, 'tag25h9:6': 169, 'tag25h9:9': 23}
+[47/48] p15 pink_polka 1896.8-1942.9s (60 min elapsed)
+   tag seen in 134/461 frames (29.1%), per tag: {'tag16h5:16': 1, 'tag16h5:18': 70, 'tag16h5:2': 3, 'tag16h5:20': 1, 'tag16h5:24': 1, 'tag16h5:25': 85, 'tag16h5:27': 1, 'tag16h5:29': 9, 'tag16h5:6': 1, 'tag25h9:0': 15, 'tag25h9:8': 25, 'tag25h9:9': 16}
+[48/48] p15 black_polka 1891.5-1937.6s (62 min elapsed)
+   tag seen in 117/461 frames (25.4%), per tag: {'tag16h5:12': 1, 'tag16h5:15': 1, 'tag16h5:16': 1, 'tag16h5:18': 71, 'tag16h5:2': 37, 'tag16h5:20': 2, 'tag16h5:24': 76, 'tag16h5:28': 4, 'tag25h9:0': 8, 'tag25h9:8': 15, 'tag25h9:9': 22}
+POLKA DETECTION DONE
