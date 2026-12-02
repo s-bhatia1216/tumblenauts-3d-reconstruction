@@ -3,12 +3,12 @@
   "Barbie (Z6)",
   "Frozen (Z9)"
  ],
- "segments_drifter": 6,
+ "segments_drifter": 7,
  "segments_active": 14,
- "k_per_s": -0.1693,
- "k_se": 0.2365,
- "k95_per_s": 0.2198,
- "decay_time_lower_bound_s": 4.6,
+ "k_per_s": -0.1989,
+ "k_se": 0.2092,
+ "k95_per_s": 0.1452,
+ "decay_time_lower_bound_s": 6.9,
  "active_a_par_median_mps2": 0.0163,
  "rows": [
   {
@@ -140,6 +140,14 @@
    "drifter": true
   },
   {
+   "speed": 0.151,
+   "a_par": 0.0739,
+   "rms_cm": 5.1,
+   "parabola": 13,
+   "robot": "Frozen (Z9)",
+   "drifter": true
+  },
+  {
    "speed": 0.163,
    "a_par": 0.3658,
    "rms_cm": 2.48,
@@ -164,9 +172,9 @@
    "drifter": false
   },
   {
-   "speed": 0.161,
-   "a_par": -0.0487,
-   "rms_cm": 4.01,
+   "speed": 0.173,
+   "a_par": -0.0383,
+   "rms_cm": 2.54,
    "parabola": 15,
    "robot": "Mermaid (Z10)",
    "drifter": false
