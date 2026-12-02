@@ -1,0 +1,104 @@
+{
+ "prompt": [
+  "small cylindrical robot with black and white waffle pattern"
+ ],
+ "conf": 0.25,
+ "frames": [
+  {
+   "window": "p13_blue_rod",
+   "frame": 79335,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p13_blue_rod_f79335_coast-drift.png"
+  },
+  {
+   "window": "p13_blue_rod",
+   "frame": 79270,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p13_blue_rod_f79270_coast-drift.png"
+  },
+  {
+   "window": "p13_blue_rod",
+   "frame": 79325,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p13_blue_rod_f79325_coast-drift.png"
+  },
+  {
+   "window": "p13_blue_rod",
+   "frame": 78645,
+   "kind": "clean tag",
+   "sam3_detections": 0,
+   "sam2_rows": 1,
+   "png": "output/sam3_pilot/p13_blue_rod_f78645_clean-tag.png"
+  },
+  {
+   "window": "p15_blue_rod",
+   "frame": 98165,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p15_blue_rod_f98165_coast-drift.png"
+  },
+  {
+   "window": "p15_blue_rod",
+   "frame": 98145,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 1,
+   "png": "output/sam3_pilot/p15_blue_rod_f98145_coast-drift.png"
+  },
+  {
+   "window": "p15_blue_rod",
+   "frame": 98155,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 1,
+   "png": "output/sam3_pilot/p15_blue_rod_f98155_coast-drift.png"
+  },
+  {
+   "window": "p15_blue_rod",
+   "frame": 96860,
+   "kind": "clean tag",
+   "sam3_detections": 0,
+   "sam2_rows": 1,
+   "png": "output/sam3_pilot/p15_blue_rod_f96860_clean-tag.png"
+  },
+  {
+   "window": "p13_pink_rod",
+   "frame": 78925,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p13_pink_rod_f78925_coast-drift.png"
+  },
+  {
+   "window": "p13_pink_rod",
+   "frame": 79120,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p13_pink_rod_f79120_coast-drift.png"
+  },
+  {
+   "window": "p13_pink_rod",
+   "frame": 78920,
+   "kind": "coast drift",
+   "sam3_detections": 0,
+   "sam2_rows": 2,
+   "png": "output/sam3_pilot/p13_pink_rod_f78920_coast-drift.png"
+  },
+  {
+   "window": "p13_pink_rod",
+   "frame": 78390,
+   "kind": "clean tag",
+   "sam3_detections": 0,
+   "sam2_rows": 1,
+   "png": "output/sam3_pilot/p13_pink_rod_f78390_clean-tag.png"
+  }
+ ]
+}

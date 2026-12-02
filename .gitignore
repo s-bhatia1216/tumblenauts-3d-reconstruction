@@ -4,3 +4,4 @@ logs/
 models/tap/
 docs/midterm/*
 !docs/midterm/videos/
+models/sam3.pt

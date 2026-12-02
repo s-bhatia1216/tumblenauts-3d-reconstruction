@@ -1,0 +1,682 @@
+== p13_blue_rod (19:43:32)
+DJI_20261120035358_0009_D.MP4: 248 frames to segment (37 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_blue_rod/DJI_20261120035358_0009_D
+== p15_blue_rod (19:46:11)
+DJI_20261120035358_0009_D.MP4: 396 frames to segment (70 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   150/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p15_blue_rod/DJI_20261120035358_0009_D
+== p13_pink_rod (19:50:06)
+DJI_20261120035418_0017_D.MP4: 168 frames to segment (58 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_pink_rod/DJI_20261120035418_0017_D
+ALL DONE (19:52:37)
+== p15_blue_rod rerun with tag-mask gate (19:53:59)
+DJI_20261120035358_0009_D.MP4: 396 frames to segment (70 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   150/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p15_blue_rod/DJI_20261120035358_0009_D
+DONE (19:57:33)
+=== round 3: growth as trigger only, drop needs oversize (19:59:41)
+== p13_blue_rod (19:59:41)
+DJI_20261120035358_0009_D.MP4: 248 frames to segment (37 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_blue_rod/DJI_20261120035358_0009_D
+== p15_blue_rod (20:03:16)
+DJI_20261120035358_0009_D.MP4: 396 frames to segment (70 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   150/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   175/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p15_blue_rod/DJI_20261120035358_0009_D
+== p13_pink_rod (20:09:40)
+DJI_20261120035418_0017_D.MP4: 168 frames to segment (58 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)']
+   SAM 3 coast verification on: 'small cylindrical robot', every 1 s, conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_pink_rod/DJI_20261120035418_0017_D
+ALL DONE (20:18:23)
+=== round 4: suspicion-only gate, no cadence regrounding (22:03:16)
+== p13_blue_rod (22:03:16)
+DJI_20261120035358_0009_D.MP4: 248 frames to segment (37 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 drift gate on: 'small cylindrical robot', conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_blue_rod/DJI_20261120035358_0009_D
+== p15_blue_rod (22:13:57)
+DJI_20261120035358_0009_D.MP4: 396 frames to segment (70 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 drift gate on: 'small cylindrical robot', conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   150/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   175/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p15_blue_rod/DJI_20261120035358_0009_D
+== p13_pink_rod (22:22:19)
+DJI_20261120035418_0017_D.MP4: 168 frames to segment (58 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)']
+   SAM 3 drift gate on: 'small cylindrical robot', conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_pink_rod/DJI_20261120035418_0017_D
+ALL DONE (22:25:59)
+=== round 5: implausibility-only gate vs running max tag-fix area (22:28:53)
+== p13_blue_rod (22:28:53)
+DJI_20261120035358_0009_D.MP4: 248 frames to segment (37 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 drift gate on: 'small cylindrical robot', conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+   25/248 frames
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/248 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_blue_rod/DJI_20261120035358_0009_D
+== p15_blue_rod (22:30:52)
+DJI_20261120035358_0009_D.MP4: 396 frames to segment (70 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)', 'Sunset (Z7)']
+   SAM 3 drift gate on: 'small cylindrical robot', conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+   25/396 frames
+   50/396 frames
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   100/396 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/396 frames
+   150/396 frames
+   175/396 frames
+   wrote output/vej02_dense_sam3/p15_blue_rod/DJI_20261120035358_0009_D
+== p13_pink_rod (22:34:06)
+DJI_20261120035418_0017_D.MP4: 168 frames to segment (58 tagged, coast 4 s), robots: ['Frozen (Z9)', 'Mermaid (Z10)', 'Midnight (Z1)']
+   SAM 3 drift gate on: 'small cylindrical robot', conf 0.5
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+Ultralytics 8.4.163 🚀 Python-3.11.16 torch-2.14.0 MPS (Apple M5)
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   25/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   50/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   75/168 frames
+   100/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   125/168 frames
+WARNING ⚠️ imgsz=[640] must be multiple of max stride 14, updating to [644]
+   wrote output/vej02_dense_sam3/p13_pink_rod/DJI_20261120035418_0017_D
+ALL DONE (22:36:26)

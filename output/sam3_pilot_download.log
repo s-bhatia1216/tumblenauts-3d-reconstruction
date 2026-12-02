@@ -1,0 +1,26 @@
+httpx2.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/facebook/sam3/resolve/main/sam3.pt'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/Users/sonalbhatia/miniconda3/envs/tumblenauts/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/sonalbhatia/miniconda3/envs/tumblenauts/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/sonalbhatia/miniconda3/envs/tumblenauts/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1027, in hf_hub_download
+    return _hf_hub_download_to_local_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sonalbhatia/miniconda3/envs/tumblenauts/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1422, in _hf_hub_download_to_local_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/Users/sonalbhatia/miniconda3/envs/tumblenauts/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1971, in _raise_on_head_call_error
+    raise head_call_error
+huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b0f379b-728a11347b688c2350b7c036;5d7522f7-a854-44a2-a65a-2ebd1a433896)
+
+Cannot access gated repo for url https://huggingface.co/facebook/sam3/resolve/main/sam3.pt.
+Your request to access model facebook/sam3 is awaiting a review from the repo authors.
+16:10 still awaiting Meta approval (check 1/72)
+downloaded to /Users/sonalbhatia/Desktop/tumblenauts/tumblenauts-3d-reconstruction/models/sam3.pt
