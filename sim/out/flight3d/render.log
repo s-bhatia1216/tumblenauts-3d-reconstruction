@@ -1,0 +1,34 @@
+32 videos, 3 workers; per-video logs in /Users/sonalbhatia/Desktop/tumblenauts/tumblenauts-3d-reconstruction/sim/out/flight3d/logs/
+[1/32] p00 top (blue_rod) ok  1.7 min  5 MB
+[2/32] p00 floor (black_polka) ok  1.7 min  5 MB
+[3/32] p01 top (blue_rod) ok  2.1 min  10 MB
+[4/32] p02 top (blue_rod) ok  1.9 min  8 MB
+[5/32] p01 floor (black_polka) ok  2.1 min  7 MB
+[6/32] p02 floor (black_polka) ok  1.9 min  5 MB
+[7/32] p03 top (blue_rod) ok  2.0 min  12 MB
+[8/32] p03 floor (black_polka) ok  2.0 min  7 MB
+[9/32] p04 top (blue_rod) ok  2.0 min  10 MB
+[10/32] p04 floor (black_polka) ok  2.0 min  6 MB
+[11/32] p05 top (blue_rod) ok  1.9 min  10 MB
+[12/32] p05 floor (black_polka) ok  1.9 min  7 MB
+[13/32] p06 floor (black_polka) ok  0.5 min  1 MB
+[14/32] p07 top (blue_rod) ok  1.5 min  6 MB
+[15/32] p06 top (blue_rod) ok  1.9 min  8 MB
+[16/32] p07 floor (black_polka) ok  1.5 min  5 MB
+[17/32] p08 top (blue_rod) ok  2.1 min  8 MB
+[18/32] p08 floor (black_polka) ok  2.1 min  6 MB
+[19/32] p09 top (blue_rod) ok  2.0 min  8 MB
+[20/32] p09 floor (black_polka) ok  2.0 min  6 MB
+[21/32] p10 top (blue_rod) ok  2.0 min  7 MB
+[22/32] p10 floor (black_polka) ok  2.0 min  5 MB
+[23/32] p12 top (blue_rod) ok  1.9 min  9 MB
+[24/32] p11 top (blue_rod) ok  2.1 min  9 MB
+[25/32] p11 floor (black_polka) ok  2.1 min  7 MB
+[26/32] p12 floor (black_polka) ok  1.9 min  6 MB
+[27/32] p13 top (blue_rod) ok  2.3 min  10 MB
+[28/32] p13 floor (black_polka) ok  2.2 min  7 MB
+[29/32] p14 top (blue_rod) ok  1.9 min  10 MB
+[30/32] p14 floor (black_polka) ok  2.0 min  7 MB
+[31/32] p15 top (blue_rod) ok  2.3 min  11 MB
+[32/32] p15 floor (black_polka) ok  1.6 min  7 MB
+done: 32 ok, 0 failed
