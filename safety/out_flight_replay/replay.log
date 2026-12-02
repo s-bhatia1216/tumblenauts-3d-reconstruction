@@ -1,0 +1,39 @@
+=== coast filter ===
+par robots steps  ODD% deny/ctl min pair  h_min  h<0 s
+  1      2   201  91.5    1.000      inf  -2.60    1.7
+  2      2   166  88.6    1.000      inf  -3.33    1.9
+  3      2   271  82.7    1.000    0.365  -1.81    4.7
+  4      3   194  84.0    1.000    0.363  -2.16    3.1
+  5      4   298  90.9    1.000    0.452  -1.96    2.7
+  6      3   297  83.8    1.000    0.199  -2.13    4.8
+  7      3   224  75.9    1.000    0.089  -2.43    5.4
+  8      3   144  45.1    1.000    0.506  -2.20    7.9
+  9      4   261 100.0    0.000    0.527    nan    0.0
+ 10      3   144  85.4    0.976    0.465  -3.34    2.1
+ 11      3   131  90.8    1.000    0.243  -1.90    1.2
+ 12      3   194  84.5    0.983    0.519  -2.24    3.0
+ 13      2   109 100.0    0.000      inf    nan    0.0
+ 14      2   103 100.0    0.000      inf    nan    0.0
+
+closest real approach across flight: 0.089 m (d_min 0.1102 m, observable bound 0.246 m)
+-> /Users/sonalbhatia/Desktop/tumblenauts/tumblenauts-3d-reconstruction/safety/out_flight_replay/replay_coast.json
+
+=== reach filter ===
+par robots steps  ODD% deny/ctl min pair  h_min  h<0 s
+  1      2   201  91.5    1.000      inf  -1.22    1.7
+  2      2   166  88.6    1.000      inf  -1.76    1.9
+  3      2   271  82.7    1.000    0.365  -1.15    4.7
+  4      3   194  84.0    1.000    0.363  -1.47    3.1
+  5      4   298  90.9    1.000    0.452  -1.19    2.7
+  6      3   297  83.8    1.000    0.199  -0.86    4.8
+  7      3   224  75.9    1.000    0.089  -1.27    5.4
+  8      3   144  45.1    1.000    0.506  -1.13    7.9
+  9      4   261 100.0    0.000    0.527    nan    0.0
+ 10      3   144  85.4    1.000    0.465  -1.62    2.1
+ 11      3   131  90.8    1.000    0.243  -0.78    1.2
+ 12      3   194  84.5    1.000    0.519  -1.50    3.0
+ 13      2   109 100.0    0.000      inf    nan    0.0
+ 14      2   103 100.0    0.000      inf    nan    0.0
+
+closest real approach across flight: 0.089 m (d_min 0.1102 m, observable bound 0.246 m)
+-> /Users/sonalbhatia/Desktop/tumblenauts/tumblenauts-3d-reconstruction/safety/out_flight_replay/replay_reach.json
