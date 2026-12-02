@@ -1,0 +1,83 @@
+{
+  "Alpine (Z2)": {
+    "hex": "#707b7c",
+    "rgb_video": [
+      112,
+      123,
+      124
+    ],
+    "n_samples": 1
+  },
+  "Barbie (Z6)": {
+    "hex": "#8d7575",
+    "rgb_video": [
+      141,
+      117,
+      117
+    ],
+    "n_samples": 65
+  },
+  "Dora (Z5)": {
+    "hex": "#787061",
+    "rgb_video": [
+      120,
+      112,
+      97
+    ],
+    "n_samples": 50
+  },
+  "Frozen (Z9)": {
+    "hex": "#64706f",
+    "rgb_video": [
+      100,
+      112,
+      111
+    ],
+    "n_samples": 32
+  },
+  "Mermaid (Z10)": {
+    "hex": "#577074",
+    "rgb_video": [
+      87,
+      112,
+      116
+    ],
+    "n_samples": 31
+  },
+  "Midnight (Z1)": {
+    "hex": "#3c5168",
+    "rgb_video": [
+      60,
+      81,
+      104
+    ],
+    "n_samples": 20
+  },
+  "Pembroke (Z3)": {
+    "hex": "#4b6e77",
+    "rgb_video": [
+      75,
+      110,
+      119
+    ],
+    "n_samples": 65
+  },
+  "Sunset (Z7)": {
+    "hex": "#746c77",
+    "rgb_video": [
+      116,
+      108,
+      119
+    ],
+    "n_samples": 31
+  },
+  "Wakanda (Z4)": {
+    "hex": "#445771",
+    "rgb_video": [
+      68,
+      87,
+      113
+    ],
+    "n_samples": 45
+  }
+}
