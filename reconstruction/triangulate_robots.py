@@ -6,10 +6,22 @@ cameras audio-synced to milliseconds, each robot's mask centroid in each
 camera is a precise world-frame ray; two cameras' rays crossed at the same
 instant give the robot's 3D position with no depth-from-width at all.
 
-Per parabola: load each rod camera's robots.csv (SAM2 output), map camera
+Per parabola: load every camera's robots.csv (SAM2 output), map camera
 time to the reference clock with the audio offsets, resample onto a common
-10 Hz grid, triangulate per robot, and keep points where the two rays pass
-within --max-gap of each other.
+10 Hz grid, and triangulate per robot in two tiers:
+
+  trusted    the rod-pair crossing (blue_rod x pink_rod), unchanged from the
+             rod-only pipeline: median 1.4 cm against tag truth.
+  low_trust  where the rod pair cannot make a point, a least-squares fill-in
+             from pairs that include at least one rod camera. Measured
+             against rod-pair truth the polka-involved pairs carry 7-10 cm
+             median error (solved polka poses are weak), matching the error
+             model's low_trust tier; polka x polka pairs are 16-29 cm and
+             are never used. pink_polka is dropped entirely in half2
+             (~16 cm pose soft spot, tags 6/9 only).
+
+Science consumers (drift, contact, accuracy checks) should keep tier ==
+trusted; the safety-filter replay consumes both tiers with their e_pair.
 
 Outputs tracks/vej02_tracks/p<NN>.csv and a summary to stdout.
 
@@ -27,7 +39,9 @@ import cv2
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
-CAMS = ("blue_rod", "pink_rod")
+CAMS = ("blue_rod", "pink_rod", "blue_polka", "pink_polka", "black_polka")
+ROD = ("blue_rod", "pink_rod")
+EXCLUDE = {"half2": {"pink_polka"}}  # solved pose soft spot (~16 cm, tags 6/9 only)
 GRID_DT = 0.1          # s, output rate
 MATCH_TOL = 0.075      # s, max distance from grid time to an observation
 
@@ -55,6 +69,17 @@ def cross_rays(p1, d1, p2, d2):
     st, *_ = np.linalg.lstsq(A, p2 - p1, rcond=None)
     q1, q2 = p1 + st[0] * d1, p2 + st[1] * d2
     return (q1 + q2) / 2, float(np.linalg.norm(q1 - q2)), st
+
+
+def solve_point(rays):
+    """Least-squares point minimizing squared distance to every ray (p, d)."""
+    M = np.zeros((3, 3))
+    b = np.zeros(3)
+    for p, d in rays:
+        Pr = np.eye(3) - np.outer(d, d)
+        M += Pr
+        b += Pr @ p
+    return np.linalg.solve(M, b)
 
 
 def load_obs(para, cam, offset, obs_root):
@@ -111,6 +136,8 @@ def main():
         offsets = sync["halves"][half]["offsets_s"]
         obs = {}
         for cam in CAMS:
+            if cam in EXCLUDE.get(half, ()):
+                continue
             o = load_obs(para, cam, offsets[cam]["offset"], args.obs_root)
             if o is not None:
                 obs[cam] = o
@@ -121,35 +148,58 @@ def main():
         rows, stats = [], {}
         t0, t1 = para["ref_start_s"] - 5, para["ref_end_s"] + 5
         for robot in robots:
-            pts = 0
+            pts = {"trusted": 0, "low_trust": 0}
             gaps = []
             for t in np.arange(t0, t1, GRID_DT):
-                pxs = {}
-                for cam in CAMS:
-                    if robot in obs.get(cam, {}):
+                rays = {}
+                for cam in obs:
+                    if robot in obs[cam]:
                         px = nearest(obs[cam][robot], t)
                         if px is not None:
-                            pxs[cam] = px
-                if len(pxs) < 2:
+                            rays[cam] = make_ray(K, D, *rig_cams[half][cam], px)
+                if len(rays) < 2:
                     continue
-                (c1, c2) = CAMS
-                p1, d1 = make_ray(K, D, *rig_cams[half][c1], pxs[c1])
-                p2, d2 = make_ray(K, D, *rig_cams[half][c2], pxs[c2])
-                w, gap, st = cross_rays(p1, d1, p2, d2)
-                if gap > args.max_gap or not (0.3 < st[0] < 8 and 0.3 < st[1] < 8):
-                    continue
-                rows.append([n, round(t, 2), robot, *np.round(w, 4), round(gap, 4)])
-                pts += 1
-                gaps.append(gap)
-            if pts:
-                stats[robot] = (pts, float(np.median(gaps)))
+                point = None
+                # trusted: the rod-pair crossing, exactly the legacy path
+                if all(c in rays for c in ROD):
+                    w, gap, st = cross_rays(*rays[ROD[0]], *rays[ROD[1]])
+                    if gap <= args.max_gap and 0.3 < st[0] < 8 and 0.3 < st[1] < 8:
+                        point, med_gap, used, tier = w, gap, 2, "trusted"
+                if point is None:
+                    # low-trust fill-in: pairs with at least one rod camera
+                    inliers, pair_gaps = set(), []
+                    cams_here = sorted(rays)
+                    for a in range(len(cams_here)):
+                        for b in range(a + 1, len(cams_here)):
+                            ca, cb = cams_here[a], cams_here[b]
+                            if ca not in ROD and cb not in ROD:
+                                continue
+                            _, gap, st = cross_rays(*rays[ca], *rays[cb])
+                            if gap <= args.max_gap and 0.3 < st[0] < 8 and 0.3 < st[1] < 8:
+                                inliers |= {ca, cb}
+                                pair_gaps.append(gap)
+                    if not inliers:
+                        continue
+                    point = solve_point([rays[c] for c in inliers])
+                    med_gap = float(np.median(pair_gaps))
+                    used, tier = len(inliers), "low_trust"
+                rows.append([n, round(t, 2), robot, *np.round(point, 4),
+                             round(med_gap, 4), used, tier])
+                pts[tier] += 1
+                if tier == "trusted":
+                    gaps.append(med_gap)
+            if pts["trusted"] or pts["low_trust"]:
+                stats[robot] = (pts["trusted"], pts["low_trust"],
+                                float(np.median(gaps)) if gaps else float("nan"))
         path = out_dir / f"p{n:02d}.csv"
         with open(path, "w", newline="") as fh:
             w = csv.writer(fh)
-            w.writerow(["parabola", "t_ref_s", "robot", "x_m", "y_m", "z_m", "ray_gap_m"])
+            w.writerow(["parabola", "t_ref_s", "robot", "x_m", "y_m", "z_m",
+                        "ray_gap_m", "n_cams", "tier"])
             w.writerows(rows)
         span = t1 - t0
-        desc = ", ".join(f"{r}: {p} pts (gap {g*100:.1f} cm)" for r, (p, g) in stats.items())
+        desc = ", ".join(f"{r}: {tr}+{lt} pts (gap {g*100:.1f} cm)"
+                         for r, (tr, lt, g) in stats.items())
         print(f"p{n:02d} [{span:.0f} s window]: {desc if desc else 'no 2-camera points'}")
     print(f"-> {out_dir}")
 

@@ -30,6 +30,8 @@ for n, para in paras.items():
     by_robot = defaultdict(list)
     for r in csv.DictReader(open(path)):
         t = float(r["t_ref_s"])
+        if r.get("tier", "trusted") != "trusted":
+            continue  # low-trust polka fill-ins are ~10 cm; not for science
         if para["ref_start_s"] <= t <= para["ref_end_s"]:
             by_robot[r["robot"]].append(
                 (t, float(r["x_m"]), float(r["y_m"]), float(r["z_m"])))

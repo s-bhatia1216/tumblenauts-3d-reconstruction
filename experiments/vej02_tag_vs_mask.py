@@ -47,6 +47,8 @@ for para in table["parabolas"]:
         cams[cam] = d
     trk = {}
     for r in csv.DictReader(open(REPO / f"tracks/vej02_tracks/p{n:02d}.csv")):
+        if r.get("tier", "trusted") != "trusted":
+            continue
         trk[(r["robot"], round(float(r["t_ref_s"]) * 10))] = np.array(
             [float(r["x_m"]), float(r["y_m"]), float(r["z_m"])])
     for (rob, key, tt), pxa in cams["blue_rod"].items():
