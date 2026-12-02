@@ -5,3 +5,5 @@ models/tap/
 docs/midterm/*
 !docs/midterm/videos/
 models/sam3.pt
+docs/pipeline_walkthrough.pptx
+docs/~$*
