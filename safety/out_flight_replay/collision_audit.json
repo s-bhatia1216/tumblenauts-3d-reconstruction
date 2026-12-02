@@ -1,0 +1,1058 @@
+{
+ "d_min_m": 0.1102,
+ "v_rel_bound_mps": 1.4,
+ "e_pair_m": {
+  "trusted": 0.13590313508478616,
+  "low_trust": 0.45046009549584365,
+  "onboard": 0.23590313508478616
+ },
+ "parabolas": {
+  "0": {
+   "window_s": 21.0,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 6,
+     "coverage": 0.028,
+     "min_seen_m": 0.333,
+     "min_seen_lb_m": 0.197,
+     "cleared_s": 0.0,
+     "unverifiable_s": 20.5,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 70.9,
+      "dur_s": 17.1
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "1": {
+   "window_s": 32.0,
+   "tracked": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "tag_seen_but_untracked": [
+    "Dora (Z5)"
+   ],
+   "pairs": {
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 32.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "2": {
+   "window_s": 25.4,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 2,
+     "coverage": 0.008,
+     "min_seen_m": 0.798,
+     "min_seen_lb_m": 0.199,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.3,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1131.4,
+      "dur_s": 14.5
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.5,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.5,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.5,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 2,
+     "coverage": 0.008,
+     "min_seen_m": 0.99,
+     "min_seen_lb_m": 0.436,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.4,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 1120.5,
+      "dur_s": 14.5
+     }
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.5,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "3": {
+   "window_s": 27.1,
+   "tracked": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 27,
+     "coverage": 0.099,
+     "min_seen_m": 0.354,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 24.7,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1302.2,
+      "dur_s": 23.6
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 2,
+     "coverage": 0.007,
+     "min_seen_m": 0.364,
+     "min_seen_lb_m": 0.228,
+     "cleared_s": 0.0,
+     "unverifiable_s": 27.0,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1298.7,
+      "dur_s": 23.0
+     }
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 27.2,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "4": {
+   "window_s": 26.7,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 13,
+     "coverage": 0.049,
+     "min_seen_m": 0.834,
+     "min_seen_lb_m": 0.293,
+     "cleared_s": 1.1,
+     "unverifiable_s": 25.0,
+     "gaps": 8,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1487.6,
+      "dur_s": 12.1
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 2,
+     "coverage": 0.007,
+     "min_seen_m": 0.469,
+     "min_seen_lb_m": 0.135,
+     "cleared_s": 0.0,
+     "unverifiable_s": 26.6,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1480.4,
+      "dur_s": 21.6
+     }
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 22,
+     "coverage": 0.082,
+     "min_seen_m": 0.363,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 24.9,
+     "gaps": 5,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1480.4,
+      "dur_s": 17.3
+     }
+    }
+   }
+  },
+  "5": {
+   "window_s": 22.6,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 15,
+     "coverage": 0.066,
+     "min_seen_m": 0.206,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.4,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1665.5,
+      "dur_s": 15.7
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 13,
+     "coverage": 0.057,
+     "min_seen_m": 0.38,
+     "min_seen_lb_m": 0.046,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.6,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1665.5,
+      "dur_s": 13.0
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 15,
+     "coverage": 0.066,
+     "min_seen_m": 0.817,
+     "min_seen_lb_m": 0.483,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.2,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1665.5,
+      "dur_s": 15.7
+     }
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 47,
+     "coverage": 0.207,
+     "min_seen_m": 0.243,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.4,
+     "unverifiable_s": 18.6,
+     "gaps": 12,
+     "uncleared_gaps": 10,
+     "worst_gap": {
+      "t_ref_s": 1674.6,
+      "dur_s": 6.6
+     }
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 22,
+     "coverage": 0.097,
+     "min_seen_m": 0.879,
+     "min_seen_lb_m": 0.545,
+     "cleared_s": 0.8,
+     "unverifiable_s": 20.1,
+     "gaps": 6,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1666.6,
+      "dur_s": 14.6
+     }
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 20,
+     "coverage": 0.088,
+     "min_seen_m": 0.452,
+     "min_seen_lb_m": 0.316,
+     "cleared_s": 0.2,
+     "unverifiable_s": 20.6,
+     "gaps": 3,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1666.6,
+      "dur_s": 14.6
+     }
+    }
+   }
+  },
+  "6": {
+   "window_s": 25.4,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 23,
+     "coverage": 0.09,
+     "min_seen_m": 0.542,
+     "min_seen_lb_m": 0.165,
+     "cleared_s": 0.4,
+     "unverifiable_s": 23.1,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 20.2,
+      "dur_s": 21.2
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 28,
+     "coverage": 0.11,
+     "min_seen_m": 0.455,
+     "min_seen_lb_m": 0.126,
+     "cleared_s": 0.4,
+     "unverifiable_s": 22.7,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 20.2,
+      "dur_s": 20.6
+     }
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 39,
+     "coverage": 0.153,
+     "min_seen_m": 0.199,
+     "min_seen_lb_m": 0.063,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.6,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 20.2,
+      "dur_s": 21.2
+     }
+    }
+   }
+  },
+  "7": {
+   "window_s": 15.4,
+   "tracked": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 74,
+     "coverage": 0.477,
+     "min_seen_m": 0.344,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.5,
+     "unverifiable_s": 8.6,
+     "gaps": 11,
+     "uncleared_gaps": 9,
+     "worst_gap": {
+      "t_ref_s": 270.8,
+      "dur_s": 3.4
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 21,
+     "coverage": 0.135,
+     "min_seen_m": 0.316,
+     "min_seen_lb_m": 0.18,
+     "cleared_s": 0.2,
+     "unverifiable_s": 13.4,
+     "gaps": 4,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 262.0,
+      "dur_s": 12.2
+     }
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 22,
+     "coverage": 0.142,
+     "min_seen_m": 0.089,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.2,
+     "unverifiable_s": 13.4,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 263.2,
+      "dur_s": 11.0
+     }
+    }
+   }
+  },
+  "8": {
+   "window_s": 28.4,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 76,
+     "coverage": 0.267,
+     "min_seen_m": 0.485,
+     "min_seen_lb_m": 0.127,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.0,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 452.8,
+      "dur_s": 13.9
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 13,
+     "coverage": 0.046,
+     "min_seen_m": 1.031,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 27.4,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 452.3,
+      "dur_s": 14.4
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 27,
+     "coverage": 0.095,
+     "min_seen_m": 0.228,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 26.3,
+     "gaps": 7,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 450.5,
+      "dur_s": 16.2
+     }
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 15,
+     "coverage": 0.053,
+     "min_seen_m": 0.457,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 27.3,
+     "gaps": 5,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 438.3,
+      "dur_s": 11.6
+     }
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 54,
+     "coverage": 0.189,
+     "min_seen_m": 0.235,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.2,
+     "unverifiable_s": 23.6,
+     "gaps": 9,
+     "uncleared_gaps": 8,
+     "worst_gap": {
+      "t_ref_s": 450.5,
+      "dur_s": 16.2
+     }
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 2,
+     "coverage": 0.007,
+     "min_seen_m": 1.109,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 28.3,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 450.5,
+      "dur_s": 16.2
+     }
+    }
+   }
+  },
+  "9": {
+   "window_s": 26.1,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 23,
+     "coverage": 0.088,
+     "min_seen_m": 0.48,
+     "min_seen_lb_m": 0.192,
+     "cleared_s": 0.7,
+     "unverifiable_s": 23.6,
+     "gaps": 6,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 626.0,
+      "dur_s": 10.5
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 25,
+     "coverage": 0.095,
+     "min_seen_m": 0.923,
+     "min_seen_lb_m": 0.634,
+     "cleared_s": 0.6,
+     "unverifiable_s": 23.5,
+     "gaps": 6,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 616.2,
+      "dur_s": 9.3
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 26.2,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 6,
+     "coverage": 0.023,
+     "min_seen_m": 0.611,
+     "min_seen_lb_m": 0.475,
+     "cleared_s": 0.4,
+     "unverifiable_s": 25.5,
+     "gaps": 5,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 626.0,
+      "dur_s": 16.3
+     }
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 26.2,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 26.2,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "10": {
+   "window_s": 25.9,
+   "tracked": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 46,
+     "coverage": 0.177,
+     "min_seen_m": 0.346,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 21.8,
+     "gaps": 6,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 811.0,
+      "dur_s": 13.6
+     }
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 11,
+     "coverage": 0.042,
+     "min_seen_m": 0.732,
+     "min_seen_lb_m": 0.025,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.3,
+     "gaps": 6,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 812.0,
+      "dur_s": 12.6
+     }
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 7,
+     "coverage": 0.027,
+     "min_seen_m": 0.38,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.4,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 801.7,
+      "dur_s": 22.9
+     }
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 2,
+     "coverage": 0.008,
+     "min_seen_m": 0.806,
+     "min_seen_lb_m": 0.325,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.9,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 812.2,
+      "dur_s": 12.4
+     }
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 4,
+     "coverage": 0.015,
+     "min_seen_m": 0.169,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.6,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 801.7,
+      "dur_s": 22.9
+     }
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 1,
+     "coverage": 0.004,
+     "min_seen_m": 0.637,
+     "min_seen_lb_m": 0.182,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.9,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 801.4,
+      "dur_s": 23.2
+     }
+    }
+   }
+  },
+  "11": {
+   "window_s": 25.9,
+   "tracked": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 26,
+     "coverage": 0.1,
+     "min_seen_m": 0.268,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 24.0,
+     "gaps": 8,
+     "uncleared_gaps": 8,
+     "worst_gap": {
+      "t_ref_s": 1228.6,
+      "dur_s": 15.3
+     }
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 26.0,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 17,
+     "coverage": 0.065,
+     "min_seen_m": 0.452,
+     "min_seen_lb_m": 0.016,
+     "cleared_s": 0.2,
+     "unverifiable_s": 24.6,
+     "gaps": 7,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1228.6,
+      "dur_s": 15.3
+     }
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 11,
+     "coverage": 0.042,
+     "min_seen_m": 0.4,
+     "min_seen_lb_m": 0.264,
+     "cleared_s": 0.2,
+     "unverifiable_s": 24.8,
+     "gaps": 3,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1230.4,
+      "dur_s": 13.5
+     }
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 20,
+     "coverage": 0.077,
+     "min_seen_m": 0.389,
+     "min_seen_lb_m": 0.253,
+     "cleared_s": 0.4,
+     "unverifiable_s": 24.0,
+     "gaps": 6,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1228.6,
+      "dur_s": 15.3
+     }
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 4,
+     "coverage": 0.015,
+     "min_seen_m": 0.243,
+     "min_seen_lb_m": 0.107,
+     "cleared_s": 0.0,
+     "unverifiable_s": 25.6,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1229.1,
+      "dur_s": 14.8
+     }
+    }
+   }
+  },
+  "12": {
+   "window_s": 22.6,
+   "tracked": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 22.7,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 24,
+     "coverage": 0.106,
+     "min_seen_m": 0.923,
+     "min_seen_lb_m": 0.707,
+     "cleared_s": 2.1,
+     "unverifiable_s": 18.6,
+     "gaps": 6,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1401.3,
+      "dur_s": 13.0
+     }
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 33,
+     "coverage": 0.145,
+     "min_seen_m": 0.341,
+     "min_seen_lb_m": 0.033,
+     "cleared_s": 0.4,
+     "unverifiable_s": 19.5,
+     "gaps": 7,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1401.3,
+      "dur_s": 13.4
+     }
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 22.7,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 22.7,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 11,
+     "coverage": 0.048,
+     "min_seen_m": 0.519,
+     "min_seen_lb_m": 0.22,
+     "cleared_s": 0.7,
+     "unverifiable_s": 21.3,
+     "gaps": 6,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1401.3,
+      "dur_s": 13.4
+     }
+    }
+   }
+  },
+  "13": {
+   "window_s": 31.0,
+   "tracked": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 7,
+     "coverage": 0.023,
+     "min_seen_m": 0.185,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 30.4,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1586.8,
+      "dur_s": 19.6
+     }
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 31.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 31.1,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "14": {
+   "window_s": 24.8,
+   "tracked": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Sunset (Z7)"
+   ],
+   "tag_seen_but_untracked": [],
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 24.9,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 24.9,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 0,
+     "coverage": 0.0,
+     "min_seen_m": null,
+     "min_seen_lb_m": null,
+     "cleared_s": 0.0,
+     "unverifiable_s": 24.9,
+     "gaps": 1,
+     "uncleared_gaps": 1
+    }
+   }
+  },
+  "15": {
+   "window_s": 36.1,
+   "tracked": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)"
+   ],
+   "tag_seen_but_untracked": [
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 2,
+     "coverage": 0.006,
+     "min_seen_m": 1.063,
+     "min_seen_lb_m": 0.0,
+     "cleared_s": 0.0,
+     "unverifiable_s": 36.0,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1946.1,
+      "dur_s": 29.5
+     }
+    }
+   }
+  }
+ }
+}
