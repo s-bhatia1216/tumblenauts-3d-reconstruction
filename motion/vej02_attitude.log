@@ -1,0 +1,21 @@
+p00: Barbie 41 [9,54] deg/s
+p01: Pembroke 62 [47,71] deg/s
+p02: Barbie 25 [11,22] deg/s  Dora 39 [31,45] deg/s
+p03: Barbie 18 [5,16] deg/s  Pembroke 13 [3,11] deg/s
+p04: Barbie 7 [1,6] deg/s  Dora 39 [32,43] deg/s  Pembroke 61 [37,62] deg/s
+p05: Barbie 43 [14,40] deg/s  Dora 25 [18,27] deg/s  Pembroke 26 [16,31] deg/s
+p06: Barbie 32 [7,37] deg/s  Pembroke 1 [1,1] deg/s
+p07: Barbie 28 [19,29] deg/s  Pembroke 2 [1,2] deg/s
+p08: Barbie 15 [12,15] deg/s  Dora 4 [2,5] deg/s
+p09: Barbie 12 [8,15] deg/s  Dora 55 [38,57] deg/s  Pembroke 44 [26,47] deg/s  Wakanda 9 [0,6] deg/s
+p10: Barbie 15 [11,15] deg/s  Dora 33 [25,34] deg/s  Pembroke 39 [23,36] deg/s
+p11: Mermaid 57 [31,54] deg/s  Midnight 16 [16,28] deg/s  Sunset 26 [16,32] deg/s
+p12: Frozen 14 [11,15] deg/s  Mermaid 41 [22,48] deg/s
+p13: Frozen 44 [26,46] deg/s  Mermaid 12 [9,20] deg/s  Midnight 12 [4,14] deg/s
+p14: Mermaid 46 [37,59] deg/s
+p15: Mermaid 45 [33,43] deg/s
+
+per-fix axis noise upper bound (smallest-dt bin / sqrt2): blue_rod <= 4.77 deg, pink_rod <= 5.39 deg
+cross-camera, |dt| <= 50 ms: median 14.31 deg, p90 71.04 deg (n=596)
+-> motion/vej02_attitude.json, motion/vej02_attitude.png
+exit=0

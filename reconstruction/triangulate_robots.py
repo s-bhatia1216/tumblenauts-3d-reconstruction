@@ -41,7 +41,11 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 CAMS = ("blue_rod", "pink_rod", "blue_polka", "pink_polka", "black_polka")
 ROD = ("blue_rod", "pink_rod")
-EXCLUDE = {"half2": {"pink_polka"}}  # solved pose soft spot (~16 cm, tags 6/9 only)
+# pink_polka's half2 pose is a measured soft spot: solved on tags 6/9 only it
+# validates at 21 cm median against rod-pair truth; re-resected on tags 6/8/9
+# it improves to 13 cm — still above the 10 cm bar the other polka cameras
+# clear (experiments/vej02_pink_polka.py), so it stays out of half2.
+EXCLUDE = {"half2": {"pink_polka"}}
 GRID_DT = 0.1          # s, output rate
 MATCH_TOL = 0.075      # s, max distance from grid time to an observation
 
