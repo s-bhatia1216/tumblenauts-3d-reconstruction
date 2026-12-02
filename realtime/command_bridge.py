@@ -17,7 +17,9 @@ ESP-NOW, the heading plugs into the same filter and burns become directional.
 Usage:
     python realtime/command_bridge.py --detections output/fullrate/2026-10-15_blue_rod \
         --rig rigs/2026-10-15_arena.json --fps 119.88 --out realtime/out/bridge
-    # with firmware (next week): add --serial <port> to forward each command line
+    # firmware (safety-filtering branch): add --serial <port> to stream one
+    # "SAFETY <maskhex>" line per control period to the base node, which relays
+    # it to the fleet as SGATE broadcasts (see realtime/safety_link.py)
 """
 
 import argparse
@@ -37,6 +39,7 @@ from common import Bounds  # noqa: E402
 from coast_filter import CoastFilter  # noqa: E402
 from calibrate_from_tags import tag_object_points  # noqa: E402
 from relative_tracks import load, robot_positions  # noqa: E402
+from safety_link import encode_safety, mask_of  # noqa: E402
 
 
 class BridgeFilter(CoastFilter):
@@ -128,14 +131,19 @@ def main():
         cmd = filt(None, s)
         lat.append(time.perf_counter() - tic)
         steps += 1
+        allowed_names = []
         for k, r in enumerate(robots):
             allowed = bool(cmd["thrust_allowed"][k])
             denied += not allowed
+            if allowed:
+                allowed_names.append(r)
             line = {"t": round(float(t), 2), "robot": r, "mac": macs.get(r),
                     "cmd": "allow" if allowed else "coast"}
             log.write(json.dumps(line) + "\n")
-            if port:
-                port.write((json.dumps(line) + "\n").encode())
+        if port:  # one SAFETY line per control period, the base fans it out
+            port.write(encode_safety(mask_of(allowed_names)).encode())
+    if port:  # end of stream: one all-coast gate, then the fleet's deadman owns it
+        port.write(b"SAFETY OFF\n")
     lat_ms = 1e3 * np.array(lat)
     summary = {"camera": cam, "robots": robots, "steps": steps, "window_s": round(t1 - t0, 1),
                "coast_commands": denied, "coast_fraction": round(denied / max(steps * n, 1), 3),
