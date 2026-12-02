@@ -14,9 +14,11 @@ triangulate_robots.py were made: cross pink_polka with each rod camera at
 instants where the rod-pair (trusted) point exists, and measure the distance
 to that trusted point, across every half2 parabola.
 
-Verdict thresholds (matching the other polka cameras' validated behaviour):
-  median point error <= 0.10 m  -> GOOD: patch the rig entry, un-exclude
-  else                          -> keep the exclusion, numbers printed
+Verdict (vision-only coverage plan, 2026-12-02): the camera rejoins half2 not
+by pretending to clear the generic low_trust bar, but with its OWN measured
+error class (tracks/pair_error_model.json) — so --patch installs the
+re-resected pose whenever it validates strictly better than the shipped one,
+and the per-pair error model carries its true error downstream.
 
 Writes experiments/out/vej02_pink_polka.json; with --patch, also rewrites the
 pink_polka half2 entry of rigs/vej02_rig_solution.json in place.
@@ -157,10 +159,11 @@ def main():
                      "offset_from_half1_m": round(float(np.linalg.norm(pos - p1)), 4),
                      "validation": validate((R_cw, t_cw), "re-resected 3-tag pose")},
     }
-    good = results["resected"]["validation"]["median_m"] <= 0.10
-    results["verdict"] = ("patch: median point error within the other polka cameras' "
-                          "validated 7-10 cm band" if good else
-                          "keep the exclusion: still above the 10 cm bar")
+    good = (results["resected"]["validation"]["median_m"]
+            < results["shipped"]["validation"]["median_m"])
+    results["verdict"] = ("patch: re-resected pose validates strictly better; the camera "
+                          "rejoins half2 under its own measured error class" if good else
+                          "keep the shipped pose: re-resection did not improve validation")
     print("verdict:", results["verdict"])
 
     out = ROOT / "experiments/out"

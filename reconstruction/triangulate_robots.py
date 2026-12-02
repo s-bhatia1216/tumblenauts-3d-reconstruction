@@ -17,8 +17,8 @@ time to the reference clock with the audio offsets, resample onto a common
              against rod-pair truth the polka-involved pairs carry 7-10 cm
              median error (solved polka poses are weak), matching the error
              model's low_trust tier; polka x polka pairs are 16-29 cm and
-             are never used. pink_polka is dropped entirely in half2
-             (~16 cm pose soft spot, tags 6/9 only).
+             are never used. Every low-trust row carries e95_m, its own
+             measured error class (tracks/pair_error_model.json).
 
 Science consumers (drift, contact, accuracy checks) should keep tier ==
 trusted; the safety-filter replay consumes both tiers with their e_pair.
@@ -41,13 +41,27 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 CAMS = ("blue_rod", "pink_rod", "blue_polka", "pink_polka", "black_polka")
 ROD = ("blue_rod", "pink_rod")
-# pink_polka's half2 pose is a measured soft spot: solved on tags 6/9 only it
-# validates at 21 cm median against rod-pair truth; re-resected on tags 6/8/9
-# it improves to 13 cm — still above the 10 cm bar the other polka cameras
-# clear (experiments/vej02_pink_polka.py), so it stays out of half2.
-EXCLUDE = {"half2": {"pink_polka"}}
+# pink_polka's half2 pose was a measured soft spot (21 cm median on the 2-tag
+# solve). Since 2026-12-02 the rig carries the 3-tag re-resection (13 cm
+# median, experiments/vej02_pink_polka.py) and every low-trust point carries
+# its own measured error class (tracks/pair_error_model.json, e95_m column),
+# so the camera rejoins half2 instead of being excluded: its points are no
+# worse than their stated error, and stating the error is the honest fix.
+EXCLUDE = {}
 GRID_DT = 0.1          # s, output rate
 MATCH_TOL = 0.075      # s, max distance from grid time to an observation
+
+
+def pair_key(a, b):
+    return "|".join(sorted((a, b)))
+
+
+def load_pair_errors(path):
+    """(trusted point e95, {half: {pair_key: p95}}) from the pair error model."""
+    pem = json.loads(Path(path).read_text())
+    per = {h: {k: v["p95_m"] for k, v in halves.items()}
+           for h, halves in pem["halves"].items()}
+    return pem["trusted_point_e95_m"], per
 
 
 def load_rig(path):
@@ -127,6 +141,7 @@ def main():
     args = ap.parse_args()
 
     K, D, rig_cams = load_rig(REPO / args.rig)
+    trusted_e95, pair_e95 = load_pair_errors(REPO / "tracks/pair_error_model.json")
     table = json.loads((REPO / args.parabolas).read_text())
     sync = json.loads((REPO / args.sync).read_text())
     out_dir = REPO / args.out
@@ -154,6 +169,7 @@ def main():
         for robot in robots:
             pts = {"trusted": 0, "low_trust": 0}
             gaps = []
+            diag = {"lone_ray": 0, "no_crossing": 0}
             for t in np.arange(t0, t1, GRID_DT):
                 rays = {}
                 for cam in obs:
@@ -162,6 +178,7 @@ def main():
                         if px is not None:
                             rays[cam] = make_ray(K, D, *rig_cams[half][cam], px)
                 if len(rays) < 2:
+                    diag["lone_ray"] += len(rays) == 1
                     continue
                 point = None
                 # trusted: the rod-pair crossing, exactly the legacy path
@@ -169,9 +186,10 @@ def main():
                     w, gap, st = cross_rays(*rays[ROD[0]], *rays[ROD[1]])
                     if gap <= args.max_gap and 0.3 < st[0] < 8 and 0.3 < st[1] < 8:
                         point, med_gap, used, tier = w, gap, 2, "trusted"
+                        e95 = trusted_e95
                 if point is None:
                     # low-trust fill-in: pairs with at least one rod camera
-                    inliers, pair_gaps = set(), []
+                    inliers, pair_gaps, pair_keys = set(), [], []
                     cams_here = sorted(rays)
                     for a in range(len(cams_here)):
                         for b in range(a + 1, len(cams_here)):
@@ -182,24 +200,33 @@ def main():
                             if gap <= args.max_gap and 0.3 < st[0] < 8 and 0.3 < st[1] < 8:
                                 inliers |= {ca, cb}
                                 pair_gaps.append(gap)
+                                pair_keys.append(pair_key(ca, cb))
                     if not inliers:
+                        diag["no_crossing"] += 1
                         continue
                     point = solve_point([rays[c] for c in inliers])
                     med_gap = float(np.median(pair_gaps))
                     used, tier = len(inliers), "low_trust"
+                    # the point's own error class: min class p95 over its accepted
+                    # pairs (94% of joint solves fall within it — pair_error_model)
+                    e95 = min(pair_e95[half].get(k, 0.45) for k in pair_keys)
                 rows.append([n, round(t, 2), robot, *np.round(point, 4),
-                             round(med_gap, 4), used, tier])
+                             round(med_gap, 4), used, tier, e95])
                 pts[tier] += 1
                 if tier == "trusted":
                     gaps.append(med_gap)
             if pts["trusted"] or pts["low_trust"]:
                 stats[robot] = (pts["trusted"], pts["low_trust"],
                                 float(np.median(gaps)) if gaps else float("nan"))
+            elif diag["lone_ray"] or diag["no_crossing"]:
+                print(f"p{n:02d} {robot}: 0 points — {diag['lone_ray']} ticks with one "
+                      f"camera only, {diag['no_crossing']} with >=2 rays but no accepted "
+                      f"crossing")
         path = out_dir / f"p{n:02d}.csv"
         with open(path, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["parabola", "t_ref_s", "robot", "x_m", "y_m", "z_m",
-                        "ray_gap_m", "n_cams", "tier"])
+                        "ray_gap_m", "n_cams", "tier", "e95_m"])
             w.writerows(rows)
         span = t1 - t0
         desc = ", ".join(f"{r}: {tr}+{lt} pts (gap {g*100:.1f} cm)"

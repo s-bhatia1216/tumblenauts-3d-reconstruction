@@ -1,0 +1,113 @@
+{
+ "method": "point error vs rod-pair trusted crossing at shared grid instants; acceptance gates identical to triangulate_robots.py",
+ "trusted_point_e95_m": 0.068,
+ "trusted_note": "rod-pair class, from error_model trusted pair-distance p95 / 2",
+ "halves": {
+  "half1": {
+   "black_polka|blue_polka": {
+    "n": 8,
+    "median_m": 0.1778,
+    "p95_m": 0.3577
+   },
+   "black_polka|blue_rod": {
+    "n": 7,
+    "median_m": 0.2008,
+    "p95_m": 0.2476
+   },
+   "black_polka|pink_polka": {
+    "n": 45,
+    "median_m": 0.2923,
+    "p95_m": 0.8428
+   },
+   "black_polka|pink_rod": {
+    "n": 6,
+    "median_m": 0.1666,
+    "p95_m": 0.4654
+   },
+   "blue_polka|blue_rod": {
+    "n": 27,
+    "median_m": 0.0628,
+    "p95_m": 0.2383
+   },
+   "blue_polka|pink_polka": {
+    "n": 53,
+    "median_m": 0.2021,
+    "p95_m": 0.3219
+   },
+   "blue_polka|pink_rod": {
+    "n": 36,
+    "median_m": 0.0658,
+    "p95_m": 0.3325
+   },
+   "blue_rod|pink_polka": {
+    "n": 72,
+    "median_m": 0.1037,
+    "p95_m": 0.266
+   },
+   "pink_polka|pink_rod": {
+    "n": 56,
+    "median_m": 0.0822,
+    "p95_m": 0.2218
+   }
+  },
+  "half2": {
+   "black_polka|blue_polka": {
+    "n": 104,
+    "median_m": 0.1559,
+    "p95_m": 0.8271
+   },
+   "black_polka|blue_rod": {
+    "n": 160,
+    "median_m": 0.0993,
+    "p95_m": 1.3428
+   },
+   "black_polka|pink_polka": {
+    "n": 81,
+    "median_m": 0.2862,
+    "p95_m": 0.6515
+   },
+   "black_polka|pink_rod": {
+    "n": 109,
+    "median_m": 0.0681,
+    "p95_m": 0.1723
+   },
+   "blue_polka|blue_rod": {
+    "n": 140,
+    "median_m": 0.0871,
+    "p95_m": 0.215
+   },
+   "blue_polka|pink_polka": {
+    "n": 92,
+    "median_m": 0.1904,
+    "p95_m": 0.5392
+   },
+   "blue_polka|pink_rod": {
+    "n": 145,
+    "median_m": 0.1049,
+    "p95_m": 0.3093
+   },
+   "blue_rod|pink_polka": {
+    "n": 542,
+    "median_m": 0.1364,
+    "p95_m": 0.2404
+   },
+   "pink_polka|pink_rod": {
+    "n": 454,
+    "median_m": 0.1283,
+    "p95_m": 0.2204
+   }
+  }
+ },
+ "joint_calibration": {
+  "half1": {
+   "n": 176,
+   "frac_within_estimate": 0.943,
+   "note": "fraction of joint low-trust solves whose true error vs the trusted point is <= min(class p95 of their accepted pairs)"
+  },
+  "half2": {
+   "n": 848,
+   "frac_within_estimate": 0.94,
+   "note": "fraction of joint low-trust solves whose true error vs the trusted point is <= min(class p95 of their accepted pairs)"
+  }
+ }
+}

@@ -54,5 +54,5 @@
       }
     }
   },
-  "verdict": "keep the exclusion: still above the 10 cm bar"
+  "verdict": "patch: re-resected pose validates strictly better; the camera rejoins half2 under its own measured error class"
 }
