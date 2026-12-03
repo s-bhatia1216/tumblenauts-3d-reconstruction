@@ -21,10 +21,22 @@ last estimate is held and time-since-seen grows.
 
 Actuation parameters come from Ramshanker et al., ANTS 2026 (mass, thrust vs
 motor command, terminal speed -> drag) and motion/fit_run_tumble.py (run and
-tumble durations fitted to the paper's Fig. 4C). Parameters still marked
-PLACEHOLDER (restitution, hang heights) await the ZeroG flight footage.
-Sensing comes from tracks/error_model.json: two camera tiers with measured
-robot-robot distance errors, and measured blind spots.
+tumble durations fitted to the paper's Fig. 4C). Sensing comes from
+tracks/error_model.json: two camera tiers with measured robot-robot distance
+errors, and measured blind spots.
+
+Flight grounding (VEJ02, 2026-11-20): robot_restitution is now the MEASURED
+0.17 speed ratio of the one on-camera contact (motion/vej02_contact.json,
+2.8% kinetic energy retained — the robots essentially stick). The paper's
+drag is consistent with flight: the measured coasting decay-time lower bound
+is 6.9 s (motion/vej02_drag.json) and this drag coefficient implies far
+slower decay at observed speeds. Thrust is confirmed in flight: commanded
+3.06 mN / 0.16 kg = 0.019 m/s^2 against a measured in-flight burn
+acceleration median of 0.016 m/s^2. Run/tumble timing stays the paper fit —
+the flight flew ~2 s pulse cycles, not the full cycle
+(motion/vej02_run_tumble.json). Still PLACEHOLDER: wall restitution and
+scatter (no clean net bounce was captured on the trusted tracks), hang
+heights (arena regime only).
 """
 
 from dataclasses import dataclass, field
@@ -59,10 +71,10 @@ class Config:
     run_s: float = 15.0                     # run phase, fitted to paper Fig. 4C (motion/run_tumble_fit.json)
     tumble_s: float = 23.0                  # tumble phase (thruster off, heading randomized)
     run_resistance: float = 0.5             # paper's r: probability the thruster does NOT fire in a run phase
-    # --- contacts (PLACEHOLDER until flight footage) ---
-    wall_restitution: float = 0.5
-    wall_scatter_deg: float = 60.0          # outgoing direction uncertainty at the net
-    robot_restitution: float = 0.5
+    # --- contacts ---
+    wall_restitution: float = 0.5           # PLACEHOLDER: no clean net bounce on the trusted flight tracks
+    wall_scatter_deg: float = 60.0          # outgoing direction uncertainty at the net (PLACEHOLDER)
+    robot_restitution: float = 0.17         # MEASURED: VEJ02 p07 contact speed ratio (motion/vej02_contact.json)
     # --- arena regime (measured: motion/pendulum_fit_*.json) ---
     pendulum_period_s: tuple = (2.387, 2.156, 1.911)
     pendulum_zeta: tuple = (0.002, 0.002, 0.003)
