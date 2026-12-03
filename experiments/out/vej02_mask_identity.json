@@ -1,0 +1,124 @@
+{
+ "p14": {
+  "failed_pair_gaps_cm": {
+   "Frozen:black_polkaxpink_polka": {
+    "n": 82,
+    "median_cm": 9.1
+   },
+   "Mermaid:black_polkaxblue_polka": {
+    "n": 46,
+    "median_cm": 28.6
+   },
+   "Mermaid:black_polkaxpink_polka": {
+    "n": 50,
+    "median_cm": 6.5
+   },
+   "Mermaid:blue_polkaxpink_polka": {
+    "n": 56,
+    "median_cm": 32.8
+   },
+   "Mermaid:blue_polkaxpink_rod": {
+    "n": 31,
+    "median_cm": 45.1
+   },
+   "Midnight:black_polkaxblue_polka": {
+    "n": 40,
+    "median_cm": 13.7
+   },
+   "Sunset:blue_polkaxpink_polka": {
+    "n": 20,
+    "median_cm": 19.1
+   }
+  },
+  "swap_hypotheses_20plus": {},
+  "suspect_label_votes": {
+   "Frozen": {
+    "Frozen": 16,
+    "Mermaid": 2,
+    "Sunset": 5
+   },
+   "Mermaid": {
+    "Mermaid": 6
+   },
+   "Midnight": {
+    "Mermaid": 26,
+    "Midnight": 1,
+    "Sunset": 1
+   },
+   "Sunset": {
+    "Mermaid": 9,
+    "Sunset": 12
+   }
+  }
+ },
+ "p15": {
+  "failed_pair_gaps_cm": {
+   "Frozen:black_polkaxblue_polka": {
+    "n": 77,
+    "median_cm": 7.7
+   },
+   "Frozen:black_polkaxpink_polka": {
+    "n": 54,
+    "median_cm": 7.4
+   },
+   "Frozen:blue_polkaxpink_polka": {
+    "n": 75,
+    "median_cm": 6.2
+   },
+   "Mermaid:black_polkaxpink_polka": {
+    "n": 74,
+    "median_cm": 36.7
+   },
+   "Mermaid:black_polkaxpink_rod": {
+    "n": 41,
+    "median_cm": 37.0
+   },
+   "Mermaid:blue_polkaxblue_rod": {
+    "n": 36,
+    "median_cm": 9.9
+   },
+   "Mermaid:blue_polkaxpink_polka": {
+    "n": 49,
+    "median_cm": 21.9
+   },
+   "Mermaid:blue_polkaxpink_rod": {
+    "n": 53,
+    "median_cm": 13.7
+   },
+   "Mermaid:blue_rodxpink_polka": {
+    "n": 35,
+    "median_cm": 54.0
+   },
+   "Mermaid:pink_polkaxpink_rod": {
+    "n": 29,
+    "median_cm": 22.6
+   },
+   "Midnight:black_polkaxpink_polka": {
+    "n": 24,
+    "median_cm": 8.3
+   },
+   "Midnight:blue_polkaxblue_rod": {
+    "n": 40,
+    "median_cm": 30.3
+   }
+  },
+  "swap_hypotheses_20plus": {
+   "Frozen@black_polka ~ Sunset@blue_polka": "37/58",
+   "Frozen@blue_polka ~ Sunset@pink_polka": "36/41"
+  },
+  "suspect_label_votes": {
+   "Frozen": {
+    "Frozen": 8,
+    "Sunset": 17
+   },
+   "Mermaid": {
+    "Mermaid": 7
+   },
+   "Sunset": {
+    "Frozen": 3,
+    "Sunset": 4
+   }
+  }
+ },
+ "verdict": "No recoverable swaps. p14 failures are polka-only geometry. p15 shows intermittent Frozen<->Sunset flips in blue_polka during crew handling of clustered robots (see out/vej02_p15_bluepolka_cluster.jpg); no wholesale relabel is supported and the crossing gates correctly rejected the affected ticks."
+}
