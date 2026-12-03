@@ -1,0 +1,173 @@
+{
+ "summary": {
+  "reviewed_moments": 14,
+  "confirmed_free_float_contacts": 1,
+  "note": "Every stereo close approach from 0.169 to 0.268 m is a visually confirmed near miss, so the track minima are real misses, not missed contacts. Window-start 'contacts' are the deliberate side-by-side deployment lineup. The p01 moment shows a mono bound of 0 m for robots visibly >1 m apart: candidate time flags possibility, it does not assert contact."
+ },
+ "moments": [
+  {
+   "parabola": 7,
+   "pair": "Pembroke (Z3) | Wakanda (Z4)",
+   "kind": "stereo",
+   "t_ref_s": 261.3,
+   "metric_m": 0.089,
+   "frames": [
+    "p07_Pembroke-Wakanda_blue_rod.jpg",
+    "p07_Pembroke-Wakanda_pink_rod.jpg"
+   ],
+   "verdict": "CONTACT: the two robots are directly adjacent at touching range on camera - the flight's one confirmed free-float contact (matches motion/vej02_contact.json)."
+  },
+  {
+   "parabola": 10,
+   "pair": "Dora (Z5) | Wakanda (Z4)",
+   "kind": "stereo",
+   "t_ref_s": 801.5,
+   "metric_m": 0.169,
+   "frames": [
+    "p10_Dora-Wakanda_blue_rod.jpg",
+    "p10_Dora-Wakanda_blue_polka.jpg"
+   ],
+   "verdict": "no contact: two balls visibly ~2 diameters apart; genuine near miss."
+  },
+  {
+   "parabola": 13,
+   "pair": "Frozen (Z9) | Mermaid (Z10)",
+   "kind": "stereo",
+   "t_ref_s": 1586.7,
+   "metric_m": 0.185,
+   "frames": [
+    "p13_Frozen-Mermaid_pink_rod.jpg"
+   ],
+   "verdict": "no contact: two adjacent balls on the mat, ~1-2 diameters apart; a third robot tumbling free overhead."
+  },
+  {
+   "parabola": 6,
+   "pair": "Dora (Z5) | Pembroke (Z3)",
+   "kind": "stereo",
+   "t_ref_s": 41.8,
+   "metric_m": 0.199,
+   "frames": [
+    "p06_Dora-Pembroke_blue_rod.jpg",
+    "p06_Dora-Pembroke_pink_rod.jpg"
+   ],
+   "verdict": "no contact: two balls clearly adjacent but separated ~1-2 diameters."
+  },
+  {
+   "parabola": 5,
+   "pair": "Barbie (Z6) | Dora (Z5)",
+   "kind": "stereo",
+   "t_ref_s": 1664.0,
+   "metric_m": 0.206,
+   "frames": [
+    "p05_Barbie-Dora_blue_rod.jpg",
+    "p05_Barbie-Dora_blue_polka.jpg"
+   ],
+   "verdict": "no contact: two balls visibly separated ~2 diameters."
+  },
+  {
+   "parabola": 8,
+   "pair": "Barbie (Z6) | Wakanda (Z4)",
+   "kind": "stereo",
+   "t_ref_s": 447.3,
+   "metric_m": 0.228,
+   "frames": [
+    "p08_Barbie-Wakanda_pink_rod.jpg",
+    "p08_Barbie-Wakanda_blue_polka.jpg"
+   ],
+   "verdict": "no contact: adjacent balls ~1.5-2 diameters apart."
+  },
+  {
+   "parabola": 8,
+   "pair": "Dora (Z5) | Wakanda (Z4)",
+   "kind": "stereo",
+   "t_ref_s": 442.0,
+   "metric_m": 0.235,
+   "frames": [
+    "p08_Dora-Wakanda_blue_rod.jpg",
+    "p08_Dora-Wakanda_blue_polka.jpg"
+   ],
+   "verdict": "no contact: adjacent balls with ~1 diameter gap; close pass only."
+  },
+  {
+   "parabola": 5,
+   "pair": "Dora (Z5) | Pembroke (Z3)",
+   "kind": "stereo",
+   "t_ref_s": 1669.2,
+   "metric_m": 0.243,
+   "frames": [
+    "p05_Dora-Pembroke_pink_rod.jpg",
+    "p05_Dora-Pembroke_blue_polka.jpg"
+   ],
+   "verdict": "no contact: circled positions ~2+ diameters apart; Dora's mark sits at the mat edge with no clearly visible ball (possible slight mask drift) - separation still evident."
+  },
+  {
+   "parabola": 11,
+   "pair": "Midnight (Z1) | Sunset (Z7)",
+   "kind": "stereo",
+   "t_ref_s": 1228.8,
+   "metric_m": 0.243,
+   "frames": [
+    "p11_Midnight-Sunset_blue_rod.jpg",
+    "p11_Midnight-Sunset_pink_rod.jpg"
+   ],
+   "verdict": "no contact: two small robots ~1.5-2 diameters apart near the Princeton banner; Midnight resting against the net/banner (near-net moment)."
+  },
+  {
+   "parabola": 11,
+   "pair": "Frozen (Z9) | Mermaid (Z10)",
+   "kind": "stereo",
+   "t_ref_s": 1218.9,
+   "metric_m": 0.268,
+   "frames": [
+    "p11_Frozen-Mermaid_blue_polka.jpg",
+    "p11_Frozen-Mermaid_pink_polka.jpg"
+   ],
+   "verdict": "no contact: two cylindrical robots upright on the mat, about one robot-width apart; crew member floating nearby."
+  },
+  {
+   "parabola": 1,
+   "pair": "Barbie (Z6) | Dora (Z5)",
+   "kind": "mono",
+   "t_ref_s": 963.3,
+   "metric_m": 0.006,
+   "frames": [
+    "p01_Barbie-Dora_pink_rod.jpg",
+    "p01_Barbie-Dora_blue_polka.jpg"
+   ],
+   "verdict": "inconclusive: the robots appear only in different cameras at this tick (Barbie far right in pink_rod, Dora high in the net in blue_polka), in opposite regions of the volume - likely well separated, but a single view each cannot certify it; the 0.006 m mono bound is depth ambiguity."
+  },
+  {
+   "parabola": 0,
+   "pair": "Barbie (Z6) | Wakanda (Z4)",
+   "kind": "mono",
+   "t_ref_s": 71.1,
+   "metric_m": 0.021,
+   "frames": [
+    "p00_Barbie-Wakanda_black_polka.jpg"
+   ],
+   "verdict": "CONTACT by design: window-start lineup - three robots placed side by side in physical contact as the parabola begins; a deliberate start configuration, not a free-float collision."
+  },
+  {
+   "parabola": 1,
+   "pair": "Barbie (Z6) | Pembroke (Z3)",
+   "kind": "mono",
+   "t_ref_s": 948.3,
+   "metric_m": 0.0,
+   "frames": [
+    "p01_Barbie-Pembroke_black_polka.jpg"
+   ],
+   "verdict": "no contact: robots visibly >1 m apart (one pinned at the net, one on the mat). The 0.000 m mono bound is pure depth ambiguity - a demonstration of why one view flags candidates it cannot certify."
+  },
+  {
+   "parabola": 15,
+   "pair": "Mermaid (Z10) | Sunset (Z7)",
+   "kind": "mono",
+   "t_ref_s": 1943.9,
+   "metric_m": 0.0,
+   "frames": [
+    "p15_Mermaid-Sunset_pink_polka.jpg"
+   ],
+   "verdict": "inconclusive: crew-handling period with robots clustered at the net; both robots in the cluster region, adjacency plausible but not resolvable in this frame."
+  }
+ ]
+}
