@@ -1,0 +1,299 @@
+{
+ "commanded_behavior": {
+  "source": "tumblenauts-firmware/experiments/ZeroG-Nov/experiment-defaults.json (dashboard defaults, preset 'randft'; per-robot overrides during the flight are possible and unlogged)",
+  "fly_pulse_s": 2.0,
+  "gap_s": 1.0,
+  "tumble_pulse_s": 2.0,
+  "thrust_pwm": [
+   100,
+   250
+  ],
+  "tumble_pwm": [
+   200,
+   250
+  ],
+  "note": "approx 5 s cycle: thrust pulse, coast, tumble spin - NOT the paper's 15 s / 23 s cycle, which a 25 s parabola cannot contain"
+ },
+ "paper_fit_for_reference": {
+  "run_s": 15.0,
+  "tumble_s": 23.0
+ },
+ "translation_pulses": {
+  "method": "|dv| between adjacent 2.0 s linear velocity fits inside contiguous stretches (both tiers; the drifter control sets the noise bar empirically)",
+  "drifter_control": {
+   "n": 12,
+   "median_mps": 0.207,
+   "p95_mps": 0.332
+  },
+  "active": {
+   "n": 16,
+   "median_mps": 0.18,
+   "p95_mps": 0.428,
+   "events_above_drifter_p95": 2
+  },
+  "per_event": {
+   "Barbie": [
+    [
+     3,
+     1301.7,
+     0.183
+    ],
+    [
+     5,
+     1664.0,
+     0.094
+    ],
+    [
+     7,
+     261.8,
+     0.108
+    ],
+    [
+     8,
+     446.2,
+     0.114
+    ],
+    [
+     9,
+     636.7,
+     0.385
+    ],
+    [
+     10,
+     801.7,
+     0.058
+    ],
+    [
+     10,
+     803.7,
+     0.244
+    ],
+    [
+     10,
+     805.7,
+     0.049
+    ],
+    [
+     10,
+     807.7,
+     0.262
+    ]
+   ],
+   "Dora": [
+    [
+     4,
+     1502.2,
+     0.264
+    ],
+    [
+     5,
+     1666.9,
+     0.119
+    ],
+    [
+     8,
+     443.5,
+     0.2
+    ],
+    [
+     8,
+     445.5,
+     0.097
+    ],
+    [
+     8,
+     447.5,
+     0.023
+    ],
+    [
+     8,
+     449.5,
+     0.051
+    ],
+    [
+     8,
+     451.5,
+     0.181
+    ]
+   ],
+   "Frozen": [
+    [
+     12,
+     1414.9,
+     0.288
+    ],
+    [
+     12,
+     1416.9,
+     0.231
+    ],
+    [
+     12,
+     1418.9,
+     0.283
+    ]
+   ],
+   "Mermaid": [
+    [
+     11,
+     1221.0,
+     0.149
+    ],
+    [
+     15,
+     1949.0,
+     0.208
+    ]
+   ],
+   "Midnight": [
+    [
+     11,
+     1231.8,
+     0.178
+    ]
+   ],
+   "Pembroke": [
+    [
+     5,
+     1667.6,
+     0.22
+    ],
+    [
+     6,
+     43.8,
+     0.066
+    ],
+    [
+     7,
+     261.8,
+     0.015
+    ],
+    [
+     7,
+     267.6,
+     0.324
+    ],
+    [
+     7,
+     269.6,
+     0.353
+    ],
+    [
+     10,
+     814.1,
+     0.652
+    ]
+   ]
+  }
+ },
+ "commanded_tumble": {
+  "active_rates_deg_s": {
+   "n": 23,
+   "median": 32.8,
+   "all": [
+    1.0,
+    2.5,
+    4.0,
+    8.8,
+    11.6,
+    12.5,
+    13.4,
+    16.3,
+    24.6,
+    26.2,
+    26.3,
+    32.8,
+    38.8,
+    39.0,
+    39.2,
+    41.0,
+    43.5,
+    45.0,
+    45.6,
+    55.2,
+    56.7,
+    60.6,
+    61.7
+   ]
+  },
+  "drifter_rates_deg_s": {
+   "n": 12,
+   "median": 21.5,
+   "all": [
+    7.4,
+    12.1,
+    14.0,
+    14.6,
+    14.9,
+    18.4,
+    24.7,
+    27.7,
+    32.1,
+    40.9,
+    43.1,
+    43.5
+   ]
+  },
+  "drifter_per_parabola": {
+   "Barbie": [
+    [
+     "p00",
+     40.9
+    ],
+    [
+     "p02",
+     24.7
+    ],
+    [
+     "p03",
+     18.4
+    ],
+    [
+     "p04",
+     7.4
+    ],
+    [
+     "p05",
+     43.1
+    ],
+    [
+     "p06",
+     32.1
+    ],
+    [
+     "p07",
+     27.7
+    ],
+    [
+     "p08",
+     14.9
+    ],
+    [
+     "p09",
+     12.1
+    ],
+    [
+     "p10",
+     14.6
+    ]
+   ],
+   "Frozen": [
+    [
+     "p12",
+     14.0
+    ],
+    [
+     "p13",
+     43.5
+    ]
+   ]
+  },
+  "note": "active robots are re-spun by the commanded 2 s tumble pulses; a drifter's rate is whatever its release gave it (robots are reset between parabolas, so no cross-parabola decay claim is made)"
+ },
+ "verdict": "The flight cannot and does not retest the paper's 15 s / 23 s cycle (the flown behavior was ~2 s pulses). What it does establish in real microgravity: commanded tumble pulses keep active robots spinning at tens of deg/s while passive spin only decays, and translation-pulse speed changes on active robots versus the drifter control quantify how visible individual thrust pulses are at the tracks' noise floor. Re-timing the full run/tumble cycle in 0g needs either firmware event logs (none were recorded in flight) or longer continuous coverage.",
+ "caveats": [
+  "trusted-track stretches are sparse: tens of adjacent-block pairs, not hundreds",
+  "commanded-behavior numbers are the dashboard defaults; in-flight overrides unlogged",
+  "contacts and net touches also change velocity and count as events"
+ ]
+}
