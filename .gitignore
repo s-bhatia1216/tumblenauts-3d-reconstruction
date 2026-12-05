@@ -7,3 +7,7 @@ docs/midterm/*
 models/sam3.pt
 docs/*.pptx
 docs/~$*
+# multicam product: proxy frames and validation scratch are regenerable
+output/p*_multicam/frames/
+output/p*_multicam/validation_runs/
+output/p*_multicam/job_*.log
