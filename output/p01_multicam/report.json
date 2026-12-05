@@ -1,0 +1,111 @@
+{
+ "parabola": 1,
+ "half": "half1",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Barbie (Z6)": {
+   "tiers": {
+    "gated_fixes": 34,
+    "pnp": 431,
+    "stereo_polka": 151,
+    "single_ray": 65,
+    "stereo_mixed": 89,
+    "stereo_rod": 75,
+    "interp": 28,
+    "gated_measurements": 59
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 83.3,
+   "attitude_fixes": 741
+  },
+  "Dora (Z5)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "stereo_polka": 516,
+    "single_ray": 132,
+    "interp": 33,
+    "pnp": 14,
+    "stereo_mixed": 9,
+    "stereo_rod": 15,
+    "gated_measurements": 0
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 74.2,
+   "attitude_fixes": 791
+  },
+  "Pembroke (Z3)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 198,
+    "stereo_polka": 233,
+    "stereo_mixed": 46,
+    "stereo_rod": 113,
+    "single_ray": 57,
+    "interp": 34,
+    "gated_measurements": 25
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 69.4,
+   "attitude_fixes": 976
+  },
+  "Wakanda (Z4)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 123,
+    "stereo_polka": 368,
+    "single_ray": 248,
+    "interp": 4,
+    "stereo_mixed": 1,
+    "gated_measurements": 0
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 77.3,
+   "attitude_fixes": 512
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Pembroke (Z3)": 40,
+   "Barbie (Z6)": 34
+  },
+  "pink_rod": {
+   "Pembroke (Z3)": 19
+  },
+  "blue_polka": {
+   "Wakanda (Z4)": 3
+  },
+  "pink_polka": {
+   "Pembroke (Z3)": 21,
+   "Barbie (Z6)": 44,
+   "Wakanda (Z4)": 2
+  },
+  "black_polka": {
+   "Pembroke (Z3)": 32
+  },
+  "body_cam": {
+   "Pembroke (Z3)": 6,
+   "Dora (Z5)": 8,
+   "Barbie (Z6)": 2,
+   "Wakanda (Z4)": 24
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 62,
+  "matched": 57,
+  "unmatched": 5,
+  "max_dist_m": 0.29483
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 480,
+  "median": 0.0966,
+  "p95": 0.2238
+ }
+}
