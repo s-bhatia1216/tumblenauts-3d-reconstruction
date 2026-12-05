@@ -56,20 +56,35 @@ def make_filter(name, b, n):
     raise ValueError(name)
 
 
-def load_parabola(n):
-    path = TRACKS / f"p{n:02d}.csv"
+# six-camera product tiers -> the filter's two camera classes. interp rows are
+# not measurements (the robot was unseen) and are dropped, so since_seen grows.
+MULTICAM_TIER = {"stereo_rod": "trusted", "stereo_mixed": "trusted",
+                 "stereo_polka": "low_trust", "pnp": "low_trust", "single_ray": "low_trust"}
+
+
+def load_parabola(n, source="legacy"):
+    """{robot: {tick (0.1 s): (p_box, tier)}}. The multicam product is 25 Hz; the
+    last fix inside each 0.1 s control period is what a live filter would hold."""
+    if source == "legacy":
+        path = TRACKS / f"p{n:02d}.csv"
+    else:
+        path = ROOT / f"output/p{n:02d}_multicam/poses3d.csv"
     if not path.exists():
         return None
     by = defaultdict(dict)
-    for r in csv.DictReader(open(path)):
-        by[r["robot"]][round(float(r["t_ref_s"]) * 10)] = (
-            np.array([float(r["x_m"]), float(r["y_m"]), float(r["z_m"])]) + OFFSET,
-            r.get("tier", "trusted"))
+    for r in sorted(csv.DictReader(open(path)), key=lambda r: float(r["t_ref_s"])):
+        tier = r.get("tier", "trusted")
+        if source != "legacy":
+            tier = MULTICAM_TIER.get(tier)
+            if tier is None:
+                continue
+        by[r["robot"]][int(np.ceil(round(float(r["t_ref_s"]) * 10, 6)))] = (
+            np.array([float(r["x_m"]), float(r["y_m"]), float(r["z_m"])]) + OFFSET, tier)
     return {rob: pts for rob, pts in by.items() if len(pts) >= MIN_PTS}
 
 
-def replay(n, para, filt_name, b):
-    tracks = load_parabola(n)
+def replay(n, para, filt_name, b, source="legacy"):
+    tracks = load_parabola(n, source)
     if not tracks or len(tracks) < 2:
         return None
     robots = sorted(tracks)
@@ -153,6 +168,9 @@ def main():
     ap.add_argument("--filter", default="coast", choices=["coast", "reach"])
     ap.add_argument("--parabola", type=int)
     ap.add_argument("--out", default="safety/out_flight_replay")
+    ap.add_argument("--source", default="legacy", choices=["legacy", "multicam"],
+                    help="legacy: tracks/vej02_tracks (10 Hz, rod-pair stereo); "
+                         "multicam: output/pNN_multicam/poses3d.csv (25 Hz, six cameras)")
     args = ap.parse_args()
     b = Bounds.from_error_model(ERR)
     results = {}
@@ -161,7 +179,7 @@ def main():
     for n in range(16):
         if args.parabola is not None and n != args.parabola:
             continue
-        r = replay(n, None, args.filter, b)
+        r = replay(n, None, args.filter, b, args.source)
         if r is None:
             continue
         results[n] = r
@@ -174,10 +192,11 @@ def main():
           f"(d_min {b.d_min} m, observable bound {b.d_min + b.e_pair['trusted']:.3f} m)")
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"replay_{args.filter}.json").write_text(json.dumps(
-        {"filter": args.filter, "box": BOX, "offset": OFFSET.tolist(),
+    name = f"replay_{args.filter}" + ("" if args.source == "legacy" else "_multicam")
+    (out / f"{name}.json").write_text(json.dumps(
+        {"filter": args.filter, "source": args.source, "box": BOX, "offset": OFFSET.tolist(),
          "parabolas": results}, indent=1))
-    print(f"-> {out}/replay_{args.filter}.json")
+    print(f"-> {out}/{name}.json")
 
 
 if __name__ == "__main__":

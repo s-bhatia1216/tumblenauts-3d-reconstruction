@@ -431,6 +431,49 @@ window, 95 clips, 19 GB) handed to Sneha; p07 pipeline started
 (`logs/p07_pipeline.log`) as the collision case — closest observed approach
 in the audit, 8.9 cm Pembroke–Wakanda at t_ref 261 s.
 
+### 2026-12-05 (evening) — p07, the collision parabola, through the same pipeline
+
+`run_parabola.py --parabola 7` end to end (detect 21 min, segment 82 min).
+One fix on the way: a per-parabola rig from a second-half parabola was
+written under `half1`, so the solver failed with `KeyError: 'half2'`;
+`rig_bundle.py --half-names` now labels the half from the parabola.
+
+Product `output/p07_multicam/poses3d.csv`: 1,905 rows at 25 Hz, round-1
+roster (Pembroke, Wakanda, Dora, Barbie — the legacy tracks never had Dora
+in p07). 0g coverage Pembroke 100 %, Barbie 100 %, Wakanda 56 %, Dora 51 %.
+Validation vs rod truth: stereo_polka 7.5 cm median / 51 cm p95 (n = 607,
+99 % within e95) — worse than p01 because pink_polka sees only two anchor
+tags in this window (its refine moved it 97 cm / 24°; black_polka 30 cm /
+7.5°). Treat the p07 floor-camera poses as effective, not physical.
+
+Closest approach: Pembroke–Wakanda 1.7 cm centre separation at t_ref
+262.32 s (+3.5 s into 0g), 18 ticks (0.7 s) under the 11 cm contact
+distance; legacy stereo had 8.9 cm at +2.3 s. The flight log already names
+this event (Wakanda hit net-pinned Pembroke at 0.57 m/s). Caveat: at that
+instant Wakanda's rod-camera boxes are coasting masks (no tag read), so the
+fix is stereo_mixed with a 31 cm e95; the contact geometry wants a human box
+on Wakanda in the app around +2 to +4 s (`webapp/server.py --parabola 7
+--port 8766`).
+
+Safety replay on the six-camera product (`safety/replay_flight.py --source
+multicam`, 25 Hz fixes held per 0.1 s control period, tiers mapped
+stereo_rod/mixed → trusted, polka/pnp/single_ray → low_trust, interp
+dropped; `safety/out_flight_replay/replay_{coast,reach}_multicam.json`):
+
+| p07 | robots | ODD exit (unseen > 1.7 s) | burns denied | coast barrier h < 0 |
+|---|---|---|---|---|
+| legacy tracks | 3 | 76 % of periods | all | 5.4 s |
+| six-camera | 4 | 44 % | all | 14.3 s |
+| p01 six-camera | 4 | 26 % | all | 28.9 s |
+
+Reading: the reconstruction halves the time the filter is blind (the ODD
+exit was mostly a sensing artefact), but with four robots in a 2 m net the
+coast barrier is negative essentially whenever robots are near each other,
+so Filter A (and the HJ filter) would simply deny every burn. A coast-only
+backup cannot stop a 0.57 m/s approach that is already under way; this is
+the real-data case for the evade filter (commanded tumble + burn), which
+is the next safety experiment to run on these tracks.
+
 ## 6. Decisions needed before implementation (answered 2026-12-03)
 
 1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for
