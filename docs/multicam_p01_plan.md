@@ -1,0 +1,420 @@
+# Multi-camera reconstruction of one parabola: audit and plan
+
+Written 2026-12-03 in response to Sneha's feedback (TN 12/3/26). Nothing in
+this document has been implemented yet; nothing is committed.
+
+## 1. What the feedback asks for
+
+1. Reconstruction must use all cameras, not one. Minimum rule: if at least
+   one camera saw a robot's AprilTag, that robot gets a trajectory; SAM 2 (or
+   a human box) fills the frames between tag reads.
+2. One parabola, every robot in it, every camera: upload the parabola's
+   videos, get back a CSV of each robot's pose and its 3D trajectory.
+3. A human can inspect and correct the tracking (Roboflow-style web app).
+4. Sync the cameras from the audio; use the known camera positions; run
+   AprilTag detection on every camera.
+5. Interest in the robot that escaped the net (ODD) and in Barbie, the
+   passive drifter.
+
+## 2. Audit of the existing pipeline
+
+### 2.1 What already exists and works
+
+| Stage | Where | State |
+|---|---|---|
+| Audio sync of all 6 cameras (5 rig + body cam) | `experiments/vej02_flight_sync.py` -> `output/flight_sync/sync.json` | Done. Offsets per half, spread <= 5 ms. Body cam included. |
+| 0g windows per parabola per camera | `rigs/vej02_parabolas.json` | Done for all 16 parabolas, with a 6th-camera (body_cam) entry. |
+| Camera poses for the 5 rig cameras | `reconstruction/rig_bundle.py` -> `rigs/vej02_rig_solution.json` | Done. Joint bundle over both halves, reproj RMS 7.7 px. Rod cameras good; polka cameras weak (see 2.3). |
+| Robot tag detection in the 0g windows, 5 cameras | `experiments/vej02_detect_robots.py`, `vej02_detect_polka.py` -> `output/vej02_para/` | Done, but only at 10 Hz (stride 5 of 50 fps). |
+| SAM 2 masks with 4 s coast between tag fixes, 5 cameras | `reconstruction/segment_robots.py` (+ SAM 3 drift gate) -> `output/vej02_dense/` | Done at 10 Hz. |
+| 3D triangulation | `reconstruction/triangulate_robots.py` -> `tracks/vej02_tracks/pNN.csv` | Done, but rod-pair-centric (see 2.2). |
+| Attitude from tag PnP | `sim/flight3d.py` (`orientation_samples`), `experiments/vej02_attitude.py` | Done for the rod cameras only; never written to the track CSV. |
+| Replay video (footage + 3D) | `sim/flight3d.py`, `flight3d_batch.py` | Done. One camera's footage at a time on the left; this is what makes the result *look* single-camera. |
+
+### 2.2 Gap 1: the reconstruction is effectively two-camera
+
+`triangulate_robots.py` only calls a point "trusted" when the two rod
+cameras (blue_rod x pink_rod) both see the robot at the same instant. The
+three polka cameras are used only as "low_trust fill-ins", and only in pairs
+that include a rod camera; polka x polka crossings are never used; a single
+camera ray is never used. The body cam is not used at all.
+
+Measured on the dense segmentations (fraction of the 0g window, 0.1 s bins):
+
+| Parabola | Robot | seen by >= 1 camera | seen by >= 2 cameras | 3D points produced |
+|---|---|---|---|---|
+| p01 (32 s) | Barbie (Z6, drifter) | 95 % | 33 % | 28 (2.8 s) |
+| p01 | Pembroke (Z3) | 77 % | 48 % | 52 (5.2 s) |
+| p01 | Dora (Z5) | 83 % | 52 % | **0** |
+| p01 | Wakanda (Z4) | 62 % | 22 % | **0** |
+| p00 (21 s) | Wakanda (Z4) | 100 % | 45 % | 20 (2 s) |
+| p07 (15 s) | Barbie (Z6) | 100 % | 100 % | 143 (14 s) |
+
+Dora and Wakanda are visible to a camera for most of p01 and get no 3D track
+at all. That is the concrete form of "reconstruction appears to be 1 camera
+only": the information from 4 of 6 cameras is mostly discarded.
+
+Why the code discards it: (a) trusted tier requires both rod cameras; (b) the
+ray-gap gate is 5 cm, which the polka cameras' pose error (2.3) cannot meet;
+(c) no single-ray fallback; (d) output grid is 10 Hz and masks coast only
+4 s past a tag read, so long tag-less stretches stay empty.
+
+### 2.3 Gap 2: polka (floor) camera poses are weak
+
+`tracks/pair_error_model.json` measured, against the rod-pair truth: rod x
+polka pairs 6 to 20 cm median error; polka x polka 16 to 29 cm median; single
+polka rays 20 to 34 cm perpendicular error (rod rays: 7.5 cm). The rig solve
+itself: polka cameras see only 3 to 4 anchor tags each (all far, upright
+tags on the net), one lens model (f, k1, k2) is shared by all five cameras,
+and pink_polka was mounted with a non-zero Euler tilt. The pipeline accepted
+this and labelled the error rather than reducing it. This is the single
+largest lever for a real 6-camera reconstruction: with polka rays at ~5 cm,
+the existing triangulator would already produce multi-camera points most of
+the time.
+
+Ways to reduce it (in order of expected payoff):
+1. Add the robots themselves as calibration targets: at every instant where
+   the rod pair gives a trusted 3D point and a polka camera has a tag read or
+   mask centroid, that is a 3D-2D correspondence for the polka camera. There
+   are hundreds per half. Re-solve polka poses (and optionally a per-camera
+   lens) with these added to the anchor-tag residuals.
+2. Per-camera lens (the Osmo "Ultrawide" mode may not match the rod cameras'
+   lens fit).
+3. Use the robots' tag PnP positions (not just mask centroids) from the rod
+   cameras as the 3D targets; they carry less bias than mask centroids.
+
+### 2.4 Gap 3: the body cam (6th camera) is unused
+
+It is audio-synced (offset in `sync.json`) and listed per parabola, but has
+no anchor detection, no pose, no robot detection. Frame check at p01
+(body cam t = 981 s): the mattress anchor tags 0 and 1 and three robots are in
+view at close range, so a per-frame PnP pose from the anchors (poses known
+from the rig solution) is feasible whenever >= 2 anchors are visible. It is a
+moving camera, so its pose must be solved per frame and interpolated or
+dropped between anchor sightings. It will be the closest camera to the
+robots in many frames (best pixel resolution on tags).
+
+### 2.5 Gap 4: no long-range 2D tracking; detection at 10 Hz only
+
+Tag detection runs at 10 Hz on 50 fps footage (`--stride 5`). SAM 2 coasts at
+most 4 s after the last tag read, then the track is dropped. Robots that
+drift tag-side-away for longer are lost even though they are visible.
+Sneha's rule ("one tag read, then SAM 2 or a human fills the gaps") needs:
+tag detection at full or half rate, SAM 2 video propagation forward *and
+backward* from every tag read for as long as the mask stays plausible, and a
+human override.
+
+### 2.6 Gap 5: identity errors and no correction loop
+
+tag16h5 has 30 codes and a small Hamming distance; round-2 robots (Frozen,
+Sunset) appear in round-1 parabolas as 1 % false positives. In p15 blue_polka
+flipped Frozen/Sunset labels intermittently (`experiments/vej02_mask_identity.py`
+concluded recovery "would need re-segmentation with human-verified
+identities"). There is no tool to do that verification.
+
+### 2.7 Gap 6: output is position-only
+
+`tracks/vej02_tracks/pNN.csv` has t, x, y, z, ray gap, n_cams, tier, e95. No
+attitude, no per-camera 2D track, no per-frame source (tag / SAM / human).
+Attitude exists only inside the replay code.
+
+### 2.8 Gap 7: no web app / annotation tool
+
+Nothing. The closest things are `segmented.mp4` overlays per camera and the
+matplotlib replay.
+
+### 2.9 Data reality checks on the request
+
+- **"All 6 robots"**: the flight carried at most 4 robots in the net at a
+  time (3 active + 1 drifter). Round 1 (parabolas 0-10): Pembroke Z3,
+  Wakanda Z4, Dora Z5, Barbie Z6 (drifter). Round 2 (11-15): Midnight Z1,
+  Sunset Z7, Mermaid Z10, Frozen Z9 (drifter). No parabola has 6 robots.
+  Most likely "6" means the 6 cameras. To be confirmed.
+- **"P0 has a robot escaping the net"**: the flight sheet notes the escape on
+  parabola **1** (0-indexed; "on-floor start - escaped"), and the p01 tracks
+  show Barbie reaching z = 1.77 m and x = 2.19 m, i.e. above/outside the
+  net box; p00 (the motor-sweep test, 21 s) stays within z < 0.6 m. So the
+  escape parabola is p01 in our numbering. It also contains Barbie and all
+  four round-1 robots, and at 32 s is one of the longest 0g windows.
+  **Recommendation: p01.** Best-coverage alternative for a clean demo: p07.
+
+## 3. Plan: full 6-camera reconstruction of p01
+
+Target output, per parabola:
+
+```
+output/p01_multicam/
+  cams/<camera>/tracks2d.csv     frame, t_ref, robot, x0,y0,x1,y1, cx,cy, source(tag|sam|human), conf, tag_ids
+  cams/body_cam/pose.csv         frame, t_ref, R, t, n_anchor_tags, reproj_px  (per-frame camera pose)
+  poses3d.csv                    t_ref, robot, x,y,z, qw,qx,qy,qz (or axis), n_cams, cams, tier, e95_m, source
+  trajectories.json              per robot polyline + attitude samples, for the viewer
+  annotations.jsonl              every human edit (append-only, replayable)
+  report.json                    coverage before/after, residuals, leave-one-camera-out
+```
+
+### Stage A: multi-view triangulation that uses every camera (1-2 days)
+
+Replace the rod-pair hierarchy in `triangulate_robots.py` with one general
+solver, keeping the old behaviour reachable for comparison:
+
+- N-view weighted least squares on rays, with RANSAC over camera subsets so
+  one bad ray does not poison the point; per-camera weights from
+  `pair_error_model.json` (mono ray error).
+- Single-ray fallback in 0g: robots coast with near-zero acceleration, so a
+  constant-velocity smoother (RTS / Kalman, process noise from
+  `motion/vej02_drift.json`) turns one camera's ray into a position
+  constraint. Tier it `single_ray` with its own error bound.
+- Tag PnP from *any* camera (not only rod cams) as a position + attitude
+  measurement; attitude written to the CSV.
+- Output at the detection rate (25 or 50 Hz), not 10 Hz.
+
+Deliverable: `poses3d.csv` for p01 from the data already on disk; the
+coverage table in 2.2 recomputed. This alone should give Dora and Wakanda
+tracks.
+
+### Stage B: dense per-camera 2D tracks for all cameras (2-3 days, ~3-5 h GPU)
+
+- Tag detection at 25 Hz (stride 2) on all 6 cameras over p01's window
+  (ref 937.7-969.7 s, +-5 s): `detect_tags.py` as today, body cam added.
+- SAM 2 **video** propagation (ultralytics `SAM2VideoPredictor` or the Meta
+  `sam2` video API) seeded from every tag read, run forward and backward,
+  kept while the mask passes the existing plausibility/SAM 3 gate. Replaces
+  the 4 s coast limit. Store masks at reduced resolution or as RLE to keep
+  disk manageable.
+- Identity: a tag read overrides SAM identity; between reads, identity
+  comes from the propagation chain; conflicts (two chains claim one blob,
+  or a blob with no chain) are written to a `needs_review` list for the
+  web app.
+- Robot-visible-but-untracked detection: SAM 3 concept query ("small
+  cylindrical robot") at 1 Hz over the window to find blobs no chain
+  covers; these also go to `needs_review`.
+
+### Stage C: body cam as the 6th camera (1-2 days)
+
+- tag36h11 detection on the body-cam window at 25 Hz.
+- Per-frame PnP against the anchor poses in `vej02_rig_solution.json`
+  (>= 2 tags; 1 tag only with the previous frame as prior). Lens: start with
+  the shared rig lens, check reprojection; fit its own lens if residuals
+  are high.
+- Pose smoothing with a short window; frames with no pose are excluded from
+  triangulation (ray not formed), never interpolated over long gaps.
+- Then run Stage B's detection/SAM on it and feed Stage A.
+
+### Stage D: polka camera pose refinement (2 days)
+
+- Build the robot-based 3D-2D correspondences from Stage A's trusted points
+  and the polka cameras' tag reads (2.3, option 1), across both halves.
+- Re-run the bundle with these residuals added (and per-camera lens as an
+  option); accept if polka rod-x-polka pair error drops from ~10 cm to
+  <= 5 cm median on held-out instants. Re-run Stage A.
+
+### Stage E: web app for inspection and correction (3-5 days)
+
+Local app (FastAPI backend reading/writing the CSV/JSONL above; browser
+front-end with six synced video panes, a shared scrubber on the reference
+clock, 2D overlays of boxes/masks/IDs, and a three.js 3D panel with the
+trajectories and camera frusta). Human actions:
+
+- draw / move a box on any camera frame and assign a robot (-> `human` row
+  in `tracks2d.csv`, appended to `annotations.jsonl`);
+- relabel or delete a track segment;
+- "propagate from here": re-run SAM 2 from the human box;
+- mark "not a robot";
+- "recompute 3D" for the parabola; download `poses3d.csv`.
+
+Why local rather than Roboflow: the inputs are 15-17 GB 4K files, the
+correction has to feed back into *this* pipeline's CSVs, and the 3D view
+and the camera sync are specific to the rig. Roboflow/CVAT remain options
+for pure 2D box labelling export/import if a bigger labelling effort is
+wanted later; the `tracks2d.csv` format should be convertible to/from CVAT
+video XML so that door stays open.
+
+### Stage F: validation and write-up (1 day)
+
+- Coverage table (2.2) before/after, per robot, per tier.
+- Leave-one-camera-out: triangulate without camera X and measure the
+  reprojection of the result into X.
+- Tag-vs-mask check (`experiments/vej02_tag_vs_mask.py`) extended to all
+  cameras.
+- The escape event in p01: Barbie's trajectory through/over the net with
+  per-point error bounds; Barbie's free drift as the passive reference.
+
+### Suggested order and effort
+
+A (quick win on existing data) -> B -> C -> E (so correction can start while
+D is being worked) -> D -> F. Roughly two weeks of work for one person; GPU
+time dominated by Stage B (SAM 2 at ~1.5 s per 4K frame single-image mode;
+video mode is faster per frame).
+
+## 4. Locked decisions this plan touches (from .claude/skills/do-not-sabotage)
+
+The repo's decision log records, from 2026-12-01/02, that the `trusted` tier
+is rod-pair-only and byte-identical to the rod-only tracks, that polka rays
+are never blended into trusted points, that polka x polka pairs are never
+used, and that the rig is not patched without a validated better pose. This
+plan does not overwrite any of that:
+
+- `tracks/vej02_tracks/` and its `trusted` tier stay untouched; the science
+  scripts keep consuming them. The 6-camera product is a *separate* output
+  (`output/p01_multicam/`) with its own, newly measured tiers.
+- Stage A uses every camera, including polka x polka and single rays, but
+  only inside the new product, and every point carries its own measured
+  error class. Whether those tiers are good enough for science is a Stage F
+  result, not an assumption.
+- Stage D is the "better pose" the decision log asks for before any rig
+  patch: it is accepted only if validated on held-out instants, and the
+  current `vej02_rig_solution.json` is kept as the fallback.
+
+Sneha's request ("use all cameras") and the logged decision ("n_cams=2
+dominance is the hierarchy working") pull in different directions; the
+resolution proposed here is the two-product split above. This needs explicit
+approval before implementation starts.
+
+## 5. Progress log
+
+### 2026-12-03 (same day as the plan; user approved p01, 6 cameras, the
+two-product split, local web app, 25 Hz, body cam publishable)
+
+Built, on branch `multicam-p01`, nothing committed:
+
+| Piece | File | State |
+|---|---|---|
+| Slice check | — | p01 windows inside every file with margin; audio re-sync inside the window: residuals 0.1–4 ms |
+| Stage A solver | `reconstruction/multiview_tracks.py` | Done. Tiers stereo_rod / stereo_mixed / stereo_polka / pnp / single_ray / interp; RTS 0g smoother with innovation gate; relative mask-size cap (3× the robot's median tag mask) kills drifted masks; moving-camera hook; fleet-round roster; selftest. Reproduces the 62 legacy trusted points exactly when run with the shipped rig (1.4 cm median with the 25 Hz masks); with the per-parabola rig they move 4.7 cm median / 22 cm p95 — that is the rig drift, see below. |
+| Flight tag sizes | `rigs/vej02_robot_geometry.json` | FITTED from rod truth: tag16h5 22.9 mm, tag25h9 45.0 mm (lab robots: 38.4 / 59.2). **Needs caliper confirmation.** PnP vs rod truth after the fit: 15 cm median / 27 cm p95 (all cameras pooled). |
+| 25 Hz detection, 6 cameras | `experiments/p01_detect_all.py` → `output/p01_multicam/det/`, `anchors/` | Done (37 min). |
+| Body-cam pose | `reconstruction/moving_camera_pose.py` → `cams/body_cam/pose.csv` | Done: 235 poses over 938–957 s (static mattress tags preferred, see Stage C note). |
+| Dense SAM 2, 6 cameras | `experiments/p01_segment_all.py` → `seg/` | Done (85 min, six cameras; coast 10 s, 2-frame grid, SAM 3 gate). 2D rows per camera: black_polka 1,976, blue_polka 1,555, body_cam 1,289, pink_polka 918, pink_rod 581, blue_rod 421. |
+| Proxy frames | `experiments/p01_extract_frames.py` → `frames/<cam>/*.jpg` | Done, 6 × 1,050 frames (3 min). |
+| Web app | `webapp/server.py`, `webapp/static/index.html` | Working (`python webapp/server.py --parabola 1` → http://127.0.0.1:8765). Six synced panes, scrubber, coverage strip, three.js 3D with frusta/trails/halos, add/relabel/delete boxes, "propagate last box" (SAM 2 fwd/back), recompute, CSV export, needs-review list. Checked headless: no console errors. |
+| Human edits → solver | `reconstruction/tracks2d.py`, `reconstruction/propagate_box.py` | Round-trip tested. Propagation of a real seed: 5 s track, 7.7 px median agreement with the old SAM track; ~1.5 s/frame on MPS. |
+| Validation | `experiments/p01_validate.py` → `validation.json` | Done on the 25 Hz product (see "25 Hz six-camera product" below). Takes `--rig`; must be the product's rig. |
+| Pipeline runner | `experiments/run_parabola.py` | Done; refuses to start under an interpreter missing the deps (the system `python3` has a broken scipy — use the `tumblenauts` env). |
+
+Stage A on the EXISTING 10 Hz data, p01 0g coverage (old → new):
+Barbie 9 % → 80 %, Pembroke 16 % → 53 %, Dora 0 → 49 %, Wakanda 0 → 53 %.
+Validation (10 Hz data): without the rod cameras, stereo_polka lands 16 cm
+median from the rod truth (100 % within its own e95), single_ray 16 cm, pnp
+11 cm; leave-one-camera-out perpendicular residuals: rod cams 6 cm median,
+polka cams 10–13 cm. Those are the honest numbers for the floor cameras
+until Stage D refines their poses.
+
+**Finding (2026-12-03, afternoon): the rig is not static.** Detecting the
+anchor tags *inside* the p01 window and comparing with the rig-time medians
+(first 10 min of each file): the rod cameras' tags are shifted 17–32 px
+uniformly (the cameras drift ~1° over a half), and the net-mounted tags
+(4–9) move with the net by up to 90 px between parabolas; only the mattress
+tags (0, 1, 2) are quasi-static. Consequence: camera poses must be solved
+per parabola from in-window anchors. Done for p01: `experiments/p01_detect_anchors.py`
++ `rig_bundle.py` → `rigs/p01_rig_solution.json` (2.7–4.7 px residuals vs
+4–7 px for the half-level rig). Stage D on top of that
+(`reconstruction/refine_rig_robots.py`, robots as targets, time-split
+hold-out) → `rigs/p01_rig_solution_refined.json`: floor-camera held-out ray
+error pink_polka 15 → 5.8 cm, black_polka 23.5 → 4.6 cm, blue_polka
+12 → 10.8 cm median. Per-camera lens fitting was tried and rejected (no
+held-out gain, unidentifiable). With the refined rig, PnP vs rod truth
+improves to 10 cm median / 21 cm p95. The pipeline runner
+`experiments/run_parabola.py --parabola N` chains all stages (anchors →
+rig → detect → frames → bodycam → segment → tracks2d → solve → refine →
+resolve → validate) with skip-if-done.
+
+**Body cam (Stage C, done for p01):** 25 Hz anchor detection sees tags in
+561 of 1,050 window frames. Solving against all tags rejected most frames
+(the net tags flap in 0g, so their rig positions are wrong at any given
+instant: 47 px residuals on net-only combinations, 0.9 px on mattress tag
+1 alone; a per-camera lens does not help). `moving_camera_pose.py` now
+prefers the static mattress tags (0, 1, 2) and gates net-only solves at
+30 px: 235 poses (109 from static tags at 5.9 px median, 126 with net tags
+at 4.8 px) covering 938–957 s of the window; the camera is blind (operator
+prone) after +27 s anyway.
+
+**25 Hz six-camera product (2026-12-03, evening)** —
+`output/p01_multicam/poses3d.csv`, 2,983 rows, grid 0.04 s, all six cameras,
+rig `rigs/p01_rig_solution_refined.json`. Produced by
+`run_parabola.py --parabola 1 --stages tracks2d solve refine resolve validate`
+(0.3 min after segmentation).
+
+0g coverage: Barbie 83 %, Wakanda 77 %, Dora 74 %, Pembroke 69 % (legacy
+tracks: 9 / 0 / 0 / 16 %). Rows by tier: stereo_rod 203, stereo_mixed 145,
+stereo_polka 1,268, pnp 766, single_ray 502, interp 99. Attitude fixes
+512–976 per robot.
+
+Stage D on 25 Hz (time-split hold-out, p01 only): pink_polka ray error
+14.3 → 3.3 cm median, black_polka 20.4 → 4.7 cm, blue_polka 11.9 → 9.6 cm.
+Caveat: the fit moves the floor cameras 25–44 cm and 6–10° from their
+in-window anchor solve and their anchor residuals rise to 10–17 px — the
+floor cameras' anchors are the net tags, which move, so the robots are the
+better reference, but the camera "positions" in the refined rig are
+effective, not physical.
+
+Validation, same rig as the product (`validation.json`): without the rod
+pair, stereo_polka lands **4.2 cm median / 9.6 cm p95** from the rod truth
+(n = 92, 100 % within its e95), pnp 9.6 / 26.9 cm (100 % within), single_ray
+16.6 / 50.9 cm. Leave-one-camera-out perpendicular residuals, median:
+pink_rod 5.2 cm, blue_rod 7.7, black_polka 7.9, blue_polka 8.1, pink_polka
+11.6, body_cam 12.2. PnP vs rod truth over the whole product: 9.7 cm median
+/ 22 cm p95 (n = 480).
+
+Two corrections made while checking these numbers:
+1. `p01_validate.py` had been solving its sub-runs with the shipped rig
+   while the product used the refined one, so the first 25 Hz validation
+   reported stereo_polka at 15.8 cm. It now takes `--rig` and the runner
+   passes the product's rig.
+2. The single-ray tier's e95 came from the smoother's posterior, which is
+   far too confident along the ray (only 4–9 % of single-ray points fell
+   within their own bound). Inflating the measurement noise for temporal
+   correlation (`--corr-s`, `--corr-points`) was tried: it widens the bounds
+   to at best 60 % calibration and makes the positions worse (26 cm median),
+   so it is off by default. Instead single-ray rows report
+   `e95 = max(posterior, 0.5 m)` (`SINGLE_RAY_E95`, the measured p95);
+   93 % of them are now within their bound. Read single-ray rows as "which
+   ray, roughly where along it".
+
+Legacy cross-check: with the per-parabola rig, the 62 legacy trusted points
+are reproduced to 4.7 cm median / 22 cm p95 / 29 cm max (57 matched at the
+same tick; 5 fall between 0.04 s ticks). With the shipped rig and the same
+25 Hz masks they match to 1.4 cm median, so the difference is the rig drift
+measured above, not the segmentation. Implication for the locked tracks:
+p01's trusted tier carries a rig-drift bias of that size (its 1.4 cm ray gap
+measures consistency, not accuracy). Not changed — recorded for the user.
+
+Web app re-checked on the 25 Hz product (headless, 1600×1000): six panes,
+2,983 poses in the 3D view, frusta now drawn from the same rig as the points,
+no console errors, no failed requests. Export route no longer races a
+recompute (reads the bytes first).
+
+**2026-12-04 — jitter + app legibility (user feedback).** The trajectories
+looked jittery. Measured: implied |acceleration| from consecutive 25 Hz rows
+had a 90th percentile of 45–106 m/s² (0g drift is ~0.1), with 1–3 cm jumps
+per tick inside the stereo tiers and 7 cm jumps at tier changes. Cause: the
+stereo tiers wrote the raw triangulated point while the other tiers wrote
+the smoothed one — raw noise, not the rate. Now every row carries the
+smoothed position and the raw fix moves to `raw_x_m/raw_y_m/raw_z_m` (the
+legacy cross-check uses the raw columns, so it is unchanged). After:
+p90 |a| 0.18–0.37 m/s², tier-change steps < 1 cm; validation numbers
+unchanged. Web app: camera panes 2 columns by default (581 px wide at
+1600 px, menu for 1/2/3, double-click a camera name to enlarge it), outlined
+high-contrast boxes with labelled pills and saturated robot colours, the
+coverage strip labelled (robot names, tier legend with plain-language
+meaning and error, seconds-into-0g axis, current-time cursor), a
+"How to annotate" panel, and 3D paths that no longer join a robot across
+gaps. Rod cameras carry few boxes while the robots sit on the mattress
+(20–30 px, below the tag-read threshold) — that is the case for human boxes
++ propagate.
+
+Open: SAM 2 backward propagation exists only in the human-seeded path (the
+dense pass coasts forward only); interp-tier e95 is model-based and
+unvalidated (no truth exists at interpolated ticks by construction); the
+flight tag sizes (22.9 / 45.0 mm) still need caliper confirmation; a human
+look at the trajectories in the app before anything is committed.
+
+## 6. Decisions needed before implementation (answered 2026-12-03)
+
+1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for
+   the cleanest coverage?
+2. "6 robots" = 6 cameras, 4 robots? (No parabola has more than 4.)
+3. Web app: local FastAPI + browser app (recommended), or CVAT/Roboflow for
+   2D labelling with our own 3D viewer?
+4. Output rate: 25 Hz (stride 2) recommended; 50 Hz doubles GPU time.
+5. Whether the body cam's operator-held footage is wanted in the published
+   reconstruction (it contains crew faces).

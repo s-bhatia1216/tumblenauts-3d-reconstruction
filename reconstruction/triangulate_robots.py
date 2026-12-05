@@ -1,5 +1,9 @@
 """World-frame whole-robot tracks by crossing SAM2 mask rays between cameras.
 
+LEGACY (2026-12-04): superseded by multiview_tracks.py, which uses every
+camera and the per-parabola rig. Kept because tracks/vej02_tracks/ (its
+output) is the input of the drift / drag / contact science scripts.
+
 The Nov 10 validation showed SAM2 masks give excellent direction (median 1.7
 deg) but unusable width-based depth. With the flight rig solved and the
 cameras audio-synced to milliseconds, each robot's mask centroid in each

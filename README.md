@@ -77,18 +77,33 @@ reconstruction/
   anchor_bridge.py       bridge anchor tags between cameras (rig_bundle init)
   rig_bundle.py          joint two-half bundle adjustment of the flight rig
                          (lens + tag poses + camera poses)
-  triangulate_robots.py  whole-robot 3D tracks by crossing SAM 2 mask rays
+  multiview_tracks.py    CURRENT reconstruction: all-camera 3D poses per parabola
+                         (stereo / tag-PnP / single-ray tiers, 0g smoother, quaternions)
+  refine_rig_robots.py   per-parabola floor-camera pose refinement on the robots
+  moving_camera_pose.py  per-frame pose of the body cam from the anchor tags
+  tracks2d.py            merges SAM 2 masks with human edits for the solver
+  propagate_box.py       SAM 2 forward/backward tracking from a human box
+  triangulate_robots.py  LEGACY two-tier rod-pair triangulation (superseded by
+                         multiview_tracks.py; its tracks/vej02_tracks/ output is
+                         kept because the drift/drag/contact scripts read it)
   world_tracks.py        world-frame tracks from tag PnP
   relative_tracks.py     relative 3D tracks (pre-flight sessions)
   error_model.py         measured tracking-error model
 
+webapp/                  local web app: six synced cameras, 3D view, box
+                         annotation + SAM 2 propagation, recompute, CSV export
 rigs/                    camera layouts; vej02_* = the flown rig (layout, solved
-                         lens+poses, parabola windows)
+                         lens+poses, parabola windows); p<NN>_rig_solution*.json =
+                         per-parabola camera poses; vej02_robot_geometry.json =
+                         flight robot tag sizes
 calib/                   lens calibration results
-tracks/                  track data; vej02_tracks/ = flight whole-robot tracks
-output/                  per-clip detections and masks; vej02_para/ (tag-only),
-                         vej02_dense/ (coast mode) = flight windows
-experiments/vej02_*.py   the VEJ02 flight processing runbook, in run order:
+tracks/                  track data; vej02_tracks/ = legacy flight tracks (science inputs)
+output/                  per-clip detections and masks; p<NN>_multicam/ = the
+                         per-parabola product (poses3d.csv is the deliverable);
+                         vej02_para/ (tag-only), vej02_dense/ (coast) = legacy windows
+experiments/run_parabola.py  one parabola, videos in -> poses3d.csv out (all stages)
+experiments/p01_*.py     the stages it runs (work for any parabola number)
+experiments/vej02_*.py   the VEJ02 flight processing runbook of the legacy pipeline:
                          transcribe, flight_sync, detect_anchors, detect_robots,
                          segment_robots/segment_dense, tag_vs_mask, drift
 robots_zerog.json        flight fleet tag map (robots.json = lab robots)
@@ -139,6 +154,29 @@ across and 111 mm tall (all straight across, calipers).
 
 Each step lists the command and where its output goes. Run from the
 repository root with the `tumblenauts` environment active.
+
+### Flight reconstruction, one parabola, all six cameras (current pipeline)
+
+```bash
+caffeinate -i python experiments/run_parabola.py --parabola 1 > logs/p01_pipeline.log 2>&1 &
+tail -f logs/p01_pipeline.log                      # segmentation is the long stage (~1.5 h)
+python webapp/server.py --parabola 1               # http://127.0.0.1:8765
+```
+
+Stages, each skipped when its output exists: in-window anchor tags → per-
+parabola camera poses (`rigs/p01_rig_solution.json`) → 25 Hz tag detection
+on all six cameras → proxy frames → body-cam per-frame pose → SAM 2 masks →
+2D tracks (+ human edits) → multi-view solve → floor-camera refinement on the
+robots → re-solve → validation. Output in `output/p01_multicam/`:
+`poses3d.csv` (per robot per 0.04 s: position, velocity, tier, 95 % error
+bound, cameras used, attitude axis and quaternion, raw fix), `trajectories.json`,
+`report.json`, `validation.json`. The web app shows the six cameras in sync
+with the boxes and the 3D trajectories, lets a human add / relabel / delete
+boxes and propagate one with SAM 2, and recomputes the 3D from the browser.
+The audit and design live in `docs/multicam_p01_plan.md`.
+
+The numbered steps below are the building blocks (and the legacy
+rod-pair pipeline whose `tracks/vej02_tracks/` the science scripts use).
 
 ### 1. Detect tags
 
@@ -302,6 +340,8 @@ accuracy against the offline detections), a per-frame log, and with
 
 | Quantity | Value | Source |
 |---|---|---|
+| p01 six-camera product: 0g coverage per robot (legacy rod-pair tracks) | Barbie 83 % (9), Wakanda 77 % (0), Dora 74 % (0), Pembroke 69 % (16) | `output/p01_multicam/report.json` |
+| p01 floor-camera stereo vs rod-pair truth (median / p95); tag PnP; single ray | 4.2 / 9.6 cm; 9.6 / 27 cm; 17 / 51 cm | `output/p01_multicam/validation.json` |
 | Robot-robot distance error, trusted cameras (median / p95 / p99) | 0.9 cm / 13.6 cm / 31 cm | `tracks/error_model.json` |
 | Same, low-trust cameras (median / p95) | 11.5 cm / 45 cm | `tracks/error_model.json` |
 | Robot seen by any camera | 81 to 88% of the time | `motion/blind_spots_2026-09-29.json` |
