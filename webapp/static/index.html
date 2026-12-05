@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumblenauts multicam</title>
+<style>
+  :root { --bg:#f6f7f9; --ink:#16202b; --muted:#5a6878; --line:#d7dce3; --panel:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; gap:14px; align-items:center; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 8px 0 0; }
+  header .hint { color:var(--muted); }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 400px; gap:10px; padding:10px; }
+  #cams { display:grid; grid-template-columns: repeat(var(--cols, 2), minmax(0,1fr)); gap:8px; align-content:start; }
+  .pane { align-self:start; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .pane.big { grid-column: 1 / -1; }
+  .pane .title { padding:4px 8px; font-weight:600; display:flex; justify-content:space-between; color:var(--muted); cursor:zoom-in; user-select:none; }
+  .pane.big .title { cursor:zoom-out; }
+  .pane canvas { width:100%; display:block; cursor:crosshair; background:#222; }
+  #side { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  #view3d { background:var(--panel); border:1px solid var(--line); border-radius:6px; height:360px; position:relative; }
+  #view3d canvas { width:100% !important; height:100% !important; display:block; }
+  #view3d .caption { position:absolute; left:8px; bottom:6px; color:var(--muted); font-size:11px; pointer-events:none; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  .box h3, .box summary { margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+  .box summary { cursor:pointer; }
+  .guide ol { margin:4px 0 6px 18px; padding:0; }
+  .guide li { margin:3px 0; }
+  .guide .styles { display:grid; grid-template-columns:auto 1fr; gap:3px 8px; margin:6px 0; align-items:center; }
+  .sw { width:34px; height:14px; border:2.5px solid #2b8cff; border-radius:2px; display:inline-block; }
+  .sw.dash { border-style:dashed; } .sw.dot { border-style:dotted; }
+  .sw.tag { width:12px; height:12px; border-radius:50%; background:#2b8cff; border:2px solid #000; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px; }
+  #timeline { padding:6px 14px 8px; background:var(--panel); border-top:1px solid var(--line); position:sticky; bottom:0; }
+  #covhead { display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px; }
+  #covhead b { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  #scrub { width:100%; margin:4px 0 0; }
+  #coverage { width:100%; height:120px; display:block; }
+  button, select, input[type=number] { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; }
+  button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button.primary { border-color:#2b8cff; color:#2b8cff; font-weight:600; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; margin-right:10px; white-space:nowrap; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.25); }
+  #log { font:11px/1.3 ui-monospace, Menlo, monospace; white-space:pre-wrap; max-height:110px; overflow:auto; color:var(--muted); margin-top:6px; }
+  #review { max-height:140px; overflow:auto; font-size:12px; }
+  #review div { padding:2px 0; cursor:pointer; }
+  #review div:hover { text-decoration:underline; }
+  kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:11px; background:#f3f4f6; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Tumblenauts multicam</h1>
+  <button id="play">Play</button>
+  <label>speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select></label>
+  <span id="tlabel" style="font-variant-numeric:tabular-nums"></span>
+  <label>columns <select id="cols"><option>1</option><option selected>2</option><option>3</option></select></label>
+  <span class="hint">double-click a camera name to enlarge it</span>
+  <span style="margin-left:auto" class="legend" id="robots"></span>
+</header>
+<main>
+  <div id="cams"></div>
+  <div id="side">
+    <div id="view3d"><div class="caption">drag to orbit · wheel to zoom · halo = 95 % error bound · red frustum = body cam</div></div>
+    <div class="box">
+      <h3>Annotate</h3>
+      <div class="row" style="margin-top:0">
+        <button data-mode="view" class="mode active">View</button>
+        <button data-mode="add" class="mode">Add box</button>
+        <button data-mode="relabel" class="mode">Relabel</button>
+        <button data-mode="delete" class="mode">Delete</button>
+      </div>
+      <div class="row">
+        <label>robot <select id="robotSel"></select></label>
+        <label>apply ±<input id="span" type="number" value="0" min="0" step="0.5" style="width:56px"> s around this frame</label>
+      </div>
+      <div class="row">
+        <button id="propagate" disabled>Propagate last box</button>
+        <label>fwd <input id="fwd" type="number" value="8" min="0" step="1" style="width:50px"> s</label>
+        <label>back <input id="back" type="number" value="4" min="0" step="1" style="width:50px"> s</label>
+        <span id="propstate" style="color:var(--muted)"></span>
+      </div>
+      <div class="row">
+        <button id="recompute" class="primary">Recompute 3D</button>
+        <a href="/api/export/poses3d.csv">Download poses3d.csv</a>
+        <span id="jobstate" style="color:var(--muted)"></span>
+      </div>
+      <div id="log"></div>
+    </div>
+    <details class="box guide" open>
+      <summary>How to annotate</summary>
+      <ol>
+        <li><b>Find a problem.</b> Click a line in “Needs review” below (a robot was seen on camera but has no 3D point), or play and watch the boxes.</li>
+        <li><b>Pick the robot</b> in the dropdown above.</li>
+        <li><b>Add box</b> mode: drag a rectangle around the robot on any camera. “apply ±” copies it to the neighbouring seconds too.</li>
+        <li><b>Propagate last box</b>: SAM 2 follows the box you just drew forward/back for the seconds set (~1.5 s per frame; progress shows next to the button).</li>
+        <li><b>Relabel</b> mode: with the correct robot selected, click inside a mis-named box. <b>Delete</b> mode: click inside a box that is not a robot (hand, net knot).</li>
+        <li><b>Recompute 3D</b> (about a minute) folds the edits into the trajectories; then <b>Download poses3d.csv</b>.</li>
+      </ol>
+      <div class="styles">
+        <i class="sw"></i><span>solid box: SAM 2 mask started from a tag read (reliable)</span>
+        <i class="sw dash"></i><span>dashed box: coasting — no tag read for a while, may drift</span>
+        <i class="sw dot"></i><span>dotted box: human-drawn or propagated from a human box</span>
+        <i class="sw tag"></i><span>dot: AprilTag detection (tag centre)</span>
+      </div>
+      <div style="color:var(--muted)">Keys: <kbd>←</kbd> <kbd>→</kbd> step one frame (0.04 s), <kbd>space</kbd> play/pause. Edits are appended to <code>annotations.jsonl</code>; remove a line there to undo.</div>
+    </details>
+    <div class="box">
+      <h3>Needs review (seen on camera, no 3D point)</h3>
+      <div id="review"></div>
+    </div>
+  </div>
+</main>
+<div id="timeline">
+  <div id="covhead">
+    <b>3D coverage per robot</b>
+    <span class="hint" style="color:var(--muted)">one bar per robot across the window; colour = how the 3D point was made; shaded band = 0g; red line = current time</span>
+    <span class="legend" id="tiers"></span>
+  </div>
+  <canvas id="coverage"></canvas>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const TIER_STYLE = { stereo_rod:[1,'#16202b','both rod cameras (~3 cm)'], stereo_mixed:[0.85,'#2a5db0','rod + floor camera (~6 cm)'],
+                     stereo_polka:[0.75,'#7a4fb5','floor cameras only (~4-10 cm)'], pnp:[0.7,'#b07a2a','tag pose from one camera (~10 cm)'],
+                     single_ray:[0.5,'#888','one camera ray only (up to 0.5 m)'], interp:[0.35,'#bbb','no camera, gap <= 1 s bridged'] };
+const CAM_ORDER = ['blue_rod','pink_rod','body_cam','blue_polka','pink_polka','black_polka'];
+const S = { t:0, playing:false, mode:'view', meta:null, tracks:{}, poses:[], byRobot:{}, bodycam:[],
+            frames:{}, imgCache:new Map(), drag:null, lastTick:0 };
+
+const $ = s => document.querySelector(s);
+const api = (p, o) => fetch(p, o).then(r => r.json());
+
+async function load() {
+  S.meta = await api('/api/meta');
+  const m = S.meta;
+  $('#title').textContent = `p${String(m.parabola).padStart(2,'0')} · ${m.half} · 0g ${m.ref_start_s}–${m.ref_end_s} s`;
+  S.t0 = m.ref_start_s - m.pad_s; S.t1 = m.ref_end_s + m.pad_s; S.t = m.ref_start_s;
+  $('#robots').innerHTML = m.robots.map(r => `<span><i class="dot" style="background:${m.colors[r]}"></i>${r.split(' ')[0]}</span>`).join('');
+  $('#robotSel').innerHTML = m.robots.map(r => `<option>${r}</option>`).join('');
+  $('#tiers').innerHTML = Object.entries(TIER_STYLE).map(([k,[a,c,d]]) => `<span title="${d}"><i class="dot" style="background:${c};opacity:${Math.max(a,0.5)}"></i>${k.replace('_',' ')} <small style="color:var(--muted)">${d}</small></span>`).join('');
+  for (const cam of CAM_ORDER) {
+    const pane = document.createElement('div'); pane.className = 'pane';
+    const has = !!m.cameras[cam];
+    pane.innerHTML = `<div class="title" title="double-click to enlarge"><span>${cam}</span><span class="info">${has ? '' : 'no proxy frames'}</span></div><canvas width="960" height="540"></canvas>`;
+    $('#cams').appendChild(pane);
+    pane.querySelector('.title').addEventListener('dblclick', () => pane.classList.toggle('big'));
+    const cv = pane.querySelector('canvas');
+    cv.dataset.cam = cam;
+    cv.addEventListener('mousedown', e => onDown(e, cam));
+    cv.addEventListener('mousemove', e => onMove(e, cam));
+    cv.addEventListener('mouseup', e => onUp(e, cam));
+    S.frames[cam] = { pane, cv, ctx: cv.getContext('2d') };
+    api(`/api/tracks2d/${cam}`).then(d => { S.tracks[cam] = d; indexTracks(cam); if (S.poses.length) buildReview(); render(); loadProp(cam); });
+  }
+  $('#cols').onchange = e => $('#cams').style.setProperty('--cols', e.target.value);
+  await loadPoses();
+  api('/api/bodycam_pose').then(d => { S.bodycam = d.rows; });
+  init3d();
+  render();
+  setInterval(pollJobs, 3000);
+  new ResizeObserver(() => { drawCoverage(); drawCursor(); }).observe($('#coverage'));
+}
+
+function indexTracks(cam) {
+  const d = S.tracks[cam];
+  d.byTick = new Map();
+  const put = (map, t, v) => { const k = Math.round(t * 25); if (!map.has(k)) map.set(k, []); map.get(k).push(v); };
+  for (const r of d.rows) put(d.byTick, r.t_ref, r);
+  d.tagsByTick = new Map();
+  for (const r of d.tags) put(d.tagsByTick, r.t_ref, r);
+  d.annByFrame = new Map();
+  for (const a of d.annotations) { if (!d.annByFrame.has(a.frame)) d.annByFrame.set(a.frame, []); d.annByFrame.get(a.frame).push(a); }
+}
+
+async function loadPoses() {
+  const d = await api('/api/poses3d');
+  S.poses = d.rows; S.report = d.report;
+  S.byRobot = {};
+  for (const r of d.rows) (S.byRobot[r.robot] ||= []).push(r);
+  for (const k in S.byRobot) S.byRobot[k].sort((a,b) => a.t - b.t);
+  drawCoverage(); buildReview(); render();
+}
+
+// ---------- frames
+function camFrameIndex(cam, t) {
+  const c = S.meta.cameras[cam]; if (!c) return null;
+  const tcam = t - c.offset_to_ref_s;
+  const k = Math.round((tcam - c.t_cam_start_s) * c.proxy_fps) + 1;
+  return (k < 1 || k > c.n_frames) ? null : k;
+}
+function srcFrame(cam, t) { const c = S.meta.cameras[cam]; return Math.round((t - (c ? c.offset_to_ref_s : S.meta.offsets[cam])) * 50); }
+function getImage(cam, k) {
+  const key = `${cam}/${String(k).padStart(5,'0')}.jpg`;
+  if (S.imgCache.has(key)) return S.imgCache.get(key);
+  const im = new Image(); im.src = `/frames/${key}`; im.onload = () => render();
+  S.imgCache.set(key, im);
+  if (S.imgCache.size > 600) S.imgCache.delete(S.imgCache.keys().next().value);
+  return im;
+}
+
+// ---------- 2D render
+function strokeBox(ctx, x, y, w, h, col, dash) {
+  ctx.setLineDash(dash);
+  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeRect(x, y, w, h);
+  ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.strokeRect(x, y, w, h);
+  ctx.setLineDash([]);
+}
+function labelBox(ctx, txt, x, y, col) {
+  ctx.font = 'bold 15px sans-serif';
+  const w = ctx.measureText(txt).width + 10, yy = Math.max(y - 21, 0);
+  ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillRect(x - 1, yy, w, 20);
+  ctx.fillStyle = col; ctx.fillText(txt, x + 4, yy + 15);
+}
+function render() {
+  if (!S.meta) return;
+  $('#tlabel').textContent = `t_ref ${S.t.toFixed(2)} s  (${(S.t - S.meta.ref_start_s).toFixed(2)} s into 0g)`;
+  $('#scrub').value = Math.round((S.t - S.t0) / (S.t1 - S.t0) * 1000);
+  const sc = 960 / 3840;
+  for (const cam of CAM_ORDER) {
+    const { ctx, cv, pane } = S.frames[cam];
+    ctx.fillStyle = '#222'; ctx.fillRect(0, 0, 960, 540);
+    const k = camFrameIndex(cam, S.t);
+    if (k) { const im = getImage(cam, k); if (im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, 960, 540);
+             for (const kk of [k+1, k+2, k-1]) if (kk >= 1) getImage(cam, kk); }
+    const d = S.tracks[cam]; if (!d) continue;
+    const tick = Math.round(S.t * 25);
+    const rows = d.byTick.get(tick) || d.byTick.get(tick - 1) || d.byTick.get(tick + 1) || [];
+    const fr = srcFrame(cam, S.t);
+    const anns = d.annByFrame.get(fr) || [];
+    const hidden = new Set(anns.filter(a => a.action === 'delete' || a.action === 'not_robot').map(a => a.robot));
+    const relabel = Object.fromEntries(anns.filter(a => a.action === 'relabel').map(a => [a.from_robot, a.robot]));
+    for (const r of rows) {
+      if (hidden.has(r.robot)) continue;
+      const name = relabel[r.robot] || r.robot;
+      const col = S.meta.colors[name] || '#fff';
+      const dash = r.source === 'coast' ? [10, 6] : (r.source === 'human' || r.source === 'prop') ? [3, 4] : [];
+      strokeBox(ctx, r.box[0]*sc, r.box[1]*sc, (r.box[2]-r.box[0])*sc, (r.box[3]-r.box[1])*sc, col, dash);
+      const mark = { coast:' (coast)', prop:' (prop)', human:' (human)' }[r.source] || '';
+      labelBox(ctx, name.split(' ')[0] + mark, r.box[0]*sc, r.box[1]*sc, col);
+    }
+    for (const a of anns.filter(a => a.action === 'add')) {
+      const col = S.meta.colors[a.robot] || '#fff';
+      strokeBox(ctx, a.box[0]*sc, a.box[1]*sc, (a.box[2]-a.box[0])*sc, (a.box[3]-a.box[1])*sc, col, [3, 4]);
+      labelBox(ctx, a.robot.split(' ')[0] + ' (human)', a.box[0]*sc, a.box[1]*sc, col);
+    }
+    for (const tg of (d.tagsByTick.get(tick) || [])) {
+      ctx.beginPath(); ctx.arc(tg.c[0]*sc, tg.c[1]*sc, 6, 0, 6.28);
+      ctx.fillStyle = S.meta.colors[tg.robot] || '#fff'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#000'; ctx.stroke();
+    }
+    if (S.drag && S.drag.cam === cam) {
+      strokeBox(ctx, S.drag.x0, S.drag.y0, S.drag.x1 - S.drag.x0, S.drag.y1 - S.drag.y0, '#fff', [6, 4]);
+    }
+    pane.querySelector('.info').textContent = k ? `frame ${fr}` : 'outside window';
+  }
+  drawCursor();
+  render3d();
+}
+
+// ---------- annotation input
+function canvasXY(e, cam) {
+  const cv = S.frames[cam].cv, r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 960, (e.clientY - r.top) / r.height * 540];
+}
+function boxAt(cam, x, y) {
+  const d = S.tracks[cam]; if (!d) return null;
+  const tick = Math.round(S.t * 25), sc = 960 / 3840;
+  const rows = d.byTick.get(tick) || d.byTick.get(tick - 1) || d.byTick.get(tick + 1) || [];
+  return rows.find(r => x >= r.box[0]*sc && x <= r.box[2]*sc && y >= r.box[1]*sc && y <= r.box[3]*sc) || null;
+}
+async function post(a) {
+  a.t_ref = +S.t.toFixed(3); a.span_s = +$('#span').value || 0;
+  const res = await api('/api/annotations', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(a) });
+  S.tracks[a.cam].annotations.push(res); indexTracks(a.cam); render();
+  log(`annotated ${a.action} ${a.robot || ''} on ${a.cam} frame ${a.frame}`);
+}
+function onDown(e, cam) {
+  if (!S.meta.cameras[cam]) return;
+  const [x, y] = canvasXY(e, cam);
+  if (S.mode === 'add') { S.drag = { cam, x0:x, y0:y, x1:x, y1:y }; }
+  else if (S.mode === 'relabel' || S.mode === 'delete') {
+    const r = boxAt(cam, x, y); if (!r) { log('no box under the cursor at this frame'); return; }
+    const robot = $('#robotSel').value, fr = srcFrame(cam, S.t);
+    if (S.mode === 'delete') post({ cam, frame: r.frame, action:'delete', robot: r.robot });
+    else if (robot !== r.robot) post({ cam, frame: r.frame, action:'relabel', from_robot: r.robot, robot });
+    else log(`box is already ${robot}`);
+  }
+}
+function onMove(e, cam) { if (S.drag && S.drag.cam === cam) { [S.drag.x1, S.drag.y1] = canvasXY(e, cam); render(); } }
+function onUp(e, cam) {
+  if (!S.drag || S.drag.cam !== cam) return;
+  const d = S.drag; S.drag = null;
+  const sc = 3840 / 960;
+  const box = [Math.min(d.x0,d.x1)*sc, Math.min(d.y0,d.y1)*sc, Math.max(d.x0,d.x1)*sc, Math.max(d.y0,d.y1)*sc].map(v => Math.round(v));
+  if (box[2]-box[0] < 12 || box[3]-box[1] < 12) { render(); return; }
+  const a = { cam, frame: srcFrame(cam, S.t), action:'add', robot: $('#robotSel').value, box };
+  S.lastBox = a; $('#propagate').disabled = false;
+  post(a);
+}
+$('#propagate').onclick = async () => {
+  const a = S.lastBox; if (!a) return;
+  const body = { cam: a.cam, frame: a.frame, robot: a.robot, box: a.box, forward_s: +$('#fwd').value, backward_s: +$('#back').value };
+  const j = await api('/api/jobs/propagate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  log(`propagate ${a.robot} on ${a.cam} from frame ${a.frame}: ${j.status}`);
+  S.propJobs = S.propJobs || []; S.propJobs.push(j.cmd.at(-1));
+};
+async function loadProp(cam) {
+  const d = await api(`/api/prop/${cam}`);
+  const t = S.tracks[cam]; if (!t) return;
+  t.rows = t.rows.filter(r => r.source !== 'prop' && r.source !== 'human');
+  t.rows.push(...d.rows); indexTracks(cam); render();
+}
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => {
+  S.mode = b.dataset.mode; document.querySelectorAll('.mode').forEach(x => x.classList.toggle('active', x === b));
+});
+
+// ---------- timeline
+$('#scrub').oninput = e => { S.t = S.t0 + e.target.value / 1000 * (S.t1 - S.t0); render(); };
+$('#play').onclick = togglePlay;
+function togglePlay() { S.playing = !S.playing; $('#play').textContent = S.playing ? 'Pause' : 'Play'; S.lastTick = performance.now(); if (S.playing) requestAnimationFrame(step); }
+function step(now) {
+  if (!S.playing) return;
+  S.t += (now - S.lastTick) / 1000 * +$('#speed').value; S.lastTick = now;
+  if (S.t > S.t1) S.t = S.t0;
+  render(); requestAnimationFrame(step);
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowRight') { S.t = Math.min(S.t + 0.04, S.t1); render(); }
+  if (e.key === 'ArrowLeft') { S.t = Math.max(S.t - 0.04, S.t0); render(); }
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+});
+const COV = { label: 150, axis: 36 };   // device px at 2x
+function covX(t, w) { return COV.label + (t - S.t0) / (S.t1 - S.t0) * (w - COV.label); }
+function drawCoverage() {
+  if (!S.meta) return;
+  const cv = $('#coverage'); cv.width = cv.clientWidth * 2; cv.height = cv.clientHeight * 2;
+  const base = S.covBase = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
+  const ctx = base.getContext('2d');
+  const robots = S.meta.robots, h = (cv.height - COV.axis) / robots.length, W = cv.width;
+  ctx.fillStyle = '#dce8f4'; ctx.fillRect(covX(S.meta.ref_start_s, W), 0, covX(S.meta.ref_end_s, W) - covX(S.meta.ref_start_s, W), cv.height - COV.axis);
+  robots.forEach((rob, i) => {
+    ctx.fillStyle = S.meta.colors[rob]; ctx.beginPath(); ctx.arc(14, i*h + h/2, 7, 0, 6.28); ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.stroke();
+    ctx.fillStyle = '#16202b'; ctx.font = 'bold 22px sans-serif'; ctx.fillText(rob.split(' ')[0], 28, i*h + h/2 + 8);
+    ctx.fillStyle = '#eceff3'; ctx.fillRect(COV.label, i*h + 4, W - COV.label, h - 8);
+    for (const r of (S.byRobot[rob] || [])) {
+      const [a, c] = TIER_STYLE[r.tier] || [0.3, '#999'];
+      ctx.globalAlpha = a; ctx.fillStyle = c; ctx.fillRect(covX(r.t, W), i*h + 4, Math.max((W - COV.label) * 0.04 / (S.t1 - S.t0), 2), h - 8);
+    }
+    ctx.globalAlpha = 1;
+  });
+  // axis: seconds into 0g
+  ctx.fillStyle = '#5a6878'; ctx.font = '20px sans-serif'; ctx.strokeStyle = '#b9c1cb'; ctx.lineWidth = 2;
+  for (let s = Math.ceil((S.t0 - S.meta.ref_start_s) / 5) * 5; S.meta.ref_start_s + s <= S.t1; s += 5) {
+    const x = covX(S.meta.ref_start_s + s, W);
+    ctx.beginPath(); ctx.moveTo(x, cv.height - COV.axis); ctx.lineTo(x, cv.height - COV.axis + 8); ctx.stroke();
+    ctx.fillText((s >= 0 ? '+' : '') + s + ' s', x - 16, cv.height - 8);
+  }
+  ctx.fillText('into 0g', W - 80, cv.height - 8);
+}
+function drawCursor() {
+  const cv = $('#coverage'); if (!S.covBase) return;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(S.covBase, 0, 0);
+  const x = covX(S.t, cv.width);
+  ctx.strokeStyle = '#e0202b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height - COV.axis + 10); ctx.stroke();
+}
+
+// ---------- review list: ticks where a robot is seen but has no 3D row
+function buildReview() {
+  const items = [];
+  const have = new Set(S.poses.map(r => `${r.robot}|${Math.round(r.t * 10)}`));
+  for (const rob of S.meta.robots) {
+    let runStart = null, last = null;
+    for (let t = S.meta.ref_start_s; t <= S.meta.ref_end_s; t += 0.1) {
+      const k = Math.round(t * 10);
+      const seen = CAM_ORDER.filter(c => S.tracks[c] && [k*2.5-1, k*2.5, k*2.5+1].some(tk => S.tracks[c].byTick.get(Math.round(tk))?.some(r => r.robot === rob))).length;
+      const miss = seen >= 1 && !have.has(`${rob}|${k}`);
+      if (miss && runStart === null) runStart = t;
+      if (!miss && runStart !== null) { items.push([rob, runStart, last]); runStart = null; }
+      last = t;
+    }
+    if (runStart !== null) items.push([rob, runStart, last]);
+  }
+  $('#review').innerHTML = items.length ? items.map(([rob, a, b]) => `<div data-t="${a}"><i class="dot" style="background:${S.meta.colors[rob]}"></i> ${rob.split(' ')[0]}: ${a.toFixed(1)}–${b.toFixed(1)} s (+${(a - S.meta.ref_start_s).toFixed(1)} s into 0g) — click to jump</div>`).join('') : '<div style="color:var(--muted)">nothing flagged</div>';
+  $('#review').querySelectorAll('div[data-t]').forEach(el => el.onclick = () => { S.t = +el.dataset.t; render(); });
+}
+
+// ---------- jobs
+function log(s) { const el = $('#log'); el.textContent = (s + '\n' + el.textContent).slice(0, 4000); }
+$('#recompute').onclick = async () => { const j = await api('/api/jobs/recompute', { method:'POST' }); log('recompute: ' + j.status); S.waitJob = true; };
+async function pollJobs() {
+  const j = await api('/api/jobs');
+  const props = Object.entries(j).filter(([k]) => k.startsWith('propagate_'));
+  const running = props.filter(([, v]) => v.status === 'running').length;
+  $('#propstate').textContent = props.length ? `${running} running, ${props.length - running} done` : '';
+  for (const [k, v] of props) {
+    if (v.status !== 'running' && !(S.seenProp ||= new Set()).has(k)) {
+      S.seenProp.add(k); log(`${k}: ${v.status}\n` + v.tail.split('\n').slice(-2).join('\n'));
+      const cam = v.cmd[v.cmd.indexOf('--cam') + 1]; if (cam) loadProp(cam);
+    }
+  }
+  const r = j.recompute; if (!r) return;
+  $('#jobstate').textContent = `recompute: ${r.status}`;
+  if (S.waitJob && r.status !== 'running') { S.waitJob = false; log(r.tail.split('\n').slice(-6).join('\n')); await loadPoses(); }
+}
+
+// ---------- 3D
+function init3d() {
+  const el = $('#view3d');
+  const renderer = new THREE.WebGLRenderer({ antialias:true }); renderer.setPixelRatio(devicePixelRatio);
+  renderer.setSize(el.clientWidth, el.clientHeight); el.insertBefore(renderer.domElement, el.firstChild);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf6f7f9);
+  const camera = new THREE.PerspectiveCamera(45, el.clientWidth / el.clientHeight, 0.05, 50);
+  camera.up.set(0, 0, 1); camera.position.set(3.5, -4.5, 3.2);
+  const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(1.0, -1.0, 0.8);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(2, -3, 5); scene.add(dl);
+  // arena: polka edge 2.0 m along -y, rod edge 2.15 m along +x, net to ~2.2 m; tag 0 at the origin
+  const box = new THREE.BoxGeometry(2.15, 2.0, 2.2); box.translate(1.075, -1.0, 1.1);
+  scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color:0x9aa3ad })));
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 2.0), new THREE.MeshBasicMaterial({ color:0xe8ebef, side:THREE.DoubleSide }));
+  mat.position.set(1.075, -1.0, -0.02); scene.add(mat);
+  scene.add(new THREE.AxesHelper(0.4));
+  for (const [c, e] of Object.entries(S.meta.static_cams)) scene.add(frustum(e.position, e.R, c.includes('rod') ? 0x3c6fb0 : 0x7a8a9a));
+  const robots = {};
+  for (const rob of S.meta.robots) {
+    const col = new THREE.Color(S.meta.colors[rob]);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0451*1.8, 0.0451*1.8, 0.111*1.8, 20), new THREE.MeshLambertMaterial({ color: col }));
+    body.geometry.rotateX(Math.PI / 2);
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: col, transparent:true, opacity:0.15 }));
+    const trail = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: col }));
+    const path = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: col, transparent:true, opacity:0.3 }));
+    scene.add(body, halo, trail, path);
+    robots[rob] = { body, halo, trail, path };
+  }
+  const bodycam = frustum([0,0,0], [1,0,0,0,1,0,0,0,1], 0xc8323f); bodycam.visible = false; scene.add(bodycam);
+  S.three = { renderer, scene, camera, controls, robots, bodycam };
+  (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  new ResizeObserver(() => { renderer.setSize(el.clientWidth, el.clientHeight); camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); }).observe(el);
+}
+function frustum(pos, Rflat, color) {
+  // R is world->camera (row-major); camera axes in world are the rows of R
+  const R = Array.isArray(Rflat[0]) ? Rflat : [Rflat.slice(0,3), Rflat.slice(3,6), Rflat.slice(6,9)];
+  const o = new THREE.Vector3(...pos), L = 0.35, ax = 0.5 * L * 1.5, ay = 0.5 * L * 0.84;
+  const dir = (x, y, z) => new THREE.Vector3(R[0][0]*x + R[1][0]*y + R[2][0]*z, R[0][1]*x + R[1][1]*y + R[2][1]*z, R[0][2]*x + R[1][2]*y + R[2][2]*z);
+  const c = [[-ax,-ay],[ax,-ay],[ax,ay],[-ax,ay]].map(([x,y]) => o.clone().add(dir(x, y, L)));
+  const pts = []; for (let i = 0; i < 4; i++) { pts.push(o, c[i], c[i], c[(i+1)%4]); }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const obj = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color }));
+  obj.userData = { o, dir, L, ax, ay };
+  return obj;
+}
+// consecutive points only: a robot that leaves and re-enters must not be joined by a straight line
+function segments(rows) {
+  const pts = [];
+  for (let i = 1; i < rows.length; i++)
+    if (rows[i].t - rows[i-1].t <= 0.1) pts.push(new THREE.Vector3(...rows[i-1].p), new THREE.Vector3(...rows[i].p));
+  return pts;
+}
+function nearestPose(rob, t) {
+  const a = S.byRobot[rob]; if (!a || !a.length) return null;
+  let lo = 0, hi = a.length - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (a[mid].t < t) lo = mid + 1; else hi = mid; }
+  const cands = [a[lo], a[lo - 1]].filter(Boolean);
+  const best = cands.reduce((p, q) => Math.abs(q.t - t) < Math.abs(p.t - t) ? q : p);
+  return Math.abs(best.t - t) <= 0.08 ? best : null;
+}
+function render3d() {
+  if (!S.three) return;
+  for (const rob of S.meta.robots) {
+    const R = S.three.robots[rob], p = nearestPose(rob, S.t);
+    R.body.visible = R.halo.visible = !!p;
+    if (p) {
+      R.body.position.set(...p.p); R.halo.position.set(...p.p);
+      const e = Math.max(p.e95, 0.03); R.halo.scale.set(e, e, e);
+      R.halo.material.opacity = 0.05 + 0.2 * (TIER_STYLE[p.tier]?.[0] ?? 0.3);
+      if (p.axis) { R.body.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), new THREE.Vector3(...p.axis).normalize()); }
+    }
+    const all = S.byRobot[rob] || [];
+    R.trail.geometry.setFromPoints(segments(all.filter(r => r.t <= S.t && r.t >= S.t - 3)));
+    if (R.path.userData.done !== S.poses.length) { R.path.geometry.setFromPoints(segments(all)); R.path.userData.done = S.poses.length; }
+  }
+  const bc = S.bodycam.find(r => Math.abs(r.t - S.t) <= 0.03);
+  S.three.bodycam.visible = !!bc;
+  if (bc) { const f = frustum(bc.pos, bc.R, 0xc8323f); S.three.bodycam.geometry.copy(f.geometry); }
+}
+
+load();
+</script>
+</body>
+</html>
