@@ -408,6 +408,29 @@ unvalidated (no truth exists at interpolated ticks by construction); the
 flight tag sizes (22.9 / 45.0 mm) still need caliper confirmation; a human
 look at the trajectories in the app before anything is committed.
 
+### 2026-12-05 — flight tag sizes checked against the measured lab sizes
+
+The user's caliper numbers (38.4 / 59.2 mm) are for the lab robots A/B/7.
+Tested whether they also describe the flight fleet (Z1–Z10):
+
+| Test | Result |
+|---|---|
+| PnP on the 182 mm anchors vs the p01 rig, five static cameras | range ratio 0.99–1.05 median, bearing < 1.2° — lens and stereo scale are right |
+| Robot PnP with 38.4 / 59.2 mm vs rod-stereo truth, p01, all cameras and robots | 1.65× too far (tag16h5, n = 282), 1.33× (tag25h9, n = 163); same on every camera, robot and pixel size |
+| 2026-11-10 lab floor run, same flight robots, PnP vs mattress plane | 1.7× (Midnight), the same bias on the ground |
+| Frame crops | bottom tag's black square about half the 90 mm enclosure width (~45 mm); side tags much smaller than the lab print |
+
+Conclusion: the flight robots carry smaller prints than the lab robots, so the
+fitted 22.9 / 45.0 mm stay in `rigs/vej02_robot_geometry.json`. One caliper
+reading on a flight robot (black border edge) would replace the fit.
+Side note from the crops: tag16h5 hamming-0 false positives exist (a shirt
+logo, a sign); the PnP margin gate removes them.
+
+Also today: `VEJ02_parabola_clips/` (per-camera lossless cuts of every 0g
+window, 95 clips, 19 GB) handed to Sneha; p07 pipeline started
+(`logs/p07_pipeline.log`) as the collision case — closest observed approach
+in the audit, 8.9 cm Pembroke–Wakanda at t_ref 261 s.
+
 ## 6. Decisions needed before implementation (answered 2026-12-03)
 
 1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for
