@@ -191,6 +191,9 @@ def main():
     ap.add_argument("--k10", type=float, default=-0.14)
     ap.add_argument("--k20", type=float, default=0.016)
     ap.add_argument("--out", default="rigs/vej02_rig_solution.json")
+    ap.add_argument("--half-names", nargs="*", default=None,
+                    help="labels for the detection sets in file order (default half1, half2, ...); "
+                         "a per-parabola rig from a second-half parabola needs `--half-names half2`")
     args = ap.parse_args()
 
     files = sorted(Path(args.detections).glob("*.json"))
@@ -198,6 +201,9 @@ def main():
     for f in files:
         by_cam[f.stem.split("__")[0]].append(f)
     n_halves = max(len(v) for v in by_cam.values())
+    half_names = args.half_names or [f"half{h + 1}" for h in range(n_halves)]
+    if len(half_names) != n_halves:
+        raise SystemExit(f"--half-names has {len(half_names)} labels for {n_halves} detection sets")
 
     obs_halves, cams0, tags0, cam_keys = [], {}, {}, []
     for h in range(n_halves):
@@ -254,7 +260,7 @@ def main():
                           "position_w": (-R_cw.T @ t_cw).round(4).tolist(),
                           "mean_resid_px": round(per_cam[(h, cam)], 2),
                           "tags_used": sorted(t for t in obs_halves[h][cam] if t in tags)}
-        result["halves"][f"half{h + 1}"] = {"cameras": entry}
+        result["halves"][half_names[h]] = {"cameras": entry}
 
     Path(args.out).write_text(json.dumps(result, indent=2))
     print(f"lens f={f:.1f} k1={k1:.4f} k2={k2:.4f}, reproj rms {rms0:.1f} -> {rms:.2f} px")
@@ -262,11 +268,11 @@ def main():
     for tid in tag_ids:
         print(f"   tag {tid}: centre {np.round(tags[tid][1], 3).tolist()}")
     for h in range(n_halves):
-        print(f"== half{h + 1}")
+        print(f"== {half_names[h]}")
         for (hh, cam) in cam_keys:
             if hh != h:
                 continue
-            e = result["halves"][f"half{h + 1}"]["cameras"][cam]
+            e = result["halves"][half_names[h]]["cameras"][cam]
             print(f"   {cam}: at {e['position_w']} m, mean resid {e['mean_resid_px']} px, "
                   f"tags {e['tags_used']}")
     print(f"-> {args.out}")

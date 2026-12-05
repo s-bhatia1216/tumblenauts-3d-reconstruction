@@ -83,7 +83,7 @@ def main():
         run([PY, "experiments/p01_detect_anchors.py", n], "anchors")
     if want("rig", rig.exists()):
         run([PY, "reconstruction/rig_bundle.py", "--detections", f"output/p{n:02d}_multicam/anchors_rig",
-             "--out", f"rigs/p{n:02d}_rig_solution.json"], "rig")
+             "--out", f"rigs/p{n:02d}_rig_solution.json", "--half-names", para["half"]], "rig")
     det_log = REPO / f"logs/p{n:02d}_detect_all.log"
     if want("detect", det_log.exists() and "DETECTION DONE" in det_log.read_text()):
         with open(det_log, "w") as fh:
