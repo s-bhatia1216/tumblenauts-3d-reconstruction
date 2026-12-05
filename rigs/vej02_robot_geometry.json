@@ -1,0 +1,8 @@
+{
+  "note": "Flight fleet (Z1-Z10) robot geometry for tag PnP. Tag sizes were FITTED on 2026-12-03, not measured: median ratio of rod-pair stereo range to IPPE range over all 16 parabolas (tag16h5 n=510 ratio 0.597, IQR 0.546-0.656; tag25h9 n=1213 ratio 0.760, IQR 0.721-0.801) times the lab sizes (38.4 / 59.2 mm). CONFIRM WITH CALIPERS. Enclosure dimensions are the lab values pending measurement.",
+  "tag16h5_size_m": 0.0229,
+  "tag25h9_size_m": 0.0450,
+  "enclosure_diameter_m": 0.0902,
+  "enclosure_height_m": 0.111,
+  "pnp_range_scatter_iqr_frac": 0.09
+}
