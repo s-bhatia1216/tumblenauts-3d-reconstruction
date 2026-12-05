@@ -474,6 +474,53 @@ backup cannot stop a 0.57 m/s approach that is already under way; this is
 the real-data case for the evade filter (commanded tumble + burn), which
 is the next safety experiment to run on these tracks.
 
+### 2026-12-05 (night) — Filter E (commanded evade) on the real p07 contact
+
+`safety/replay_evade.py --parabola 7` (→ `safety/out_flight_replay/evade_p07.json`).
+Two parts. (1) In the loop on the six-camera fixes: Filter E commands
+Wakanda to evade at t_ref 259.2 s, 3.1 s before the recorded 1.7 cm minimum
+at 262.32 s; the pair's coast barrier had been negative since the window
+began (8.5 s before). (2) Counterfactual by superposition: the evader follows
+its recorded track plus the displacement its burn would add (coast 1.0 s
+while slewing, burn at the robot's measured thrust — Wakanda 8.83 mN,
+Pembroke 9.81 mN, 160 g — within a 30° cone, then coast); the others follow
+their recorded tracks; swept command lead and burn length; a cell is "clear"
+when 95 % of cone headings keep the pair outside d_min = 11.0 cm.
+
+Why superposition: Wakanda's recorded speed rises 0.22 → 0.66 m/s in 1.2 s
+while dropping 0.6 m (residual g during the pushover), then it bounces off
+the mattress beside the net-pinned Pembroke and leaves upward at 0.64 m/s.
+That is 5–7× the thrust acceleration (0.055 m/s²), so a ballistic rollout
+from the state at the command time is meaningless; the recorded track is
+the only honest "everything else".
+
+Lead time at which the evade clears the contact (burn length in s):
+
+| evader | 0.5 | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|---|
+| Wakanda (moving, 0.2–0.6 m/s) | never (≤ 8 s) | never | 8 s | 8 s | 8 s |
+| Pembroke (net-pinned, < 0.05 m/s) | 8 s | 5 s | 4 s | 4 s | 4 s |
+
+(8 s lead = 254.3 s, during the pull-up before 0g began.) With the lead the
+filter actually gave (3.1 s), Pembroke with a 2 s burn reaches 0.13 m on the
+exact heading and 83 % of cone headings clear; Wakanda cannot clear at any
+burn length.
+
+What this says for the safety branch: (a) the default 0.5 s burn is too
+short — at 9 mN a 0.5 s burn is 0.03 m/s of delta-v; 2 s burns are needed
+for the evade to mean anything; (b) the recovery step picks the endangered
+robot with the worst own margin, which here is the fast-moving one that
+cannot be helped; it should pick the robot whose maneuver gains the most
+separation (the pinned, slow one), i.e. evaluate the counterfactual gain,
+not the margin; (c) lead time is the binding constraint: the pair was
+endangered from the start of the window but the first command came only
+when Wakanda's fix became trusted-tier, so the filter must be allowed to
+command evades on low-trust fixes. Caveats: superposition ignores how a
+displaced Wakanda would bounce differently; the Pembroke track after the
+impact includes the hit (small, it was pinned); heading error uniform in
+the cone; evade parameters (1.0 s slew, 30°) are still the uncalibrated
+assumptions from firmware week.
+
 ## 6. Decisions needed before implementation (answered 2026-12-03)
 
 1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for
