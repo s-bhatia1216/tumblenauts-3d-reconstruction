@@ -1,6 +1,6 @@
 {
-  "note": "Flight fleet (Z1-Z10) robot geometry for tag PnP. 2026-12-07: tag25h9 = 42.8 mm from the user's calipers on the flight robots (the IPPE-vs-stereo check over p00-p04 and p07, n=2032, 4 robots, implies 44.7 mm [43.0-45.9], consistent). tag16h5 = 25.0 mm from the same check (n=3236, 12 tag ids on 4 robots, 23.3-25.3 mm per robot, median 25.1); the user's 35.8 mm side-tag caliper reading does not match any robot or tag id in the flight footage (every one implies 21-30 mm), so it is not used pending a re-measure black-border-edge to black-border-edge on a named robot. History: fitted 22.9/45.0 on 2026-12-03 (median rod-stereo/IPPE ratio x lab sizes 38.4/59.2, which are the LAB robots A/B/7); lab sizes verified wrong for the flight fleet 2026-12-05 (anchor PnP matches the rig 1-5 %, robot PnP 1.65x/1.33x too far). Enclosure dimensions are the lab values pending measurement.",
-  "tag16h5_size_m": 0.025,
+  "note": "Flight fleet (Z1-Z10) robot geometry for tag PnP. Both tag sizes are the user's calipers on the flight robots, 2026-12-07, black border edge to black border edge: tag16h5 25.8 mm, tag25h9 42.8 mm. Independent check (experiments/tag_size_check.py): IPPE range vs six-camera stereo range over p00-p04 + p07 implies tag16h5 25.1 mm [22.4-26.3] (n=3236, 12 tag ids, 4 robots) and tag25h9 44.7 mm [43.0-45.9] (n=2032); the anchors (182 mm) pin lens and stereo scale to 1-5 %. History: fitted 22.9/45.0 on 2026-12-03 from rod-stereo/IPPE ratios x the LAB robot sizes 38.4/59.2 (lab robots A/B/7 carry larger prints). Enclosure dimensions are the lab values pending measurement.",
+  "tag16h5_size_m": 0.0258,
   "tag25h9_size_m": 0.0428,
   "enclosure_diameter_m": 0.0902,
   "enclosure_height_m": 0.111,

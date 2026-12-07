@@ -13,7 +13,7 @@
  "robots": {
   "Barbie (Z6)": {
    "tiers": {
-    "gated_fixes": 37,
+    "gated_fixes": 36,
     "pnp": 376,
     "interp": 42,
     "single_ray": 16,
@@ -97,7 +97,7 @@
  },
  "pnp_vs_stereo_rod_m": {
   "n": 256,
-  "median": 0.1449,
-  "p95": 0.2993
+  "median": 0.1749,
+  "p95": 0.3031
  }
 }

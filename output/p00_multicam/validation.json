@@ -7,115 +7,115 @@
  "tier_error_vs_rod_truth_m": {
   "stereo_polka": {
    "n": 69,
-   "median": 0.1608,
-   "p95": 0.4115,
+   "median": 0.1695,
+   "p95": 0.4148,
    "frac_within_own_e95": 1.0
   },
   "pnp": {
    "n": 18,
-   "median": 0.1604,
-   "p95": 0.2378,
+   "median": 0.1935,
+   "p95": 0.2734,
    "frac_within_own_e95": 1.0
   },
   "single_ray": {
    "n": 12,
-   "median": 0.1441,
-   "p95": 0.2806,
+   "median": 0.1406,
+   "p95": 0.3162,
    "frac_within_own_e95": 1.0
   },
   "interp": {
    "n": 10,
-   "median": 0.3372,
-   "p95": 0.3674,
+   "median": 0.3397,
+   "p95": 0.3703,
    "frac_within_own_e95": 0.0
   }
  },
  "leave_one_camera_out_perp_m": {
   "blue_rod": {
    "n": 225,
-   "median": 0.0657,
-   "p95": 1.0339,
+   "median": 0.068,
+   "p95": 1.0523,
    "by_tier": {
     "pnp": {
      "n": 41,
-     "median": 0.56
+     "median": 0.5591
     },
     "stereo_mixed": {
      "n": 132,
-     "median": 0.0584
+     "median": 0.0572
     },
     "single_ray": {
      "n": 47,
-     "median": 0.1117
+     "median": 0.1125
     },
     "interp": {
      "n": 5,
-     "median": 0.0605
+     "median": 0.0752
     }
    }
   },
   "pink_rod": {
    "n": 313,
-   "median": 0.1172,
-   "p95": 0.4489,
+   "median": 0.12,
+   "p95": 0.4724,
    "by_tier": {
     "pnp": {
      "n": 87,
-     "median": 0.3338
+     "median": 0.3466
     },
     "interp": {
      "n": 43,
-     "median": 0.2526
+     "median": 0.2537
     },
     "single_ray": {
      "n": 40,
-     "median": 0.0766
+     "median": 0.0767
     },
     "stereo_mixed": {
      "n": 141,
-     "median": 0.0789
+     "median": 0.08
     },
     "stereo_polka": {
      "n": 2,
-     "median": 0.0145
+     "median": 0.0139
     }
    }
   },
   "blue_polka": {
    "n": 225,
-   "median": 0.1001,
-   "p95": 0.396,
+   "median": 0.1124,
+   "p95": 0.3864,
    "by_tier": {
     "pnp": {
      "n": 184,
-     "median": 0.0994
+     "median": 0.1114
     },
     "single_ray": {
      "n": 4,
-     "median": 0.1659
+     "median": 0.1569
     },
     "stereo_mixed": {
      "n": 5,
-     "median": 0.145
+     "median": 0.1458
     },
     "stereo_rod": {
      "n": 8,
-     "median": 0.1147
+     "median": 0.1148
     },
     "interp": {
      "n": 24,
-     "median": 0.3915
+     "median": 0.3818
     }
    }
   },
   "pink_polka": {
    "n": 614,
-   "median": 0.1809,
-   "p95": 0.2748,
+   "median": 0.1805,
+   "p95": 0.2882,
    "by_tier": {
     "pnp": {
      "n": 424,
-     "median": 0.1812
+     "median": 0.181
     },
     "stereo_rod": {
      "n": 98,
@@ -123,22 +123,22 @@
     },
     "stereo_mixed": {
      "n": 35,
-     "median": 0.1351
+     "median": 0.1349
     },
     "single_ray": {
      "n": 56,
-     "median": 0.2297
+     "median": 0.2362
     },
     "stereo_polka": {
      "n": 1,
-     "median": 0.176
+     "median": 0.1772
     }
    }
   },
   "black_polka": {
    "n": 526,
-   "median": 0.2407,
-   "p95": 1.2696,
+   "median": 0.2605,
+   "p95": 1.2659,
    "by_tier": {
     "single_ray": {
      "n": 132,
@@ -146,11 +146,11 @@
     },
     "pnp": {
      "n": 262,
-     "median": 0.2409
+     "median": 0.2607
     },
     "interp": {
      "n": 58,
-     "median": 0.1545
+     "median": 0.1445
     },
     "stereo_rod": {
      "n": 62,
@@ -158,30 +158,30 @@
     },
     "stereo_mixed": {
      "n": 11,
-     "median": 0.0658
+     "median": 0.0659
     },
     "stereo_polka": {
      "n": 1,
-     "median": 0.2394
+     "median": 0.259
     }
    }
   },
   "body_cam": {
    "n": 73,
-   "median": 0.1927,
-   "p95": 0.469,
+   "median": 0.221,
+   "p95": 0.4486,
    "by_tier": {
     "pnp": {
      "n": 52,
-     "median": 0.284
+     "median": 0.2736
     },
     "single_ray": {
      "n": 20,
-     "median": 0.1454
+     "median": 0.1219
     },
     "stereo_polka": {
      "n": 1,
-     "median": 0.0761
+     "median": 0.0765
     }
    }
   }
@@ -190,7 +190,7 @@
   "Barbie (Z6)": {
    "coverage_0g_pct": 99.8,
    "tiers": {
-    "gated_fixes": 37,
+    "gated_fixes": 36,
     "pnp": 376,
     "interp": 42,
     "single_ray": 16,

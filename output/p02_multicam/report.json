@@ -42,7 +42,7 @@
   },
   "Pembroke (Z3)": {
    "tiers": {
-    "gated_fixes": 43,
+    "gated_fixes": 44,
     "single_ray": 188,
     "stereo_polka": 141,
     "stereo_mixed": 188,
@@ -64,7 +64,7 @@
     "interp": 31,
     "stereo_mixed": 101,
     "stereo_rod": 121,
-    "gated_measurements": 4
+    "gated_measurements": 22
    },
    "n_segments": 3,
    "coverage_0g_pct": 77.8,
@@ -104,7 +104,7 @@
  },
  "pnp_vs_stereo_rod_m": {
   "n": 314,
-  "median": 0.1182,
-  "p95": 0.2747
+  "median": 0.1337,
+  "p95": 0.2917
  }
 }

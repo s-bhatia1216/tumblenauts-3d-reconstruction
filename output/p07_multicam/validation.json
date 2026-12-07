@@ -7,20 +7,20 @@
  "tier_error_vs_rod_truth_m": {
   "stereo_polka": {
    "n": 607,
-   "median": 0.0744,
-   "p95": 0.5224,
+   "median": 0.0747,
+   "p95": 0.5294,
    "frac_within_own_e95": 0.987
   },
   "pnp": {
    "n": 2,
-   "median": 0.0727,
-   "p95": 0.0729,
+   "median": 0.075,
+   "p95": 0.0752,
    "frac_within_own_e95": 1.0
   },
   "single_ray": {
    "n": 4,
-   "median": 0.5969,
-   "p95": 0.6084,
+   "median": 0.6107,
+   "p95": 0.6232,
    "frac_within_own_e95": 0.0
   }
  },
@@ -28,7 +28,7 @@
   "blue_rod": {
    "n": 837,
    "median": 0.0301,
-   "p95": 0.1649,
+   "p95": 0.1653,
    "by_tier": {
     "stereo_mixed": {
      "n": 712,
@@ -36,26 +36,26 @@
     },
     "stereo_polka": {
      "n": 82,
-     "median": 0.1054
+     "median": 0.1041
     },
     "single_ray": {
      "n": 31,
-     "median": 0.1851
+     "median": 0.1907
     },
     "pnp": {
      "n": 12,
-     "median": 0.1597
+     "median": 0.1644
     }
    }
   },
   "pink_rod": {
    "n": 869,
    "median": 0.0471,
-   "p95": 0.637,
+   "p95": 0.6371,
    "by_tier": {
     "stereo_mixed": {
      "n": 708,
-     "median": 0.0445
+     "median": 0.0444
     },
     "stereo_polka": {
      "n": 69,
@@ -63,111 +63,111 @@
     },
     "single_ray": {
      "n": 81,
-     "median": 0.6226
+     "median": 0.6228
     },
     "pnp": {
      "n": 11,
-     "median": 0.0911
+     "median": 0.0954
     }
    }
   },
   "blue_polka": {
    "n": 1327,
-   "median": 0.0865,
-   "p95": 0.8428,
+   "median": 0.087,
+   "p95": 0.8381,
    "by_tier": {
     "stereo_rod": {
      "n": 575,
-     "median": 0.0442
+     "median": 0.0441
     },
     "stereo_mixed": {
      "n": 237,
-     "median": 0.0735
+     "median": 0.0734
     },
     "single_ray": {
      "n": 261,
-     "median": 0.281
+     "median": 0.2902
     },
     "stereo_polka": {
      "n": 65,
-     "median": 0.2501
+     "median": 0.2511
     },
     "pnp": {
      "n": 162,
-     "median": 0.206
+     "median": 0.1727
     },
     "interp": {
      "n": 27,
-     "median": 0.5177
+     "median": 0.5139
     }
    }
   },
   "pink_polka": {
    "n": 1086,
-   "median": 0.0831,
-   "p95": 0.3867,
+   "median": 0.0833,
+   "p95": 0.387,
    "by_tier": {
     "stereo_rod": {
      "n": 609,
-     "median": 0.0608
+     "median": 0.0606
     },
     "stereo_mixed": {
      "n": 222,
-     "median": 0.0796
+     "median": 0.0797
     },
     "stereo_polka": {
      "n": 62,
-     "median": 0.1241
+     "median": 0.128
     },
     "single_ray": {
      "n": 81,
-     "median": 0.2349
+     "median": 0.2343
     },
     "pnp": {
      "n": 67,
-     "median": 0.2593
+     "median": 0.2482
     },
     "interp": {
      "n": 45,
-     "median": 0.4152
+     "median": 0.4158
     }
    }
   },
   "black_polka": {
    "n": 555,
-   "median": 0.1247,
-   "p95": 0.4613,
+   "median": 0.1085,
+   "p95": 0.4598,
    "by_tier": {
     "stereo_mixed": {
      "n": 115,
-     "median": 0.0902
+     "median": 0.0899
     },
     "stereo_rod": {
      "n": 104,
-     "median": 0.1086
+     "median": 0.1079
     },
     "stereo_polka": {
      "n": 58,
-     "median": 0.102
+     "median": 0.1046
     },
     "single_ray": {
      "n": 151,
-     "median": 0.143
+     "median": 0.1283
     },
     "interp": {
      "n": 23,
-     "median": 0.2592
+     "median": 0.258
     },
     "pnp": {
      "n": 104,
-     "median": 0.1348
+     "median": 0.1109
     }
    }
   },
   "body_cam": {
    "n": 175,
-   "median": 0.2519,
-   "p95": 0.344,
+   "median": 0.2517,
+   "p95": 0.3439,
    "by_tier": {
     "stereo_rod": {
      "n": 46,
@@ -179,7 +179,7 @@
     },
     "pnp": {
      "n": 82,
-     "median": 0.2869
+     "median": 0.2868
     },
     "stereo_polka": {
      "n": 12,

@@ -716,9 +716,11 @@ until a parabola's `poses3d.csv` lands, then "6-cam".
 5. Whether the body cam's operator-held footage is wanted in the published
    reconstruction (it contains crew faces).
 
-### 2026-12-07 — flight-robot calipers: belly tag confirmed, side tag still open
+### 2026-12-07 — flight-robot calipers: both tag sizes confirmed
 
-The user calipered the flight robots: side tags ~35.8 mm, belly tag ~42.8 mm.
+The user calipered the flight robots, black border edge to black border edge:
+side tags 25.8 mm, belly tag 42.8 mm (a first message said 35.8 for the side
+tag; that was a typo, corrected the same afternoon).
 Checked against the footage two ways, neither using calipers:
 
 1. `experiments/tag_size_check.py`: IPPE range with the lab print sizes over
@@ -738,21 +740,16 @@ Checked against the footage two ways, neither using calipers:
 | Wakanda (Z4) | 42.6 mm [40.9–44.7] (97) | 23.3 mm [21.2–24.2] (140) | 9: 24.3, 10: 23.8, 11: 21.7 |
 | all | 44.7 mm [43.0–45.9] (2032) | 25.1 mm [22.4–26.3] (3236) | |
 
-Brackets are the ratio's interquartile range. The belly reading (42.8 mm)
-sits inside the data's spread on every robot; the side reading (35.8 mm)
-matches no robot and no tag id (all 21–30 mm) and would put every pnp-tier
-fix 1.4× too far. `rigs/vej02_robot_geometry.json` is now **tag25h9 42.8 mm
-(calipers), tag16h5 25.0 mm (data; was the 2026-12-03 fit of 22.9 mm, now
-with 6× the observations and four robots instead of one)**. Solve → refine →
-resolve → validate re-run on p00–p04 and p07 with the new sizes
-(`logs/resolve_tagsize_v2.log`, under a minute each; coverage unchanged, the
-pnp tier moves by the size ratio); p05 onward in the batch pick the file up
-at their solve stage. Open: which robot the 35.8 mm was read on, and whether
-it was the black border or the sticker edge — a per-robot print difference
-would be handled per robot, not by a global change. Side note: the three
-largest "tag16h5" detections in p01/p07 at hamming 0 and decision margin > 30
-are the cargo net, so false positives survive the margin gate and only the
-PnP/association gates remove them.
+Brackets are the ratio's interquartile range. Both caliper readings sit inside
+the data's spread on every robot. `rigs/vej02_robot_geometry.json` is now
+**tag16h5 25.8 mm, tag25h9 42.8 mm (calipers)**, replacing the 2026-12-03 fit
+of 22.9 / 45.0 mm. Solve → refine → resolve → validate re-run on p00–p04 and
+p07 with the new sizes (`logs/resolve_tagsize_v3.log`, under a minute each;
+coverage unchanged, pnp-tier fixes move a few cm, stereo tiers under 1 cm);
+p05 onward in the batch pick the file up at their solve stage. Side note: the
+three largest "tag16h5" detections in p01/p07 at hamming 0 and decision
+margin > 30 are the cargo net, so false positives survive the margin gate
+and only the PnP/association gates remove them.
 
 Third check, no PnP at all: longest black-square edge in pixels over the
 robot's SAM silhouette short side (all four corners inside the mask, mask
@@ -761,4 +758,4 @@ already exceeds its face-on maximum, so masks sit inside the true outline),
 but the side/belly ratio on the same camera cancels that: body cam 0.33/0.52,
 pink_polka 0.30/0.64, pink_rod 0.29/0.64 at the 95th percentile, i.e. the side
 black square is 0.46–0.63 of the belly one — 20–27 mm for a 42.8 mm belly
-tag. A 35.8 mm side tag would read 0.84.
+tag, which brackets the 25.8 mm calipers.
