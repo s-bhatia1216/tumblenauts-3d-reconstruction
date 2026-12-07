@@ -21,6 +21,7 @@ filter's near-net branch, which is the conservative path.
 Usage:
     python safety/replay_flight.py                 # all parabolas, coast filter
     python safety/replay_flight.py --filter reach --parabola 6
+    python safety/replay_flight.py --filter evade --parabola 7 --source multicam
 """
 import argparse
 import csv
@@ -47,12 +48,33 @@ DT = 0.1
 MIN_PTS = 20
 
 
-def make_filter(name, b, n):
-    if name == "coast":
-        return CoastFilter(b, n, arena=BOX, radius=0.0451)
-    if name == "reach":
+FILTERS = ("coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade")
+
+
+def fleet_thrust():
+    """Measured thrust (N) by robot label, 0 for the drifters."""
+    fleet = json.loads((ROOT / "rigs/zerog_fleet.json").read_text())["robots"]
+    return {f"{r['name']} ({r['id']})": (r["measured_thrust_mN"] or 0.0) * 1e-3 for r in fleet}
+
+
+def make_filter(name, b, n, robots=None):
+    kw = dict(arena=BOX, radius=0.0451)
+    if name in ("coast", "coast_strict"):
+        return CoastFilter(b, n, best_effort=name == "coast", **kw)
+    if name in ("reach", "reach_strict"):
         from reach_filter import ReachFilter
-        return ReachFilter(b, n, arena=BOX, radius=0.0451)
+        return ReachFilter(b, n, best_effort=name == "reach", **kw)
+    if name in ("fleet", "fleet_strict"):
+        from fleet_filter import FleetFilter
+        return FleetFilter(b, n, best_effort=name == "fleet", **kw)
+    if name == "priority":
+        from priority_filter import PriorityFilter
+        return PriorityFilter(b, n, **kw)
+    if name == "evade":
+        from evade_filter import EvadeFilter
+        th = fleet_thrust()
+        thrust = [0.0 if rob in DRIFTERS else th.get(rob, 0.014) for rob in robots]
+        return EvadeFilter(b, n, thrust_n=thrust, **kw)
     raise ValueError(name)
 
 
@@ -89,7 +111,7 @@ def replay(n, para, filt_name, b, source="legacy"):
         return None
     robots = sorted(tracks)
     N = len(robots)
-    filt = make_filter(filt_name, b, N)
+    filt = make_filter(filt_name, b, N, robots)
     firing = np.array([rob not in DRIFTERS for rob in robots])
     ticks = sorted({t for pts in tracks.values() for t in pts})
     t0, t1 = ticks[0], ticks[-1]
@@ -103,6 +125,7 @@ def replay(n, para, filt_name, b, source="legacy"):
     denied = odd = steps = 0
     h_min = np.inf
     h_neg_times = []
+    evades = []
     real_min = (np.inf, None, None)
     entries_hard = defaultdict(int)
     entries_obs = defaultdict(int)
@@ -127,12 +150,15 @@ def replay(n, para, filt_name, b, source="legacy"):
             odd += 1
         else:
             denied += int((firing & ~out["thrust_allowed"]).sum())
-            if filt_name == "coast":
-                h = min((filt.pair_h(filt.balls0[i], filt.balls0[j])
-                         for i in range(N) for j in range(i + 1, N)), default=np.inf)
-            else:  # reach: coast-coast barrier between i and j
+            if filt_name.startswith("reach"):  # coast-coast barrier between i and j
                 h = min((filt.pair_h(i, j, False, False)
                          for i in range(N) for j in range(i + 1, N)), default=np.inf)
+            else:  # every ball-based filter exposes the coast balls
+                h = min((filt.pair_h(filt.balls0[i], filt.balls0[j])
+                         for i in range(N) for j in range(i + 1, N)), default=np.inf)
+            cmd = out.get("command_evade")
+            if cmd is not None:
+                evades += [(round(t, 1), robots[i]) for i in np.flatnonzero(~np.isnan(cmd[:, 0]))]
             h_min = min(h_min, h)
             if h <= 0:
                 h_neg_times.append(t)
@@ -159,13 +185,14 @@ def replay(n, para, filt_name, b, source="legacy"):
             "entries_observable": int(sum(entries_obs.values())),
             "filter_h_min_m": round(float(h_min), 3) if np.isfinite(h_min) else None,
             "h_negative_s": round(0.1 * len(h_neg_times), 1),
+            "evade_commands": evades,
             "stats": {k: int(v) for k, v in filt.stats.items()}}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--filter", default="coast", choices=["coast", "reach"])
+    ap.add_argument("--filter", default="coast", choices=list(FILTERS))
     ap.add_argument("--parabola", type=int)
     ap.add_argument("--out", default="safety/out_flight_replay")
     ap.add_argument("--source", default="legacy", choices=["legacy", "multicam"],

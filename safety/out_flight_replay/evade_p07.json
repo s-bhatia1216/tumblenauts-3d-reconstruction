@@ -9,6 +9,7 @@
  "params": {
   "reorient_s": 1.0,
   "cone_deg": 30.0,
+  "burn_s_in_loop": 2.0,
   "mass_kg": 0.16,
   "thrust_mN": {
    "Wakanda (Z4)": 8.83,
@@ -26,38 +27,163 @@
   "odd_frac": 0.439,
   "stats": {
    "steps": 255,
-   "requests": 745,
-   "denied": 745,
+   "requests": 645,
+   "denied": 645,
    "forced": 0,
    "odd_exits": 2,
    "speed_exits": 0,
    "no_safe_action": 143,
-   "recovery_burns": 2,
+   "recovery_burns": 12,
    "fallback_uncertified": 143,
-   "evades": 2
+   "evades": 12
   },
   "evade_events": [
    {
-    "t_ref_s": 258.4,
+    "t_ref_s": 253.8,
     "robot": "Dora (Z5)",
     "direction_box": [
-     -0.35,
-     -0.935,
-     0.047
+     0.265,
+     -0.907,
+     -0.327
     ]
    },
    {
-    "t_ref_s": 259.2,
+    "t_ref_s": 253.8,
+    "robot": "Pembroke (Z3)",
+    "direction_box": [
+     0.666,
+     0.733,
+     0.139
+    ]
+   },
+   {
+    "t_ref_s": 256.8,
+    "robot": "Dora (Z5)",
+    "direction_box": [
+     -0.149,
+     -0.988,
+     0.026
+    ]
+   },
+   {
+    "t_ref_s": 256.8,
+    "robot": "Pembroke (Z3)",
+    "direction_box": [
+     0.693,
+     0.721,
+     0.013
+    ]
+   },
+   {
+    "t_ref_s": 258.4,
     "robot": "Wakanda (Z4)",
     "direction_box": [
-     -0.038,
-     0.941,
-     0.337
+     0.35,
+     0.935,
+     -0.047
+    ]
+   },
+   {
+    "t_ref_s": 259.8,
+    "robot": "Dora (Z5)",
+    "direction_box": [
+     0.508,
+     -0.705,
+     -0.496
+    ]
+   },
+   {
+    "t_ref_s": 260.8,
+    "robot": "Pembroke (Z3)",
+    "direction_box": [
+     -0.313,
+     0.865,
+     -0.392
+    ]
+   },
+   {
+    "t_ref_s": 263.2,
+    "robot": "Wakanda (Z4)",
+    "direction_box": [
+     -0.314,
+     0.041,
+     0.949
+    ]
+   },
+   {
+    "t_ref_s": 263.8,
+    "robot": "Pembroke (Z3)",
+    "direction_box": [
+     0.843,
+     -0.185,
+     -0.505
+    ]
+   },
+   {
+    "t_ref_s": 266.2,
+    "robot": "Wakanda (Z4)",
+    "direction_box": [
+     0.627,
+     0.136,
+     0.767
+    ]
+   },
+   {
+    "t_ref_s": 266.8,
+    "robot": "Pembroke (Z3)",
+    "direction_box": [
+     0.922,
+     -0.304,
+     -0.241
+    ]
+   },
+   {
+    "t_ref_s": 268.1,
+    "robot": "Dora (Z5)",
+    "direction_box": [
+     -0.374,
+     -0.924,
+     -0.086
     ]
    }
   ]
  },
- "available_lead_s": 3.1200000000000045,
+ "available_lead_s": 8.519999999999982,
+ "commanded": [
+  {
+   "robot": "Pembroke (Z3)",
+   "t_ref_s": 256.8,
+   "lead_s": 5.52,
+   "min_sep_coast_m": 0.017,
+   "min_sep_exact_m": 0.36,
+   "min_sep_cone_p05_m": 0.31,
+   "frac_cone_clear": 1.0,
+   "disp_at_end_m": 0.554,
+   "speed_at_cmd_mps": 0.065
+  },
+  {
+   "robot": "Wakanda (Z4)",
+   "t_ref_s": 258.4,
+   "lead_s": 3.92,
+   "min_sep_coast_m": 0.017,
+   "min_sep_exact_m": 0.107,
+   "min_sep_cone_p05_m": 0.071,
+   "frac_cone_clear": 0.41,
+   "disp_at_end_m": 0.442,
+   "speed_at_cmd_mps": 0.21
+  },
+  {
+   "robot": "Pembroke (Z3)",
+   "t_ref_s": 260.8,
+   "lead_s": 1.52,
+   "min_sep_coast_m": 0.017,
+   "min_sep_exact_m": 0.023,
+   "min_sep_cone_p05_m": 0.021,
+   "frac_cone_clear": 0.0,
+   "disp_at_end_m": 0.491,
+   "speed_at_cmd_mps": 0.033
+  }
+ ],
  "required_lead_s": {
   "Wakanda (Z4)|burn0.5": null,
   "Wakanda (Z4)|burn1.0": null,

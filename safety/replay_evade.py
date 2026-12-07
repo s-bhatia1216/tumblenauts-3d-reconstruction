@@ -50,7 +50,7 @@ MAX_GAP_S = 0.2           # interpolate recorded tracks across gaps up to this
 
 def fleet_thrust():
     fleet = json.loads((ROOT / "rigs/zerog_fleet.json").read_text())["robots"]
-    return {f"{r['name']} ({r['id']})": r["measured_thrust_mN"] for r in fleet}
+    return {f"{r['name']} ({r['id']})": (r["measured_thrust_mN"] or 0.0) for r in fleet}
 
 
 def dense_tracks(n):
@@ -102,8 +102,10 @@ def replay_inloop(n, b, reorient_s, cone_deg, burn_s):
     tracks = load_parabola(n, "multicam")
     robots = sorted(tracks)
     N = len(robots)
+    th = fleet_thrust()
+    thrust = [0.0 if rob in DRIFTERS else th[rob] * 1e-3 for rob in robots]
     filt = EvadeFilter(b, N, arena=BOX, radius=RADIUS, reorient_s=reorient_s,
-                       cone_deg=cone_deg, burn_s=burn_s)
+                       cone_deg=cone_deg, burn_s=burn_s, thrust_n=thrust, mass_kg=MASS_KG)
     firing = np.array([rob not in DRIFTERS for rob in robots])
     ticks = sorted({t for pts in tracks.values() for t in pts})
     p_hat = np.array([tracks[rob][min(tracks[rob])][0] for rob in robots])
@@ -225,6 +227,7 @@ def main():
     ap.add_argument("--pair", nargs=2, default=["Wakanda (Z4)", "Pembroke (Z3)"])
     ap.add_argument("--reorient", type=float, default=1.0)
     ap.add_argument("--cone", type=float, default=30.0)
+    ap.add_argument("--burn", type=float, default=2.0, help="burn length the in-the-loop filter assumes")
     ap.add_argument("--burns", nargs="*", type=float, default=[0.5, 1.0, 2.0, 4.0, 8.0])
     ap.add_argument("--leads", nargs="*", type=float, default=[1, 2, 3, 4, 5, 6, 8, 10, 12])
     ap.add_argument("--out", default="safety/out_flight_replay")
@@ -239,7 +242,7 @@ def main():
           f"(d_min {b.d_min:.4f} m)")
 
     # -- part 1
-    loop = replay_inloop(n, b, args.reorient, args.cone, args.burns[0])
+    loop = replay_inloop(n, b, args.reorient, args.cone, args.burn)
     ev = loop["evade_events"]
     before = [e for e in ev if e["t_ref_s"] <= t_contact and e["robot"] in (a, c)]
     print(f"\nFilter E in the loop: {loop['steps']} periods, ODD exit {100*loop['odd_frac']:.0f} %, "
@@ -248,6 +251,17 @@ def main():
     for e in before[:8]:
         print(f"    t_ref {e['t_ref_s']:7.2f}  ({t_contact - e['t_ref_s']:+.1f} s before)  {e['robot']}")
     available = (t_contact - before[0]["t_ref_s"]) if before else None
+    # the maneuver the filter actually commanded, judged by the counterfactual
+    commanded = []
+    for e in before:
+        r = rollout(dense, e["robot"], e["t_ref_s"], thrust[e["robot"]], b, args.reorient, args.burn,
+                    args.cone, [x for x in dense if x != e["robot"]], t_contact=t_contact)
+        if r is not None:
+            commanded.append({"robot": e["robot"], "t_ref_s": e["t_ref_s"],
+                              "lead_s": round(t_contact - e["t_ref_s"], 2), **r})
+            print(f"    -> {e['robot']} evading from {e['t_ref_s']:.1f} s with a {args.burn} s burn: "
+                  f"coast-only {r['min_sep_coast_m']:.3f} m, exact heading {r['min_sep_exact_m']:.3f} m, "
+                  f"{int(100 * r['frac_cone_clear'])} % of cone headings clear d_min")
     # when did the pair's coast barrier first go negative?
     neg = [t for t, h in sorted(loop["h_by_t"].items()) if h <= 0 and t <= t_contact]
     print(f"  coast barrier first <= 0 at t_ref {neg[0]:.1f} s ({t_contact - neg[0]:.1f} s before contact)"
@@ -302,10 +316,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / f"evade_p{n:02d}.json").write_text(json.dumps(
         {"parabola": n, "pair": [a, c], "recorded_min_m": round(d_contact, 3), "t_contact_s": t_contact,
-         "params": {"reorient_s": args.reorient, "cone_deg": args.cone, "mass_kg": MASS_KG,
+         "params": {"reorient_s": args.reorient, "cone_deg": args.cone, "burn_s_in_loop": args.burn, "mass_kg": MASS_KG,
                     "thrust_mN": {a: thrust[a], c: thrust[c]}},
          "in_loop": {k: v for k, v in loop.items() if k != "h_by_t"},
-         "available_lead_s": available, "required_lead_s": required, "sweep": sweep}, indent=1))
+         "available_lead_s": available, "commanded": commanded,
+         "required_lead_s": required, "sweep": sweep}, indent=1))
     print(f"-> {out}/evade_p{n:02d}.json")
 
 

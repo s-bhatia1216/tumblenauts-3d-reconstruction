@@ -9,50 +9,77 @@ heading and burn. The maneuver model (to be calibrated with firmware access):
                               reached only to within cone_deg
   then coast
 
-Reachable ball for the maneuver: the coast ball until reorient_s, then the
-burn displacement along the commanded direction, with the radius grown by that
-displacement times sin(cone_deg). The commanded direction is away from the
-nearest estimated robot.
+Reachable ball for the maneuver (v2, 2026-12-06): the robot's COAST ball,
+with its wall logic, plus the burn displacement superposed on the centre and
+displacement x sin(cone_deg) added to the radius. The displacement uses the
+robot's own measured thrust (a lower bound on what the burn delivers), not
+the fleet maximum that bounds the adversarial growth terms. Superposition is
+the same model as the flight counterfactual (replay_evade.py) and is exact
+without walls; across a net bounce it is approximate (the burn's velocity is
+partly reversed), which the isotropic post-bounce growth of the coast ball
+already pads. The commanded direction is away from the nearest estimated
+robot.
 
-Decisions extend Filter P with a third action per robot (0 coast, 1 burn along
-own heading, 2 evade). Requested burns are granted exactly as in Filter P; in
-the priority-ordered recovery step an endangered robot may now also evade, and
-takes whichever acceptable action improves its own worst margin most. Only the
-issue is committed: during the slew the robot truly coasts (so the fallback
-model stays valid), and the post-slew burn is re-filtered as a normal request
-along the new heading.
+Decisions extend Filter P with a third action per robot (0 coast, 1 burn
+along own heading, 2 evade). Requested burns are granted exactly as in Filter
+P. The recovery step differs from P in two ways, both from the real p07
+contact (docs/multicam_p01_plan.md, 2026-12-05):
+
+  * evader choice by counterfactual gain: every (endangered robot, action)
+    is scored by how much it raises that robot's worst FUTURE margin, over
+    the part of the horizon the action can influence (t >= dt_ctrl for a
+    burn, t >= reorient_s for an evade); the largest gain is taken first,
+    then the rest re-scored with it fixed. Filter P's rule (most endangered
+    robot first, each taking its own best action) picks the robot with the
+    worst margin, which on p07 was the fast one that no burn could help.
+  * the gain is judged on the future window, not on the full-horizon minimum.
+    The full-horizon minimum is pinned at t = 0 whenever the present
+    uncertainty (a low-trust fix inflates the ball to 22 cm) already puts the
+    pair inside d_min, and no action changes t = 0, so the old rule never
+    commanded anything from a low-trust fix. That is what delayed the p07
+    command until Wakanda's fix became trusted.
+
+Only the issue is committed: during the slew the robot truly coasts (so the
+fallback model stays valid), and the post-slew burn is re-filtered as a
+normal request along the new heading. burn_s defaults to 2.0 s: at 9 mN a
+0.5 s burn is 0.03 m/s of delta-v, which cannot move a robot out of the way
+in the lead time the cameras give.
 """
 
 import numpy as np
 
 from priority_filter import PriorityFilter
 
+MASS_KG = 0.16
+
 
 class EvadeFilter(PriorityFilter):
     name = "fleet_evade"
 
     def __init__(self, bounds, n, arena=(2.0, 2.0, 2.0), radius=0.0451, restitution=0.5, tol=0.01,
-                 reorient_s=1.0, cone_deg=30.0, burn_s=0.5):
+                 reorient_s=1.0, cone_deg=30.0, burn_s=2.0, thrust_n=None, mass_kg=MASS_KG):
         super().__init__(bounds, n, arena, radius, restitution, tol)
         self.reorient_s, self.cone_deg, self.burn_s = reorient_s, cone_deg, burn_s
+        # per-robot burn acceleration for the evade: measured thrust when known
+        # (0 for a drifter), otherwise the fleet bound
+        if thrust_n is None:
+            self.a_burn = np.full(n, bounds.a_max)
+        else:
+            self.a_burn = np.resize(np.array(thrust_n, float), n) / mass_kg
         self.stats["evades"] = 0
         self._evade_now = {}
+        self._evade_until = np.full(n, -np.inf)   # a commanded maneuver is not re-issued mid-way
+        self._k_burn = int(np.searchsorted(self.t, bounds.dt_ctrl - 1e-9))
+        self._k_evade = int(np.searchsorted(self.t, reorient_s - 1e-9))
 
-    def evade_ball(self, p, v, rho, nu, direction):
-        b, t = self.b, self.t
-        D = 0.5 * b.a_drag * t ** 2
+    def evade_ball(self, i, coast_ball, direction):
+        c0, R0 = coast_ball
+        t = self.t
         tb = np.clip(t - self.reorient_s, 0.0, self.burn_s)
-        Te = b.a_max * (0.5 * tb ** 2 + self.burn_s * np.maximum(t - self.reorient_s - self.burn_s, 0.0))
-        c = p[None, :] + np.outer(t, v) + np.outer(Te, direction)
-        R = rho + nu * t + D + Te * np.sin(np.radians(self.cone_deg))
+        Te = self.a_burn[i] * (0.5 * tb ** 2 + self.burn_s * np.maximum(t - self.reorient_s - self.burn_s, 0.0))
         lo, hi = self.radius, self.arena - self.radius
-        gap = np.min(np.minimum(c - lo, hi - c), axis=1) - R
-        hit = np.flatnonzero(gap <= 0)
-        if len(hit):
-            k = hit[0]
-            speed = np.linalg.norm(v) + nu + b.a_max * self.burn_s
-            c[k:] = np.clip(c[k], lo, hi)
-            R[k:] = R[k] + self.e * speed * (t[k:] - t[k])
+        c = np.clip(c0 + np.outer(Te, direction), lo, hi)
+        R = R0 + Te * np.sin(np.radians(self.cone_deg))
         return c, R
 
     def prepare(self, s, est):
@@ -66,18 +93,23 @@ class EvadeFilter(PriorityFilter):
             away = p[i] - p[int(np.argmin(d))] if n > 1 else np.array([1.0, 0, 0])
             away = away / (np.linalg.norm(away) + 1e-12)
             self.evade_dirs[i] = away
-            self.balls2.append(self.evade_ball(p[i], est["v"][i], est["rho"][i], est["nu"][i], away))
+            self.balls2.append(self.evade_ball(i, self.balls0[i], away))
+
+    def pair_curve(self, bi, bj):
+        (ci, Ri), (cj, Rj) = bi, bj
+        return np.linalg.norm(ci - cj, axis=1) - Ri - Rj - self.b.d_min
 
     def decide(self, s, requested, in_run):
         from itertools import combinations
         n = self.n
         balls = (self.balls0, self.balls1, self.balls2)
         pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
-        H = {}
+        C = {}   # margin curves over the horizon grid
         for i, j in pairs:
             for ai in (0, 1, 2):
                 for aj in (0, 1, 2):
-                    H[i, j, ai, aj] = self.pair_h(balls[ai][i], balls[aj][j])
+                    C[i, j, ai, aj] = self.pair_curve(balls[ai][i], balls[aj][j])
+        H = {k: float(v.min()) for k, v in C.items()}
         pm = lambda a: {(i, j): H[i, j, a[i], a[j]] for i, j in pairs}  # noqa: E731
         F = pm([0] * n)
         if any(v <= 0 for v in F.values()):
@@ -104,27 +136,42 @@ class EvadeFilter(PriorityFilter):
                 a = found[0]
                 break
 
-        # 2) priority-ordered recovery: a burn along the heading, or an evade
+        # 2) recovery by counterfactual gain: the (robot, action) that raises the
+        #    robot's worst future margin most goes first; repeat with it fixed
         current = pm(a)
-        own = lambda i, m: min((m[p] for p in pairs if i in p), default=np.inf)  # noqa: E731
-        can_evade = (s.mode == 0) | (s.mode == 1)  # not already evading, not coasting by command
-        endangered = sorted({i for p in pairs if F[p] <= 0 for i in p}, key=lambda r: own(r, current))
-        for i in endangered:
-            if a[i]:
-                continue
+
+        def own_future(i, act_plan, k0):
+            return min((float(C[p + (act_plan[p[0]], act_plan[p[1]])][k0:].min())
+                        for p in pairs if i in p), default=np.inf)
+
+        # not already evading or coasting by command, and not inside a maneuver this
+        # filter issued (slew + burn): re-issuing would restart the slew and cancel the burn
+        can_evade = ((s.mode == 0) | (s.mode == 1)) & (s.t >= self._evade_until)
+        endangered = {i for p in pairs if F[p] <= 0 for i in p}
+        while True:
             best = None
-            for act in ([1] if in_run[i] else []) + ([2] if can_evade[i] else []):
-                trial = list(a)
-                trial[i] = act
-                ok, m = acceptable(trial)
-                if ok and own(i, m) > own(i, current) + self.tol and (best is None or own(i, m) > best[1]):
-                    best = (act, own(i, m), trial, m)
-            if best is not None:
-                act, _, a, current = best
-                self.stats["recovery_burns"] += 1
-                if act == 2:
-                    self.stats["evades"] += 1
-                    self._evade_now[i] = self.evade_dirs[i]
+            for i in sorted(endangered):
+                if a[i]:
+                    continue
+                acts = ([1] if in_run[i] else []) + ([2] if can_evade[i] and self.a_burn[i] > 0 else [])
+                for act in acts:
+                    trial = list(a)
+                    trial[i] = act
+                    ok, m = acceptable(trial)
+                    if not ok:
+                        continue
+                    k0 = self._k_burn if act == 1 else self._k_evade
+                    gain = own_future(i, trial, k0) - own_future(i, a, k0)
+                    if gain > self.tol and (best is None or gain > best[0]):
+                        best = (gain, i, act, trial, m)
+            if best is None:
+                break
+            _, i, act, a, current = best
+            self.stats["recovery_burns"] += 1
+            if act == 2:
+                self.stats["evades"] += 1
+                self._evade_now[i] = self.evade_dirs[i]
+                self._evade_until[i] = s.t + self.reorient_s + self.burn_s
 
         plan = np.array([x == 1 for x in a], bool)
         for i, x in enumerate(a):

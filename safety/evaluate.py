@@ -87,7 +87,7 @@ def make_filter(name, cfg):
         from evade_filter import EvadeFilter
         return EvadeFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m,
                            reorient_s=cfg.evade_reorient_s, cone_deg=cfg.evade_cone_deg,
-                           burn_s=cfg.evade_burn_s)
+                           burn_s=cfg.evade_burn_s, thrust_n=cfg.thrust_n, mass_kg=cfg.mass_kg)
     if name in ("fleet", "fleet_strict"):
         from fleet_filter import FleetFilter
         return FleetFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "fleet")
