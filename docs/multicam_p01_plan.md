@@ -753,3 +753,12 @@ would be handled per robot, not by a global change. Side note: the three
 largest "tag16h5" detections in p01/p07 at hamming 0 and decision margin > 30
 are the cargo net, so false positives survive the margin gate and only the
 PnP/association gates remove them.
+
+Third check, no PnP at all: longest black-square edge in pixels over the
+robot's SAM silhouette short side (all four corners inside the mask, mask
+area ≥ 2.5 × edge²; p01 + p07). The metric runs high (the belly median
+already exceeds its face-on maximum, so masks sit inside the true outline),
+but the side/belly ratio on the same camera cancels that: body cam 0.33/0.52,
+pink_polka 0.30/0.64, pink_rod 0.29/0.64 at the 95th percentile, i.e. the side
+black square is 0.46–0.63 of the belly one — 20–27 mm for a 42.8 mm belly
+tag. A 35.8 mm side tag would read 0.84.
