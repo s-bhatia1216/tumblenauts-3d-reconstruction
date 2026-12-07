@@ -1,0 +1,112 @@
+{
+ "parabola": 4,
+ "half": "half1",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Barbie (Z6)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "stereo_mixed": 232,
+    "stereo_polka": 18,
+    "stereo_rod": 66,
+    "single_ray": 159,
+    "pnp": 61,
+    "interp": 11,
+    "gated_measurements": 16
+   },
+   "n_segments": 5,
+   "coverage_0g_pct": 61.8,
+   "attitude_fixes": 778
+  },
+  "Dora (Z5)": {
+   "tiers": {
+    "gated_fixes": 5,
+    "pnp": 177,
+    "stereo_polka": 219,
+    "single_ray": 142,
+    "stereo_mixed": 175,
+    "stereo_rod": 115,
+    "interp": 28,
+    "gated_measurements": 22
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 91.3,
+   "attitude_fixes": 561
+  },
+  "Pembroke (Z3)": {
+   "tiers": {
+    "gated_fixes": 12,
+    "pnp": 224,
+    "single_ray": 181,
+    "stereo_polka": 172,
+    "interp": 44,
+    "stereo_mixed": 50,
+    "stereo_rod": 54,
+    "gated_measurements": 48
+   },
+   "n_segments": 5,
+   "coverage_0g_pct": 78.7,
+   "attitude_fixes": 365
+  },
+  "Wakanda (Z4)": {
+   "tiers": {
+    "gated_fixes": 4,
+    "stereo_polka": 269,
+    "stereo_mixed": 58,
+    "stereo_rod": 10,
+    "single_ray": 173,
+    "pnp": 36,
+    "interp": 23,
+    "gated_measurements": 1
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 66.5,
+   "attitude_fixes": 395
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Dora (Z5)": 56,
+   "Pembroke (Z3)": 119
+  },
+  "pink_rod": {
+   "Dora (Z5)": 73,
+   "Barbie (Z6)": 229,
+   "Pembroke (Z3)": 68
+  },
+  "blue_polka": {
+   "Barbie (Z6)": 1
+  },
+  "pink_polka": {
+   "Wakanda (Z4)": 29
+  },
+  "black_polka": {
+   "Dora (Z5)": 5,
+   "Pembroke (Z3)": 4,
+   "Barbie (Z6)": 3
+  },
+  "body_cam": {
+   "Pembroke (Z3)": 25,
+   "Wakanda (Z4)": 21
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 111,
+  "matched": 76,
+  "unmatched": 35,
+  "max_dist_m": 0.70619
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 388,
+  "median": 0.1345,
+  "p95": 0.3226
+ }
+}

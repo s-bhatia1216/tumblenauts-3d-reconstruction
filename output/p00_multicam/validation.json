@@ -1,0 +1,242 @@
+{
+ "parabola": 0,
+ "grid_dt": 0.04,
+ "rig": "rigs/p00_rig_solution_refined.json",
+ "n_rows": 2472,
+ "n_truth": 115,
+ "tier_error_vs_rod_truth_m": {
+  "stereo_polka": {
+   "n": 69,
+   "median": 0.1608,
+   "p95": 0.4115,
+   "frac_within_own_e95": 1.0
+  },
+  "pnp": {
+   "n": 18,
+   "median": 0.1604,
+   "p95": 0.2378,
+   "frac_within_own_e95": 1.0
+  },
+  "single_ray": {
+   "n": 12,
+   "median": 0.1441,
+   "p95": 0.2806,
+   "frac_within_own_e95": 1.0
+  },
+  "interp": {
+   "n": 10,
+   "median": 0.3372,
+   "p95": 0.3674,
+   "frac_within_own_e95": 0.0
+  }
+ },
+ "leave_one_camera_out_perp_m": {
+  "blue_rod": {
+   "n": 225,
+   "median": 0.0657,
+   "p95": 1.0339,
+   "by_tier": {
+    "pnp": {
+     "n": 41,
+     "median": 0.56
+    },
+    "stereo_mixed": {
+     "n": 132,
+     "median": 0.0584
+    },
+    "single_ray": {
+     "n": 47,
+     "median": 0.1117
+    },
+    "interp": {
+     "n": 5,
+     "median": 0.0605
+    }
+   }
+  },
+  "pink_rod": {
+   "n": 313,
+   "median": 0.1172,
+   "p95": 0.4489,
+   "by_tier": {
+    "pnp": {
+     "n": 87,
+     "median": 0.3338
+    },
+    "interp": {
+     "n": 43,
+     "median": 0.2526
+    },
+    "single_ray": {
+     "n": 40,
+     "median": 0.0766
+    },
+    "stereo_mixed": {
+     "n": 141,
+     "median": 0.0789
+    },
+    "stereo_polka": {
+     "n": 2,
+     "median": 0.0145
+    }
+   }
+  },
+  "blue_polka": {
+   "n": 225,
+   "median": 0.1001,
+   "p95": 0.396,
+   "by_tier": {
+    "pnp": {
+     "n": 184,
+     "median": 0.0994
+    },
+    "single_ray": {
+     "n": 4,
+     "median": 0.1659
+    },
+    "stereo_mixed": {
+     "n": 5,
+     "median": 0.145
+    },
+    "stereo_rod": {
+     "n": 8,
+     "median": 0.1147
+    },
+    "interp": {
+     "n": 24,
+     "median": 0.3915
+    }
+   }
+  },
+  "pink_polka": {
+   "n": 614,
+   "median": 0.1809,
+   "p95": 0.2748,
+   "by_tier": {
+    "pnp": {
+     "n": 424,
+     "median": 0.1812
+    },
+    "stereo_rod": {
+     "n": 98,
+     "median": 0.0294
+    },
+    "stereo_mixed": {
+     "n": 35,
+     "median": 0.1351
+    },
+    "single_ray": {
+     "n": 56,
+     "median": 0.2297
+    },
+    "stereo_polka": {
+     "n": 1,
+     "median": 0.176
+    }
+   }
+  },
+  "black_polka": {
+   "n": 526,
+   "median": 0.2407,
+   "p95": 1.2696,
+   "by_tier": {
+    "single_ray": {
+     "n": 132,
+     "median": 0.6213
+    },
+    "pnp": {
+     "n": 262,
+     "median": 0.2409
+    },
+    "interp": {
+     "n": 58,
+     "median": 0.1545
+    },
+    "stereo_rod": {
+     "n": 62,
+     "median": 0.0279
+    },
+    "stereo_mixed": {
+     "n": 11,
+     "median": 0.0658
+    },
+    "stereo_polka": {
+     "n": 1,
+     "median": 0.2394
+    }
+   }
+  },
+  "body_cam": {
+   "n": 73,
+   "median": 0.1927,
+   "p95": 0.469,
+   "by_tier": {
+    "pnp": {
+     "n": 52,
+     "median": 0.284
+    },
+    "single_ray": {
+     "n": 20,
+     "median": 0.1454
+    },
+    "stereo_polka": {
+     "n": 1,
+     "median": 0.0761
+    }
+   }
+  }
+ },
+ "coverage": {
+  "Barbie (Z6)": {
+   "coverage_0g_pct": 99.8,
+   "tiers": {
+    "gated_fixes": 37,
+    "pnp": 376,
+    "interp": 42,
+    "single_ray": 16,
+    "stereo_polka": 217,
+    "stereo_mixed": 10,
+    "stereo_rod": 39,
+    "gated_measurements": 88
+   }
+  },
+  "Dora (Z5)": {
+   "coverage_0g_pct": 86.5,
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 190,
+    "single_ray": 299,
+    "interp": 16,
+    "stereo_polka": 33,
+    "stereo_rod": 17,
+    "stereo_mixed": 25,
+    "gated_measurements": 0
+   }
+  },
+  "Pembroke (Z3)": {
+   "coverage_0g_pct": 42.0,
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 336,
+    "single_ray": 24,
+    "stereo_mixed": 74,
+    "stereo_rod": 26,
+    "stereo_polka": 2,
+    "gated_measurements": 8
+   }
+  },
+  "Wakanda (Z4)": {
+   "coverage_0g_pct": 99.8,
+   "tiers": {
+    "gated_fixes": 5,
+    "pnp": 226,
+    "single_ray": 172,
+    "interp": 1,
+    "stereo_rod": 33,
+    "stereo_mixed": 47,
+    "stereo_polka": 251,
+    "gated_measurements": 8
+   }
+  }
+ }
+}

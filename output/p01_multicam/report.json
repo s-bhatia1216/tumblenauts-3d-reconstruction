@@ -14,10 +14,10 @@
   "Barbie (Z6)": {
    "tiers": {
     "gated_fixes": 34,
-    "pnp": 431,
+    "pnp": 432,
     "stereo_polka": 151,
-    "single_ray": 65,
-    "stereo_mixed": 89,
+    "single_ray": 69,
+    "stereo_mixed": 84,
     "stereo_rod": 75,
     "interp": 28,
     "gated_measurements": 59
@@ -58,7 +58,7 @@
   },
   "Wakanda (Z4)": {
    "tiers": {
-    "gated_fixes": 0,
+    "gated_fixes": 2,
     "pnp": 123,
     "stereo_polka": 368,
     "single_ray": 248,
@@ -105,7 +105,7 @@
  },
  "pnp_vs_stereo_rod_m": {
   "n": 480,
-  "median": 0.0966,
-  "p95": 0.2238
+  "median": 0.0917,
+  "p95": 0.2325
  }
 }

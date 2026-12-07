@@ -715,3 +715,41 @@ until a parabola's `poses3d.csv` lands, then "6-cam".
 4. Output rate: 25 Hz (stride 2) recommended; 50 Hz doubles GPU time.
 5. Whether the body cam's operator-held footage is wanted in the published
    reconstruction (it contains crew faces).
+
+### 2026-12-07 — flight-robot calipers: belly tag confirmed, side tag still open
+
+The user calipered the flight robots: side tags ~35.8 mm, belly tag ~42.8 mm.
+Checked against the footage two ways, neither using calipers:
+
+1. `experiments/tag_size_check.py`: IPPE range with the lab print sizes over
+   the six-camera stereo range (rod + mixed tiers), every finished parabola
+   (p00–p04, p07), bearing-gated at 5°. The anchors pin the lens and stereo
+   scale to 1–5 %, so lab size / ratio is the physical black-square size.
+2. Close crops of the largest detections (body cam on Pembroke, pink_polka on
+   Wakanda, blue_polka on Dora and Barbie): the belly black square is about
+   half the 90 mm end disc; the side black square is about a quarter of the
+   body width, with a white sticker margin of only ~10 % per side.
+
+| robot | tag25h9 implied (n) | tag16h5 implied (n) | per side-tag id |
+|---|---|---|---|
+| Barbie (Z6) | 44.7 mm [43.2–45.8] (1044) | 25.3 mm [22.1–26.3] (1062) | 15: 21.3, 16: 30.2, 17: 25.4 |
+| Dora (Z5) | 43.8 mm [40.4–46.4] (336) | 23.5 mm [21.9–26.8] (158) | 12: 23.2, 13: 23.2, 14: 24.2 |
+| Pembroke (Z3) | 45.0 mm [43.6–45.9] (555) | 24.9 mm [22.9–26.4] (1876) | 6: 23.9, 7: 25.4, 8: 25.6 |
+| Wakanda (Z4) | 42.6 mm [40.9–44.7] (97) | 23.3 mm [21.2–24.2] (140) | 9: 24.3, 10: 23.8, 11: 21.7 |
+| all | 44.7 mm [43.0–45.9] (2032) | 25.1 mm [22.4–26.3] (3236) | |
+
+Brackets are the ratio's interquartile range. The belly reading (42.8 mm)
+sits inside the data's spread on every robot; the side reading (35.8 mm)
+matches no robot and no tag id (all 21–30 mm) and would put every pnp-tier
+fix 1.4× too far. `rigs/vej02_robot_geometry.json` is now **tag25h9 42.8 mm
+(calipers), tag16h5 25.0 mm (data; was the 2026-12-03 fit of 22.9 mm, now
+with 6× the observations and four robots instead of one)**. Solve → refine →
+resolve → validate re-run on p00–p04 and p07 with the new sizes
+(`logs/resolve_tagsize_v2.log`, under a minute each; coverage unchanged, the
+pnp tier moves by the size ratio); p05 onward in the batch pick the file up
+at their solve stage. Open: which robot the 35.8 mm was read on, and whether
+it was the black border or the sticker edge — a per-robot print difference
+would be handled per robot, not by a global change. Side note: the three
+largest "tag16h5" detections in p01/p07 at hamming 0 and decision margin > 30
+are the cargo net, so false positives survive the margin gate and only the
+PnP/association gates remove them.

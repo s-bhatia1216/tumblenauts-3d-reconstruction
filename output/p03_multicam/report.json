@@ -1,0 +1,109 @@
+{
+ "parabola": 3,
+ "half": "half1",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Barbie (Z6)": {
+   "tiers": {
+    "gated_fixes": 9,
+    "stereo_polka": 266,
+    "stereo_mixed": 95,
+    "stereo_rod": 41,
+    "single_ray": 205,
+    "interp": 28,
+    "pnp": 41,
+    "gated_measurements": 32
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 81.1,
+   "attitude_fixes": 644
+  },
+  "Dora (Z5)": {
+   "tiers": {
+    "gated_fixes": 16,
+    "stereo_polka": 271,
+    "single_ray": 124,
+    "pnp": 82,
+    "interp": 55,
+    "stereo_mixed": 7,
+    "gated_measurements": 13
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 60.9,
+   "attitude_fixes": 363
+  },
+  "Pembroke (Z3)": {
+   "tiers": {
+    "gated_fixes": 5,
+    "stereo_mixed": 260,
+    "stereo_polka": 30,
+    "stereo_rod": 80,
+    "single_ray": 160,
+    "interp": 50,
+    "pnp": 178,
+    "gated_measurements": 27
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 74.8,
+   "attitude_fixes": 1100
+  },
+  "Wakanda (Z4)": {
+   "tiers": {
+    "gated_fixes": 20,
+    "pnp": 111,
+    "stereo_polka": 155,
+    "single_ray": 143,
+    "interp": 47,
+    "stereo_mixed": 41,
+    "stereo_rod": 67,
+    "gated_measurements": 16
+   },
+   "n_segments": 4,
+   "coverage_0g_pct": 64.6,
+   "attitude_fixes": 313
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Dora (Z5)": 38,
+   "Pembroke (Z3)": 22,
+   "Barbie (Z6)": 14,
+   "Wakanda (Z4)": 37
+  },
+  "pink_rod": {
+   "Wakanda (Z4)": 11
+  },
+  "blue_polka": {
+   "Wakanda (Z4)": 24,
+   "Barbie (Z6)": 43,
+   "Dora (Z5)": 17
+  },
+  "pink_polka": {
+   "Wakanda (Z4)": 1
+  },
+  "black_polka": {
+   "Dora (Z5)": 41,
+   "Wakanda (Z4)": 7,
+   "Pembroke (Z3)": 184
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 48,
+  "matched": 38,
+  "unmatched": 10,
+  "max_dist_m": 0.41265
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 373,
+  "median": 0.114,
+  "p95": 0.2794
+ }
+}

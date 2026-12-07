@@ -1,0 +1,261 @@
+{
+ "parabola": 4,
+ "grid_dt": 0.04,
+ "rig": "rigs/p04_rig_solution_refined.json",
+ "n_rows": 2697,
+ "n_truth": 245,
+ "tier_error_vs_rod_truth_m": {
+  "stereo_polka": {
+   "n": 74,
+   "median": 0.2141,
+   "p95": 0.6077,
+   "frac_within_own_e95": 1.0
+  },
+  "pnp": {
+   "n": 36,
+   "median": 0.2073,
+   "p95": 0.2895,
+   "frac_within_own_e95": 0.944
+  },
+  "single_ray": {
+   "n": 1,
+   "median": 0.2195,
+   "p95": 0.2195,
+   "frac_within_own_e95": 1.0
+  }
+ },
+ "leave_one_camera_out_perp_m": {
+  "blue_rod": {
+   "n": 629,
+   "median": 0.0878,
+   "p95": 0.1995,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 225,
+     "median": 0.094
+    },
+    "interp": {
+     "n": 78,
+     "median": 0.0789
+    },
+    "pnp": {
+     "n": 149,
+     "median": 0.0819
+    },
+    "single_ray": {
+     "n": 98,
+     "median": 0.0773
+    },
+    "stereo_polka": {
+     "n": 79,
+     "median": 0.1064
+    }
+   }
+  },
+  "pink_rod": {
+   "n": 694,
+   "median": 0.0709,
+   "p95": 0.3636,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 235,
+     "median": 0.066
+    },
+    "stereo_mixed": {
+     "n": 224,
+     "median": 0.0976
+    },
+    "single_ray": {
+     "n": 60,
+     "median": 0.0921
+    },
+    "pnp": {
+     "n": 150,
+     "median": 0.0579
+    },
+    "interp": {
+     "n": 25,
+     "median": 0.0757
+    }
+   }
+  },
+  "blue_polka": {
+   "n": 586,
+   "median": 0.0946,
+   "p95": 0.4613,
+   "by_tier": {
+    "pnp": {
+     "n": 259,
+     "median": 0.0954
+    },
+    "single_ray": {
+     "n": 89,
+     "median": 0.1219
+    },
+    "stereo_polka": {
+     "n": 99,
+     "median": 0.1942
+    },
+    "stereo_mixed": {
+     "n": 99,
+     "median": 0.054
+    },
+    "stereo_rod": {
+     "n": 31,
+     "median": 0.0528
+    },
+    "interp": {
+     "n": 9,
+     "median": 0.1121
+    }
+   }
+  },
+  "pink_polka": {
+   "n": 1035,
+   "median": 0.1022,
+   "p95": 0.4574,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 294,
+     "median": 0.1059
+    },
+    "stereo_polka": {
+     "n": 144,
+     "median": 0.0865
+    },
+    "pnp": {
+     "n": 254,
+     "median": 0.0918
+    },
+    "stereo_rod": {
+     "n": 90,
+     "median": 0.0972
+    },
+    "single_ray": {
+     "n": 217,
+     "median": 0.1635
+    },
+    "interp": {
+     "n": 36,
+     "median": 0.267
+    }
+   }
+  },
+  "black_polka": {
+   "n": 814,
+   "median": 0.1118,
+   "p95": 0.2966,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 255,
+     "median": 0.1111
+    },
+    "pnp": {
+     "n": 49,
+     "median": 0.1267
+    },
+    "stereo_polka": {
+     "n": 89,
+     "median": 0.1254
+    },
+    "stereo_rod": {
+     "n": 64,
+     "median": 0.0354
+    },
+    "single_ray": {
+     "n": 345,
+     "median": 0.1292
+    },
+    "interp": {
+     "n": 12,
+     "median": 0.087
+    }
+   }
+  },
+  "body_cam": {
+   "n": 210,
+   "median": 0.1713,
+   "p95": 0.6954,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 73,
+     "median": 0.1153
+    },
+    "stereo_polka": {
+     "n": 78,
+     "median": 0.1937
+    },
+    "stereo_rod": {
+     "n": 2,
+     "median": 0.1389
+    },
+    "pnp": {
+     "n": 11,
+     "median": 0.6549
+    },
+    "single_ray": {
+     "n": 41,
+     "median": 0.4239
+    },
+    "interp": {
+     "n": 5,
+     "median": 0.1937
+    }
+   }
+  }
+ },
+ "coverage": {
+  "Barbie (Z6)": {
+   "coverage_0g_pct": 61.8,
+   "tiers": {
+    "gated_fixes": 0,
+    "stereo_mixed": 232,
+    "stereo_polka": 18,
+    "stereo_rod": 66,
+    "single_ray": 159,
+    "pnp": 61,
+    "interp": 11,
+    "gated_measurements": 16
+   }
+  },
+  "Dora (Z5)": {
+   "coverage_0g_pct": 91.3,
+   "tiers": {
+    "gated_fixes": 5,
+    "pnp": 177,
+    "stereo_polka": 219,
+    "single_ray": 142,
+    "stereo_mixed": 175,
+    "stereo_rod": 115,
+    "interp": 28,
+    "gated_measurements": 22
+   }
+  },
+  "Pembroke (Z3)": {
+   "coverage_0g_pct": 78.7,
+   "tiers": {
+    "gated_fixes": 12,
+    "pnp": 224,
+    "single_ray": 181,
+    "stereo_polka": 172,
+    "interp": 44,
+    "stereo_mixed": 50,
+    "stereo_rod": 54,
+    "gated_measurements": 48
+   }
+  },
+  "Wakanda (Z4)": {
+   "coverage_0g_pct": 66.5,
+   "tiers": {
+    "gated_fixes": 4,
+    "stereo_polka": 269,
+    "stereo_mixed": 58,
+    "stereo_rod": 10,
+    "single_ray": 173,
+    "pnp": 36,
+    "interp": 23,
+    "gated_measurements": 1
+   }
+  }
+ }
+}
