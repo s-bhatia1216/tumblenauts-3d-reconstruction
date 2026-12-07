@@ -34,8 +34,10 @@ class SafetyFilter:
         self.forced = np.zeros(n, bool)
         self.burns = []  # (t, robot, "certified" | "best_effort")
         self.stats = {"steps": 0, "requests": 0, "denied": 0, "forced": 0, "odd_exits": 0,
-                      "speed_exits": 0, "no_safe_action": 0}
+                      "speed_exits": 0, "workspace_exits": 0, "no_safe_action": 0}
         self._odd_active = False
+        self._odd_cause = None
+        self._ws_count = np.zeros(n, int)
 
     # ------------------------------------------------------------ estimation
     def estimate(self, s):
@@ -77,11 +79,23 @@ class SafetyFilter:
         # speed bound (allowing nu of estimate error), voids the assumptions -> all coast.
         blind = np.any(s.since_seen > b.T_max)
         fast = np.any(est["speed"] > b.v_max + b.nu)
-        if blind or fast:
+        # workspace: a robot seen outside the net box by more than the net can stretch
+        # is outside the modelled arena (the p01 escape), so the box model is void
+        outside = False
+        if b.workspace_margin_m is not None:
+            exc = np.maximum(s.p_hat - self.arena, -s.p_hat).max(axis=1)
+            fresh = s.since_seen == 0
+            self._ws_count = np.where(fresh & (exc > b.workspace_margin_m), self._ws_count + 1,
+                                      np.where(fresh, 0, self._ws_count))
+            outside = bool(np.any(self._ws_count >= b.workspace_persist_fixes))
+        if blind or fast or outside:
+            self._odd_cause = "blind" if blind else ("speed" if fast else "workspace")
             if not self._odd_active:
                 self.stats["odd_exits"] += 1
                 if fast and not blind:
                     self.stats["speed_exits"] += 1
+                if outside and not (blind or fast):
+                    self.stats["workspace_exits"] += 1
             self._odd_active = True
             self.allowed, self.forced = ~requested, np.zeros(n, bool)
             self.stats["denied"] += int(requested.sum())

@@ -126,6 +126,9 @@ def replay(n, para, filt_name, b, source="legacy"):
     h_min = np.inf
     h_neg_times = []
     evades = []
+    odd_events = []            # (t, cause) at each ODD-exit onset
+    was_odd = False
+    exits = {}                 # robot -> first fix outside the box by > 0.05 m, max excursion
     real_min = (np.inf, None, None)
     entries_hard = defaultdict(int)
     entries_obs = defaultdict(int)
@@ -146,6 +149,15 @@ def replay(n, para, filt_name, b, source="legacy"):
                             firing=firing.copy())
         out = filt(None, s)
         steps += 1
+        for i in np.flatnonzero(seen):
+            exc = float(np.maximum(p_hat[i] - np.array(BOX), -p_hat[i]).max())
+            if exc > 0.05:
+                e = exits.setdefault(robots[i], {"t_first": round(t, 1), "max_excursion_m": 0.0, "fixes": 0})
+                e["max_excursion_m"] = round(max(e["max_excursion_m"], exc), 2)
+                e["fixes"] += 1
+        if filt._odd_active and not was_odd:
+            odd_events.append((round(t, 1), filt._odd_cause))
+        was_odd = filt._odd_active
         if filt._odd_active:
             odd += 1
         else:
@@ -185,7 +197,7 @@ def replay(n, para, filt_name, b, source="legacy"):
             "entries_observable": int(sum(entries_obs.values())),
             "filter_h_min_m": round(float(h_min), 3) if np.isfinite(h_min) else None,
             "h_negative_s": round(0.1 * len(h_neg_times), 1),
-            "evade_commands": evades,
+            "evade_commands": evades, "odd_events": odd_events, "box_exits": exits,
             "stats": {k: int(v) for k, v in filt.stats.items()}}
 
 
@@ -195,11 +207,13 @@ def main():
     ap.add_argument("--filter", default="coast", choices=list(FILTERS))
     ap.add_argument("--parabola", type=int)
     ap.add_argument("--out", default="safety/out_flight_replay")
+    ap.add_argument("--workspace-margin", type=float, default=None,
+                    help="ODD workspace monitor: trip when a fix is this far (m) outside the box")
     ap.add_argument("--source", default="legacy", choices=["legacy", "multicam"],
                     help="legacy: tracks/vej02_tracks (10 Hz, rod-pair stereo); "
                          "multicam: output/pNN_multicam/poses3d.csv (25 Hz, six cameras)")
     args = ap.parse_args()
-    b = Bounds.from_error_model(ERR)
+    b = Bounds.from_error_model(ERR, workspace_margin_m=args.workspace_margin)
     results = {}
     print(f"{'par':>3} {'robots':>6} {'steps':>5} {'ODD%':>5} {'deny/ctl':>8} "
           f"{'min pair':>8} {'h_min':>6} {'h<0 s':>6}")
@@ -219,7 +233,8 @@ def main():
           f"(d_min {b.d_min} m, observable bound {b.d_min + b.e_pair['trusted']:.3f} m)")
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
-    name = f"replay_{args.filter}" + ("" if args.source == "legacy" else "_multicam")
+    name = f"replay_{args.filter}" + ("" if args.source == "legacy" else "_multicam") + \
+        ("" if args.workspace_margin is None else f"_ws{args.workspace_margin:g}")
     (out / f"{name}.json").write_text(json.dumps(
         {"filter": args.filter, "source": args.source, "box": BOX, "offset": OFFSET.tolist(),
          "parabolas": results}, indent=1))

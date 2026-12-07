@@ -1,0 +1,747 @@
+{
+ "filter": "coast",
+ "source": "legacy",
+ "box": [
+  2.3,
+  2.0,
+  2.2
+ ],
+ "offset": [
+  0.35,
+  2.0,
+  0.2
+ ],
+ "parabolas": {
+  "1": {
+   "robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 201,
+   "odd_frac": 0.915,
+   "denied_per_period": 1.0,
+   "min_pair_m": Infinity,
+   "min_pair": [
+    null,
+    null
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -2.603,
+   "h_negative_s": 1.7,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     947.9,
+     "blind"
+    ],
+    [
+     956.2,
+     "blind"
+    ],
+    [
+     963.4,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Barbie (Z6)": {
+     "t_first": 957.3,
+     "max_excursion_m": 0.41,
+     "fixes": 1
+    }
+   },
+   "stats": {
+    "steps": 201,
+    "requests": 201,
+    "denied": 201,
+    "forced": 0,
+    "odd_exits": 3,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 34
+   }
+  },
+  "2": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)"
+   ],
+   "steps": 166,
+   "odd_frac": 0.886,
+   "denied_per_period": 1.0,
+   "min_pair_m": Infinity,
+   "min_pair": [
+    null,
+    null
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -3.33,
+   "h_negative_s": 1.9,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1130.4,
+     "blind"
+    ],
+    [
+     1133.2,
+     "blind"
+    ]
+   ],
+   "box_exits": {},
+   "stats": {
+    "steps": 166,
+    "requests": 166,
+    "denied": 166,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 38
+   }
+  },
+  "3": {
+   "robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 271,
+   "odd_frac": 0.827,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.365,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -1.808,
+   "h_negative_s": 4.7,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1294.8,
+     "blind"
+    ],
+    [
+     1304.0,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Pembroke (Z3)": {
+     "t_first": 1294.8,
+     "max_excursion_m": 0.89,
+     "fixes": 7
+    }
+   },
+   "stats": {
+    "steps": 271,
+    "requests": 271,
+    "denied": 271,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 94
+   }
+  },
+  "4": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 194,
+   "odd_frac": 0.84,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.363,
+   "min_pair": [
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -2.157,
+   "h_negative_s": 3.1,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1484.9,
+     "blind"
+    ],
+    [
+     1500.5,
+     "blind"
+    ],
+    [
+     1501.9,
+     "speed"
+    ],
+    [
+     1502.2,
+     "speed"
+    ],
+    [
+     1503.9,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Barbie (Z6)": {
+     "t_first": 1487.1,
+     "max_excursion_m": 1.33,
+     "fixes": 10
+    },
+    "Dora (Z5)": {
+     "t_first": 1500.2,
+     "max_excursion_m": 0.11,
+     "fixes": 3
+    }
+   },
+   "stats": {
+    "steps": 194,
+    "requests": 388,
+    "denied": 388,
+    "forced": 0,
+    "odd_exits": 5,
+    "speed_exits": 2,
+    "workspace_exits": 0,
+    "no_safe_action": 93
+   }
+  },
+  "5": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 298,
+   "odd_frac": 0.909,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.452,
+   "min_pair": [
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -1.957,
+   "h_negative_s": 2.7,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1656.5,
+     "blind"
+    ],
+    [
+     1667.3,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Wakanda (Z4)": {
+     "t_first": 1666.4,
+     "max_excursion_m": 0.32,
+     "fixes": 3
+    },
+    "Dora (Z5)": {
+     "t_first": 1667.8,
+     "max_excursion_m": 0.11,
+     "fixes": 3
+    },
+    "Pembroke (Z3)": {
+     "t_first": 1677.8,
+     "max_excursion_m": 0.08,
+     "fixes": 4
+    },
+    "Barbie (Z6)": {
+     "t_first": 1678.3,
+     "max_excursion_m": 0.06,
+     "fixes": 1
+    }
+   },
+   "stats": {
+    "steps": 298,
+    "requests": 894,
+    "denied": 894,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 108
+   }
+  },
+  "6": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 297,
+   "odd_frac": 0.822,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.199,
+   "min_pair": [
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 2,
+   "filter_h_min_m": -2.137,
+   "h_negative_s": 5.3,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     21.0,
+     "blind"
+    ],
+    [
+     43.9,
+     "speed"
+    ],
+    [
+     47.0,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Pembroke (Z3)": {
+     "t_first": 41.7,
+     "max_excursion_m": 0.06,
+     "fixes": 2
+    },
+    "Barbie (Z6)": {
+     "t_first": 42.2,
+     "max_excursion_m": 0.27,
+     "fixes": 69
+    }
+   },
+   "stats": {
+    "steps": 297,
+    "requests": 594,
+    "denied": 594,
+    "forced": 0,
+    "odd_exits": 3,
+    "speed_exits": 1,
+    "workspace_exits": 0,
+    "no_safe_action": 159
+   }
+  },
+  "7": {
+   "robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 225,
+   "odd_frac": 0.76,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.089,
+   "min_pair": [
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "entries_d_min": 1,
+   "entries_observable": 1,
+   "filter_h_min_m": -1.956,
+   "h_negative_s": 5.4,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     253.8,
+     "blind"
+    ],
+    [
+     265.0,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Barbie (Z6)": {
+     "t_first": 267.3,
+     "max_excursion_m": 0.1,
+     "fixes": 2
+    },
+    "Pembroke (Z3)": {
+     "t_first": 271.2,
+     "max_excursion_m": 0.12,
+     "fixes": 1
+    }
+   },
+   "stats": {
+    "steps": 225,
+    "requests": 450,
+    "denied": 450,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 162
+   }
+  },
+  "8": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 172,
+   "odd_frac": 0.86,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.506,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Dora (Z5)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -2.313,
+   "h_negative_s": 2.4,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     439.3,
+     "blind"
+    ],
+    [
+     452.3,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Barbie (Z6)": {
+     "t_first": 449.6,
+     "max_excursion_m": 0.13,
+     "fixes": 7
+    }
+   },
+   "stats": {
+    "steps": 172,
+    "requests": 516,
+    "denied": 516,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 96
+   }
+  },
+  "9": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 285,
+   "odd_frac": 1.0,
+   "denied_per_period": 0.0,
+   "min_pair_m": 0.527,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Dora (Z5)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": null,
+   "h_negative_s": 0.0,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     617.3,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Dora (Z5)": {
+     "t_first": 627.0,
+     "max_excursion_m": 0.09,
+     "fixes": 1
+    },
+    "Wakanda (Z4)": {
+     "t_first": 629.5,
+     "max_excursion_m": 0.05,
+     "fixes": 1
+    },
+    "Pembroke (Z3)": {
+     "t_first": 633.6,
+     "max_excursion_m": 0.35,
+     "fixes": 2
+    }
+   },
+   "stats": {
+    "steps": 285,
+    "requests": 855,
+    "denied": 855,
+    "forced": 0,
+    "odd_exits": 1,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 0
+   }
+  },
+  "10": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ],
+   "steps": 235,
+   "odd_frac": 0.809,
+   "denied_per_period": 0.978,
+   "min_pair_m": 0.465,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Dora (Z5)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -2.922,
+   "h_negative_s": 4.5,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     794.1,
+     "blind"
+    ],
+    [
+     803.2,
+     "blind"
+    ],
+    [
+     813.8,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Dora (Z5)": {
+     "t_first": 805.5,
+     "max_excursion_m": 0.06,
+     "fixes": 1
+    },
+    "Barbie (Z6)": {
+     "t_first": 806.0,
+     "max_excursion_m": 0.14,
+     "fixes": 11
+    },
+    "Pembroke (Z3)": {
+     "t_first": 815.3,
+     "max_excursion_m": 0.2,
+     "fixes": 2
+    }
+   },
+   "stats": {
+    "steps": 235,
+    "requests": 470,
+    "denied": 468,
+    "forced": 0,
+    "odd_exits": 3,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 134
+   }
+  },
+  "11": {
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "steps": 160,
+   "odd_frac": 0.925,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.243,
+   "min_pair": [
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 1,
+   "filter_h_min_m": -2.272,
+   "h_negative_s": 1.2,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1217.0,
+     "blind"
+    ],
+    [
+     1230.0,
+     "speed"
+    ]
+   ],
+   "box_exits": {
+    "Mermaid (Z10)": {
+     "t_first": 1225.5,
+     "max_excursion_m": 3.61,
+     "fixes": 9
+    },
+    "Frozen (Z9)": {
+     "t_first": 1226.7,
+     "max_excursion_m": 0.06,
+     "fixes": 1
+    }
+   },
+   "stats": {
+    "steps": 160,
+    "requests": 480,
+    "denied": 480,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 1,
+    "workspace_exits": 0,
+    "no_safe_action": 48
+   }
+  },
+  "12": {
+   "robots": [
+    "Frozen (Z9)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "steps": 256,
+   "odd_frac": 0.809,
+   "denied_per_period": 0.969,
+   "min_pair_m": 0.519,
+   "min_pair": [
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -2.843,
+   "h_negative_s": 4.9,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1401.9,
+     "blind"
+    ],
+    [
+     1417.0,
+     "speed"
+    ],
+    [
+     1418.9,
+     "speed"
+    ],
+    [
+     1420.2,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Sunset (Z7)": {
+     "t_first": 1401.9,
+     "max_excursion_m": 0.07,
+     "fixes": 1
+    }
+   },
+   "stats": {
+    "steps": 256,
+    "requests": 512,
+    "denied": 509,
+    "forced": 0,
+    "odd_exits": 4,
+    "speed_exits": 2,
+    "workspace_exits": 0,
+    "no_safe_action": 146
+   }
+  },
+  "13": {
+   "robots": [
+    "Frozen (Z9)",
+    "Midnight (Z1)"
+   ],
+   "steps": 156,
+   "odd_frac": 1.0,
+   "denied_per_period": 0.0,
+   "min_pair_m": Infinity,
+   "min_pair": [
+    null,
+    null
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": null,
+   "h_negative_s": 0.0,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1579.3,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Frozen (Z9)": {
+     "t_first": 1582.8,
+     "max_excursion_m": 0.16,
+     "fixes": 1
+    },
+    "Midnight (Z1)": {
+     "t_first": 1594.3,
+     "max_excursion_m": 0.52,
+     "fixes": 4
+    }
+   },
+   "stats": {
+    "steps": 156,
+    "requests": 156,
+    "denied": 156,
+    "forced": 0,
+    "odd_exits": 1,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 0
+   }
+  },
+  "14": {
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)"
+   ],
+   "steps": 103,
+   "odd_frac": 1.0,
+   "denied_per_period": 0.0,
+   "min_pair_m": Infinity,
+   "min_pair": [
+    null,
+    null
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": null,
+   "h_negative_s": 0.0,
+   "evade_commands": [],
+   "odd_events": [
+    [
+     1768.0,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Mermaid (Z10)": {
+     "t_first": 1774.7,
+     "max_excursion_m": 0.07,
+     "fixes": 1
+    }
+   },
+   "stats": {
+    "steps": 103,
+    "requests": 103,
+    "denied": 103,
+    "forced": 0,
+    "odd_exits": 1,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 0
+   }
+  }
+ }
+}

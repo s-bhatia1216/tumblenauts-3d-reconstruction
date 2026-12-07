@@ -31,6 +31,10 @@ class Bounds:
     dt_ctrl: float = 0.1            # s, filter period
     horizon: float = 3.0            # s, coast horizon checked by the filters
     heading_cone_deg: float = 15.0  # error of the robot's own heading estimate (onboard IMU; assumed)
+    workspace_margin_m: float = None  # ODD workspace monitor: a fix this far outside the arena box trips
+                                    # an exit (None = off). Net stretch on the flight tracks is <= 0.17 m.
+    workspace_persist_fixes: int = 5  # ... after this many consecutive fixes outside (stereo outliers on the
+                                    # flight tracks run <= 4 fixes; the p01 escape ran 22)
 
     @property
     def a_drag(self):

@@ -1,0 +1,132 @@
+{
+ "filter": "evade",
+ "source": "multicam",
+ "box": [
+  2.3,
+  2.0,
+  2.2
+ ],
+ "offset": [
+  0.35,
+  2.0,
+  0.2
+ ],
+ "parabolas": {
+  "7": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 255,
+   "odd_frac": 0.439,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.022,
+   "min_pair": [
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "entries_d_min": 1,
+   "entries_observable": 1,
+   "filter_h_min_m": -2.299,
+   "h_negative_s": 14.3,
+   "evade_commands": [
+    [
+     253.8,
+     "Dora (Z5)"
+    ],
+    [
+     253.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     255.8,
+     "Dora (Z5)"
+    ],
+    [
+     255.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     257.8,
+     "Dora (Z5)"
+    ],
+    [
+     258.4,
+     "Pembroke (Z3)"
+    ],
+    [
+     258.4,
+     "Wakanda (Z4)"
+    ],
+    [
+     259.8,
+     "Dora (Z5)"
+    ],
+    [
+     261.0,
+     "Pembroke (Z3)"
+    ],
+    [
+     261.8,
+     "Dora (Z5)"
+    ],
+    [
+     263.2,
+     "Wakanda (Z4)"
+    ],
+    [
+     263.3,
+     "Pembroke (Z3)"
+    ],
+    [
+     265.2,
+     "Wakanda (Z4)"
+    ],
+    [
+     265.3,
+     "Pembroke (Z3)"
+    ],
+    [
+     268.1,
+     "Dora (Z5)"
+    ],
+    [
+     268.1,
+     "Wakanda (Z4)"
+    ]
+   ],
+   "odd_events": [
+    [
+     267.0,
+     "blind"
+    ],
+    [
+     269.2,
+     "blind"
+    ]
+   ],
+   "box_exits": {
+    "Dora (Z5)": {
+     "t_first": 268.1,
+     "max_excursion_m": 0.14,
+     "fixes": 9
+    }
+   },
+   "stats": {
+    "steps": 255,
+    "requests": 765,
+    "denied": 765,
+    "forced": 0,
+    "odd_exits": 2,
+    "speed_exits": 0,
+    "workspace_exits": 0,
+    "no_safe_action": 143,
+    "recovery_burns": 16,
+    "fallback_uncertified": 143,
+    "evades": 16
+   }
+  }
+ }
+}

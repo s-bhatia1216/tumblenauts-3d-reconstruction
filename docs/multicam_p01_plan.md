@@ -643,6 +643,51 @@ was meant to produce. Parameters the filter now assumes: slew 1.0 s, cone
 30°, burn 1.0 s at each robot's measured thrust, lockout 2.0 s per command
 (slew + burn).
 
+### 2026-12-07 — the p01 escape as an ODD event: a workspace monitor
+
+What happened (six-camera track, box frame, `output/p01_multicam/poses3d.csv`):
+Barbie (Z6, the passive drifter) rises from z = 0.17 m at 950 s to 1.6 m at
+954 s, reverses, and accelerates diagonally toward the far corner, reaching
+**0.87 m/s** at 956.3 s — above the ODD speed bound v_max + ν = 0.81 m/s and
+far above anything a thruster can do (sim max 0.66 m/s): residual g during
+the pushover, not a push by a robot (nearest robot 0.43 m). It crosses the
+y = 2.0 m net plane at **956.95 s** at 0.78 m/s, reaches 1.38 m outside, and
+re-enters at 959.6 s. Dora and Pembroke press the same wall at 957.8–959.6 s
+to 0.15–0.17 m — that is net stretch, not escape. No filter can prevent this
+(a drifter takes no commands and the net is the designed boundary), so the
+question is detection: the midterm's ODD table lists the workspace as a
+fixed condition with no online monitor.
+
+Workspace monitor (`safety/base.py`, `Bounds.workspace_margin_m`,
+`workspace_persist_fixes`): a robot's fix outside the arena box by more
+than the margin, for N consecutive fixes, is an ODD exit (all coast, cause
+logged); the count resets on a fix inside. Choosing the parameters from the
+flight: net stretch on every track is ≤ 0.17 m, so margin 0.25 m; the real
+escape is 22 consecutive trusted fixes outside at > 0.25 m over 2.2 s, while
+every other excursion in the flight (legacy rod-pair tracks: p03 Pembroke
+0.89 m, p04 Barbie 1.33 m, p11 Mermaid 3.61 m, …) is a run of ≤ 4 fixes,
+mostly low-trust stereo outliers, so N = 5.
+
+Replay (`replay_flight.py --workspace-margin 0.25`, outputs `*_ws0.25.json`):
+
+| | trip | relative to the net crossing |
+|---|---|---|
+| speed monitor (already in the ODD) | 956.8 s | −0.15 s (the filter's own velocity estimate lags the smoother by ~0.8 s) |
+| workspace monitor, margin 0.25 m, N = 5 | 958.0 s | +1.0 s (+0.6 s is the margin, +0.4 s the persistence) |
+| false trips: p07 six-camera, all 14 legacy parabolas | none | |
+
+So on p01 the ODD was exited by speed 0.15 s before the crossing and would
+have been held by the workspace monitor through the excursion (all robots
+coast until a fix inside resets the count at 959.6 s; the next exit is a
+blind spot at 963.7 s). ODD exit on p01 rises from 25.7 % to 34.2 % of
+periods. The escape also shows why the near-net branch matters: Barbie
+re-enters at 0.55 m/s with a direction no fix could predict, which is
+exactly the "speed known, direction unknown" model. For the final report's
+ODD table: Workspace → online monitor "fix > 0.25 m outside the box for 5
+consecutive fixes", response "all coast, exit logged". Caveat: the monitor
+only exists where the six-camera product exists; on the legacy tracks the
+same escape is a single fix and would not trip it.
+
 ## 6. Decisions needed before implementation (answered 2026-12-03)
 
 1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for
