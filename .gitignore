@@ -11,3 +11,6 @@ docs/~$*
 output/p*_multicam/frames/
 output/p*_multicam/validation_runs/
 output/p*_multicam/job_*.log
+
+# per-job tqdm progress logs of the Monte Carlo sweep (results.json is committed)
+safety/out_v2/**/evaluate.log
