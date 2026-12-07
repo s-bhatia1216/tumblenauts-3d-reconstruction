@@ -12,6 +12,38 @@
   0.2
  ],
  "parabolas": {
+  "1": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 389,
+   "odd_frac": 0.257,
+   "denied_per_period": 0.481,
+   "min_pair_m": 0.798,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -3.402,
+   "h_negative_s": 28.9,
+   "evade_commands": [],
+   "stats": {
+    "steps": 389,
+    "requests": 1167,
+    "denied": 717,
+    "forced": 0,
+    "odd_exits": 4,
+    "speed_exits": 1,
+    "no_safe_action": 289,
+    "fallback_uncertified": 289,
+    "request_rejected": 289
+   }
+  },
   "7": {
    "robots": [
     "Barbie (Z6)",

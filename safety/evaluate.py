@@ -75,7 +75,7 @@ OVERRIDES = {}
 def make_filter(name, cfg):
     if name == "none":
         return None
-    b = Bounds.from_error_model(ERR, **OVERRIDES)
+    b = Bounds.from_error_model(ERR, **{k: v for k, v in OVERRIDES.items() if k != "evade_burn_s"})
     if cfg.error_scale != 1.0:
         pass  # the filter keeps its ODD assumptions; out-of-ODD runs test what happens when they are wrong
     if name in ("coast", "coast_strict"):
@@ -108,6 +108,8 @@ def run_episode(scenario, filt_name, seed, seconds):
     t_max = OVERRIDES.get("T_max", Bounds.from_error_model(ERR).T_max)
     params = dict(SCENARIOS[scenario])
     seconds = params.pop("_seconds", seconds)
+    if "evade_burn_s" in OVERRIDES:
+        params["evade_burn_s"] = OVERRIDES["evade_burn_s"]
     cfg = Config(blind_spots_json=BLIND, error_model_json=ERR, seed=seed,
                  unseen_fail_s=t_max, **params)
     filt = make_filter(filt_name, cfg)
@@ -175,6 +177,7 @@ def main():
     ap.add_argument("--out", default="safety/out")
     ap.add_argument("--horizon", type=float)
     ap.add_argument("--nu", type=float)
+    ap.add_argument("--evade-burn", type=float, help="burn length (s) of the commanded evade (sim and Filter E)")
     ap.add_argument("--save-episodes", action="store_true",
                     help="also store per-episode arrays in results.json (for error bars and paired tests)")
     args = ap.parse_args()
@@ -182,6 +185,8 @@ def main():
         OVERRIDES["horizon"] = args.horizon
     if args.nu is not None:
         OVERRIDES["nu"] = args.nu
+    if args.evade_burn is not None:
+        OVERRIDES["evade_burn_s"] = args.evade_burn
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     log = open(out / "evaluate.log", "w", buffering=1)

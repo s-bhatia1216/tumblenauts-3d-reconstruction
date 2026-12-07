@@ -521,6 +521,128 @@ impact includes the hit (small, it was pinned); heading error uniform in
 the cone; evade parameters (1.0 s slew, 30°) are still the uncalibrated
 assumptions from firmware week.
 
+### 2026-12-06/07 — Filter E v2 from the p07 lesson, every filter re-run on the real tracks and in simulation
+
+Commits `9d050b81` (filter) and the results commit that follows. Three
+changes to `safety/evade_filter.py`, each traceable to the 2026-12-05 night
+entry, plus one the changes exposed:
+
+1. **Longer burn, at the robot's own thrust.** Default 0.5 → **1.0 s** (not
+   the 2 s the p07 table suggested; see the ablation below), filter default
+   and `Config.evade_burn_s`. The evade's displacement uses the robot's
+   measured thrust (`rigs/zerog_fleet.json`, 0 for a drifter) as a lower
+   bound; the fleet maximum still bounds the adversarial growth terms.
+2. **Evader by counterfactual gain.** The recovery step scores every
+   (endangered robot, action) by the rise in that robot's worst *future*
+   margin — the part of the horizon the action can influence, t ≥ 0.1 s for
+   a burn, t ≥ 1.0 s for an evade — takes the largest first, then re-scores
+   with it fixed. Filter P keeps its rule (most-endangered robot first, each
+   taking its own best action), so the E–P difference is attributable.
+3. **Future window, not full-horizon minimum.** This is what the "low-trust
+   gate" turned out to be: the full-horizon minimum is pinned at t = 0 when
+   the present uncertainty (a low-trust fix is a 22 cm ball) already puts
+   the pair inside d_min, and no action changes t = 0, so the old rule never
+   commanded anything until the fix became trusted. There was no explicit
+   tier gate to remove.
+4. **Lockout.** A commanded maneuver is not re-issued while its slew + burn
+   is under way (the simulator restarts the slew on a new command, which
+   would have cancelled every burn longer than the 1 s re-decision).
+
+The evade ball is the robot's coast ball — wall logic included — plus the
+burn displacement on the centre and displacement × sin 30° on the radius:
+the same superposition as the flight counterfactual.
+
+**p07 in the loop, v2.** `safety/replay_evade.py --parabola 7`: the first
+command is now **Pembroke at t_ref 253.8 s**, the first control period in
+which the pair's coast barrier is negative, **8.5 s** before the recorded
+1.7 cm minimum (v1: Wakanda at 259.2 s, 3.1 s before). Superposition
+counterfactual for the maneuver as commanded (Pembroke, 1.0 s burn at
+9.81 mN, from the 255.8 s re-command, the earliest with a full track):
+coast-only 0.017 m → exact heading **0.296 m, 100 % of cone headings clear
+d_min**; with a 2.0 s burn 0.360–0.395 m. The one Wakanda command (258.4 s)
+clears on 25 % of headings; the gain rule prefers Pembroke whenever both
+are candidates and only falls to Wakanda while Pembroke is locked out.
+
+**Every filter on the p07 six-camera tracks** (`replay_flight.py --source
+multicam`, 255 control periods, ODD exit 44 % for all):
+
+| filter | thrust denied per period | h_min | commands |
+|---|---|---|---|
+| A coast, A strict, B reach, B strict, F strict, P | 100 % | −2.30 m (B: −1.27 m) | none |
+| F fleet (best effort) | 58 % | −2.30 m | grants the arg-max-margin joint action when nothing is certified |
+| E v2 | 100 % of requests | −2.30 m | 16 evades in 25 s; for the pair before contact: Pembroke 253.8, 255.8, 258.4, 261.0 s, Wakanda 258.4 s |
+
+Filter P issues no recovery burn on the real tracks because vision gives no
+heading (its burn ball grows isotropically and never improves a margin);
+the evade's commanded heading is what makes recovery possible without
+heading telemetry. On p01 (six cameras, 39 s) E v2 is in ODD exit 26 % of
+the time and issues 13 evades.
+
+**Simulation, all nine filters on the flight-grounded simulator**
+(`safety/sweep.py --out safety/out_v2`, 8 scenarios × 9 filters × 50 × 180 s,
+paired seeds 10000–10049, 57 min on 9 cores; `safety/out_v2/results.json`,
+`frontier.png`, `safety/compare_results.py` for the full table against the
+midterm). The Dec 2 re-run on the measured contact model covered only
+none/A/B/F; P, E and the strict variants ran on it here for the first time.
+Every filter except E reproduces its midterm numbers within paired-seed
+noise. E v2 (1.0 s burn):
+
+| scenario | E v1 (midterm) entries | E v2 entries | P entries | A entries | E v2 contacts (fast) | E v2 thrust refused | E v2 coverage (P) |
+|---|---|---|---|---|---|---|---|
+| nominal | 0.04 | **0.00** | 0.08 | 0.08 | 0.00 (0.00) | 11 % | 8.8 % (8.6 %) |
+| aggressive | – | **0.00** | 0.22 | 0.20 | 0.00 (0.00) | 12 % | 15.4 % (12.8 %) |
+| dense | 0.30 | **0.04** | 0.52 | 0.74 | 0.04 (0.04) | 35 % | 26.6 % (20.6 %) |
+| adversarial | 1.30 | **0.40** | 1.78 | 1.60 | 0.24 (0.18) | 46 % | 19.8 % (14.0 %) |
+| onboard | – | **0.00** | 0.12 | 0.20 | 0.00 (0.00) | 12 % | 15.5 % (13.0 %) |
+| out_of_odd | – | **0.00** | 0.14 | 0.12 | 0.00 (0.00) | 26 % | 10.5 % (15.0 %) |
+| arena | – | **0.68** | 0.30 | 0.26 | 1.74 (0.38) | 54 % | 0.8 % (0.7 %) |
+| flight | 0.00 | **0.00** | 0.00 | 0.00 | 0.00 (0.00) | 36 % | 2.3 % (1.8 %) |
+
+Paired Wilcoxon on proximity entries, E v2 against P: dense p = 0.001
+(0.04 vs 0.52), adversarial p < 0.001 (0.40 vs 1.78), nominal p = 0.046
+(0.00 vs 0.08). Against F strict, the safest midterm filter: dense p = 0.26
+(0.04 vs 0.10, at 35 % thrust refused instead of 99 %), adversarial
+p < 0.001 (0.40 vs 1.38). E v2 has the highest coverage of any filter in
+dense (26.6 %, no filter 25.6 %). (E v1 column from `safety/out_midterm/results.json`, which holds E for four
+scenarios only.) **Arena is the exception**: E v2 has 0.68 entries and
+1.74 contacts per episode against P's 0.30 / 0.56, but only 1 of 50 seed
+pairs differs (p = 0.32), i.e. one episode in which commanded evades under
+the unmodeled pendulum fed a string of contacts. The arena regime is outside
+the ODD (midterm Table I) and the pendulum must be modeled before any evade
+is commanded there. Caveat: 50 episodes; E v2's remaining
+entries in adversarial include 5 after a certified burn (to be checked
+against the error bound as in the midterm).
+
+**Burn-length ablation** (same E v2 selection, `--evade-burn`;
+`safety/out_v2/ablation_burn{0.5,1.0,2.0}_*`):
+
+| scenario | 0.5 s burn | 1.0 s burn (default) | 2.0 s burn |
+|---|---|---|---|
+| nominal | 0.08 entries, 0.00 fast, 41 % refused | 0.00 entries, 0.00 fast, 11 % refused | 0.02 entries, 0.00 fast, 11 % refused |
+| aggressive | 0.00 entries, 0.00 fast, 11 % refused | 0.00 entries, 0.00 fast, 12 % refused | 0.10 entries, 0.02 fast, 19 % refused |
+| dense | 0.10 entries, 0.02 fast, 30 % refused | 0.04 entries, 0.04 fast, 35 % refused | 0.24 entries, 0.08 fast, 42 % refused |
+| adversarial | 1.04 entries, 0.54 fast, 47 % refused | 0.40 entries, 0.18 fast, 46 % refused | 0.58 entries, 0.48 fast, 46 % refused |
+| onboard | – | 0.00 entries, 0.00 fast, 12 % refused | 0.08 entries, 0.04 fast, 19 % refused |
+| out_of_odd | – | 0.00 entries, 0.00 fast, 26 % refused | 0.00 entries, 0.00 fast, 28 % refused |
+| arena | – | 0.68 entries, 0.38 fast, 54 % refused | 0.34 entries, 0.22 fast, 43 % refused |
+| flight | 0.00 entries, 0.00 fast, 39 % refused | 0.00 entries, 0.00 fast, 36 % refused | 0.00 entries, 0.00 fast, 33 % refused |
+
+So the p07 lesson "burn ≥ 2 s" was half right: 0.5 s is too short
+everywhere, but 2 s makes the evader fast enough to raise contact speeds
+and entries with third robots in the 6-robot scenario, and the real p07
+contact clears with 1 s because v2 commands 8.5 s early. The 2 s row is
+kept as `ablation_burn2.0_*`. Videos: `safety/out_v2/videos/` (P vs E v2 on
+the midterm's adversarial seed 10000; the dense seed 10001 forced-collision
+window, where P takes 2 entries and E v2 none — rendered with the 2 s burn).
+
+**For firmware testing (2026-12-07).** The live loop
+(`realtime/live_loop.py`) runs the coast barrier and only gates thrust
+(`SAFETY <mask>`); an evade needs a second protocol word carrying a robot id
+and a heading, and the A2 slew calibration (1.0 s, 30°) that firmware week
+was meant to produce. Parameters the filter now assumes: slew 1.0 s, cone
+30°, burn 1.0 s at each robot's measured thrust, lockout 2.0 s per command
+(slew + burn).
+
 ## 6. Decisions needed before implementation (answered 2026-12-03)
 
 1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for

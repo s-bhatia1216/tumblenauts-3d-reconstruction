@@ -227,7 +227,7 @@ def main():
     ap.add_argument("--pair", nargs=2, default=["Wakanda (Z4)", "Pembroke (Z3)"])
     ap.add_argument("--reorient", type=float, default=1.0)
     ap.add_argument("--cone", type=float, default=30.0)
-    ap.add_argument("--burn", type=float, default=2.0, help="burn length the in-the-loop filter assumes")
+    ap.add_argument("--burn", type=float, default=1.0, help="burn length the in-the-loop filter assumes")
     ap.add_argument("--burns", nargs="*", type=float, default=[0.5, 1.0, 2.0, 4.0, 8.0])
     ap.add_argument("--leads", nargs="*", type=float, default=[1, 2, 3, 4, 5, 6, 8, 10, 12])
     ap.add_argument("--out", default="safety/out_flight_replay")

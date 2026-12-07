@@ -41,9 +41,12 @@ contact (docs/multicam_p01_plan.md, 2026-12-05):
 
 Only the issue is committed: during the slew the robot truly coasts (so the
 fallback model stays valid), and the post-slew burn is re-filtered as a
-normal request along the new heading. burn_s defaults to 2.0 s: at 9 mN a
+normal request along the new heading. burn_s defaults to 1.0 s: at 9 mN a
 0.5 s burn is 0.03 m/s of delta-v, which cannot move a robot out of the way
-in the lead time the cameras give.
+in the lead time the cameras give; 2.0 s makes the evader fast enough to
+raise contact speeds and entries with third robots (dense: 0.24 vs 0.04
+entries/episode at 1.0 s), and 1.0 s clears the real p07 contact from the
+v2 command time (safety/out_v2, 2026-12-07).
 """
 
 import numpy as np
@@ -57,7 +60,7 @@ class EvadeFilter(PriorityFilter):
     name = "fleet_evade"
 
     def __init__(self, bounds, n, arena=(2.0, 2.0, 2.0), radius=0.0451, restitution=0.5, tol=0.01,
-                 reorient_s=1.0, cone_deg=30.0, burn_s=2.0, thrust_n=None, mass_kg=MASS_KG):
+                 reorient_s=1.0, cone_deg=30.0, burn_s=1.0, thrust_n=None, mass_kg=MASS_KG):
         super().__init__(bounds, n, arena, radius, restitution, tol)
         self.reorient_s, self.cone_deg, self.burn_s = reorient_s, cone_deg, burn_s
         # per-robot burn acceleration for the evade: measured thrust when known

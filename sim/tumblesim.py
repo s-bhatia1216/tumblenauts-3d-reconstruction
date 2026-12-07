@@ -65,7 +65,7 @@ class Config:
     # --- commanded evasive tumble (flywheel reorientation; ASSUMED until firmware tests) ---
     evade_reorient_s: float = 1.0           # time to slew to a commanded heading
     evade_cone_deg: float = 30.0            # heading error after the slew
-    evade_burn_s: float = 2.0               # burn length after the slew (0.5 until 2026-12-06; see safety/evade_filter.py)
+    evade_burn_s: float = 1.0               # burn length after the slew (0.5 until 2026-12-06; ablation in safety/evade_filter.py)
     thrust_max_n: float = 0.014             # paper: up to 14 mN (worst case for safety bounds)
     drag_coeff: float = 0.0284              # quadratic drag per mass [1/m]: 82 cm/s terminal at 3.06 mN
     run_s: float = 15.0                     # run phase, fitted to paper Fig. 4C (motion/run_tumble_fit.json)

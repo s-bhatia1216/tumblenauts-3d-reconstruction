@@ -12,6 +12,108 @@
   0.2
  ],
  "parabolas": {
+  "1": {
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "steps": 389,
+   "odd_frac": 0.257,
+   "denied_per_period": 1.0,
+   "min_pair_m": 0.798,
+   "min_pair": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)"
+   ],
+   "entries_d_min": 0,
+   "entries_observable": 0,
+   "filter_h_min_m": -3.402,
+   "h_negative_s": 28.9,
+   "evade_commands": [
+    [
+     932.8,
+     "Dora (Z5)"
+    ],
+    [
+     935.1,
+     "Wakanda (Z4)"
+    ],
+    [
+     935.2,
+     "Pembroke (Z3)"
+    ],
+    [
+     936.4,
+     "Dora (Z5)"
+    ],
+    [
+     937.1,
+     "Wakanda (Z4)"
+    ],
+    [
+     937.2,
+     "Pembroke (Z3)"
+    ],
+    [
+     947.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     949.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     951.2,
+     "Wakanda (Z4)"
+    ],
+    [
+     951.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     953.4,
+     "Wakanda (Z4)"
+    ],
+    [
+     953.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     955.4,
+     "Wakanda (Z4)"
+    ],
+    [
+     956.4,
+     "Dora (Z5)"
+    ],
+    [
+     959.9,
+     "Dora (Z5)"
+    ],
+    [
+     960.7,
+     "Pembroke (Z3)"
+    ],
+    [
+     962.6,
+     "Wakanda (Z4)"
+    ]
+   ],
+   "stats": {
+    "steps": 389,
+    "requests": 1167,
+    "denied": 1167,
+    "forced": 0,
+    "odd_exits": 4,
+    "speed_exits": 1,
+    "no_safe_action": 289,
+    "recovery_burns": 17,
+    "fallback_uncertified": 289,
+    "evades": 17
+   }
+  },
   "7": {
    "robots": [
     "Barbie (Z6)",
@@ -41,11 +143,19 @@
      "Pembroke (Z3)"
     ],
     [
-     256.8,
+     255.8,
      "Dora (Z5)"
     ],
     [
-     256.8,
+     255.8,
+     "Pembroke (Z3)"
+    ],
+    [
+     257.8,
+     "Dora (Z5)"
+    ],
+    [
+     258.4,
      "Pembroke (Z3)"
     ],
     [
@@ -57,28 +167,36 @@
      "Dora (Z5)"
     ],
     [
-     260.8,
+     261.0,
      "Pembroke (Z3)"
+    ],
+    [
+     261.8,
+     "Dora (Z5)"
     ],
     [
      263.2,
      "Wakanda (Z4)"
     ],
     [
-     263.8,
+     263.3,
      "Pembroke (Z3)"
     ],
     [
-     266.2,
+     265.2,
      "Wakanda (Z4)"
     ],
     [
-     266.8,
+     265.3,
      "Pembroke (Z3)"
     ],
     [
      268.1,
      "Dora (Z5)"
+    ],
+    [
+     268.1,
+     "Wakanda (Z4)"
     ]
    ],
    "stats": {
@@ -89,9 +207,9 @@
     "odd_exits": 2,
     "speed_exits": 0,
     "no_safe_action": 143,
-    "recovery_burns": 12,
+    "recovery_burns": 16,
     "fallback_uncertified": 143,
-    "evades": 12
+    "evades": 16
    }
   }
  }

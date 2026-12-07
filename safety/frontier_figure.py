@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 import numpy as np
 
 matplotlib.use("Agg")
@@ -51,6 +52,9 @@ def main(path, out=None):
         ax.set_xlim(-5, 105)
         if sc == "adversarial":
             ax.set_yscale("log")
+            ax.set_yticks([0.3, 0.5, 1, 2, 4, 8])
+            ax.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+            ax.get_yaxis().set_minor_formatter(matplotlib.ticker.NullFormatter())
     axes[0].set_ylabel("proximity entries per episode")
     n = next(iter(next(iter(res.values())).values()))["episodes"]
     fig.suptitle(f"Safety against mobility, {n} episodes x 180 s (lower-left is better)", x=0.01, ha="left")
