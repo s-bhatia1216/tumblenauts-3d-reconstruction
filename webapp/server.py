@@ -14,7 +14,7 @@ Data layout (all under output/p<NN>_multicam/):
     poses3d.csv, trajectories.json, report.json
 
 Usage:
-    python webapp/server.py --parabola 1          # http://127.0.0.1:8765
+    python webapp/server.py --parabola 1          # http://127.0.0.1:8765 ; dropdown or ?p=N switches parabola
 """
 import argparse
 import csv
@@ -41,8 +41,44 @@ COLORS = {"Pembroke (Z3)": "#2b8cff", "Wakanda (Z4)": "#ff3d1f", "Dora (Z5)": "#
           "Baja (Z8)": "#c48a3a"}
 
 app = FastAPI(title="tumblenauts multicam")
-STATE = {}
+STATE = {"ctx": {}, "default": 1}
 JOBS = {}
+
+
+def parabola_status(n):
+    out = ROOT / f"output/p{n:02d}_multicam"
+    log = ROOT / f"logs/p{n:02d}_pipeline.log"
+    stage = None
+    if log.exists():
+        lines = [ln for ln in log.read_text().splitlines() if ln.strip()]
+        stages = [ln.strip("= ").split(":")[0] for ln in lines if ln.startswith("==")]
+        stage = stages[-1] if stages else "starting"
+        if lines and "FAILED" in lines[-1]:
+            stage = f"failed at {stage}"
+        elif lines and "PIPELINE DONE" in lines[-1]:
+            stage = "done"
+    return {"poses3d": (out / "poses3d.csv").exists(), "frames": (out / "frames").exists(),
+            "legacy_tracks": (ROOT / f"tracks/vej02_tracks/p{n:02d}.csv").exists(), "stage": stage}
+
+
+def get_ctx(p=None):
+    """Context for parabola p (query param), cached; the app serves every parabola at once."""
+    n = STATE["default"] if p is None else int(p)
+    if n not in STATE["ctx"]:
+        try:
+            STATE["ctx"][n] = load_context(n)
+        except StopIteration:
+            raise HTTPException(404, f"no parabola {n}")
+    return STATE["ctx"][n]
+
+
+@app.get("/api/parabolas")
+def parabolas():
+    table = json.loads((ROOT / "rigs/vej02_parabolas.json").read_text())["parabolas"]
+    return {"default": STATE["default"],
+            "parabolas": [{"parabola": q["parabola"], "half": q["half"],
+                           "window_s": round(q["ref_end_s"] - q["ref_start_s"], 1), **parabola_status(q["parabola"])}
+                          for q in table]}
 
 
 def load_context(n):
@@ -101,8 +137,8 @@ def favicon():
 
 
 @app.get("/api/meta")
-def meta():
-    ctx = STATE["ctx"]
+def meta(p: int = None):
+    ctx = get_ctx(p)
     para = ctx["para"]
     return {"parabola": ctx["n"], "half": para["half"],
             "ref_start_s": para["ref_start_s"], "ref_end_s": para["ref_end_s"],
@@ -113,9 +149,9 @@ def meta():
 
 
 @app.get("/api/tracks2d/{cam}")
-def tracks2d(cam: str):
+def tracks2d(cam: str, p: int = None):
     """Per-frame boxes for one camera, in 4K pixels, on the reference clock."""
-    ctx = STATE["ctx"]
+    ctx = get_ctx(p)
     if cam not in CAMS:
         raise HTTPException(404)
     off = ctx["sync"][cam]["offset"]
@@ -143,8 +179,8 @@ def tracks2d(cam: str):
 
 
 @app.get("/api/poses3d")
-def poses3d():
-    ctx = STATE["ctx"]
+def poses3d(p: int = None):
+    ctx = get_ctx(p)
     f = ctx["out"] / "poses3d.csv"
     rows = []
     if f.exists():
@@ -159,8 +195,8 @@ def poses3d():
 
 
 @app.get("/api/bodycam_pose")
-def bodycam_pose():
-    ctx = STATE["ctx"]
+def bodycam_pose(p: int = None):
+    ctx = get_ctx(p)
     f = ctx["out"] / "cams/body_cam/pose.csv"
     if not f.exists():
         return {"rows": []}
@@ -181,14 +217,14 @@ def read_annotations(ctx):
 
 
 @app.get("/api/annotations")
-def annotations():
-    return read_annotations(STATE["ctx"])
+def annotations(p: int = None):
+    return read_annotations(get_ctx(p))
 
 
 @app.post("/api/annotations")
-def add_annotation(a: dict):
+def add_annotation(a: dict, p: int = None):
     """{cam, frame, t_ref, action: add|relabel|delete|not_robot, robot, box?, from_robot?, note?}"""
-    ctx = STATE["ctx"]
+    ctx = get_ctx(p)
     for k in ("cam", "frame", "action"):
         if k not in a:
             raise HTTPException(400, f"missing {k}")
@@ -200,16 +236,17 @@ def add_annotation(a: dict):
 
 
 @app.delete("/api/annotations/{aid}")
-def undo_annotation(aid: str):
-    ctx = STATE["ctx"]
+def undo_annotation(aid: str, p: int = None):
+    ctx = get_ctx(p)
     f = ctx["out"] / "annotations.jsonl"
     keep = [a for a in read_annotations(ctx) if a["id"] != aid]
     f.write_text("".join(json.dumps(a) + "\n" for a in keep))
     return {"removed": aid, "remaining": len(keep)}
 
 
-def run_job(name, cmd):
-    log = STATE["ctx"]["out"] / f"job_{name}.log"
+def run_job(ctx, name, cmd):
+    log = ctx["out"] / f"job_{name}.log"
+    name = f"p{ctx['n']:02d}:{name}"
     JOBS[name] = {"status": "running", "started": time.time(), "log": str(log), "cmd": cmd}
 
     def go():
@@ -222,12 +259,12 @@ def run_job(name, cmd):
 
 
 @app.post("/api/jobs/recompute")
-def recompute():
+def recompute(p: int = None):
     """Merge annotations into tracks2d, then re-run the multi-view solver."""
-    ctx = STATE["ctx"]
+    ctx = get_ctx(p)
     n = ctx["n"]
-    if JOBS.get("recompute", {}).get("status") == "running":
-        return JOBS["recompute"]
+    if JOBS.get(f"p{n:02d}:recompute", {}).get("status") == "running":
+        return JOBS[f"p{n:02d}:recompute"]
     extra = []
     pose = ctx["out"] / "cams/body_cam/pose.csv"
     if pose.exists():
@@ -247,13 +284,13 @@ def recompute():
            PY, "reconstruction/multiview_tracks.py", "--parabola", str(n),
            "--obs-root", f"output/p{n:02d}_multicam/tracks2d", "--det-root", det_root,
            "--grid-dt", grid, *extra]
-    return run_job("recompute", ["bash", "-c", " ".join(cmd)])
+    return run_job(ctx, "recompute", ["bash", "-c", " ".join(cmd)])
 
 
 @app.post("/api/jobs/propagate")
-def propagate(a: dict):
+def propagate(a: dict, p: int = None):
     """{cam, frame, robot, box, forward_s?, backward_s?}: SAM 2 from a human box."""
-    ctx = STATE["ctx"]
+    ctx = get_ctx(p)
     n = ctx["n"]
     for k in ("cam", "frame", "robot", "box"):
         if k not in a:
@@ -273,13 +310,13 @@ def propagate(a: dict):
            "--out", f"output/p{n:02d}_multicam/prop/{cam}", "--id", aid]
     if (ROOT / "models/sam3.pt").exists():
         cmd += ["--sam3", "models/sam3.pt"]
-    return run_job(f"propagate_{aid}", cmd)
+    return run_job(ctx, f"propagate_{aid}", cmd)
 
 
 @app.get("/api/prop/{cam}")
-def prop_rows(cam: str):
+def prop_rows(cam: str, p: int = None):
     """Propagated rows for a camera (for the overlay), on the reference clock."""
-    ctx = STATE["ctx"]
+    ctx = get_ctx(p)
     off = ctx["sync"][cam]["offset"]
     rows = []
     for pf in sorted((ctx["out"] / "prop" / cam).glob("*.csv")):
@@ -292,9 +329,13 @@ def prop_rows(cam: str):
 
 
 @app.get("/api/jobs")
-def jobs():
+def jobs(p: int = None):
     out = {}
+    pre = f"p{get_ctx(p)['n']:02d}:"
     for k, v in JOBS.items():
+        if not k.startswith(pre):
+            continue
+        k = k[len(pre):]
         tail = ""
         if Path(v["log"]).exists():
             tail = Path(v["log"]).read_text()[-2000:]
@@ -303,13 +344,14 @@ def jobs():
 
 
 @app.get("/api/export/poses3d.csv")
-def export_poses():
-    f = STATE["ctx"]["out"] / "poses3d.csv"
+def export_poses(p: int = None):
+    ctx = get_ctx(p)
+    f = ctx["out"] / "poses3d.csv"
     if not f.exists():
         raise HTTPException(404)
     # read the bytes first: FileResponse's Content-Length races a recompute rewriting the file
     return Response(f.read_bytes(), media_type="text/csv",
-                    headers={"Content-Disposition": f'attachment; filename="p{STATE["ctx"]["n"]:02d}_poses3d.csv"'})
+                    headers={"Content-Disposition": f'attachment; filename="p{ctx["n"]:02d}_poses3d.csv"'})
 
 
 def main():
@@ -317,13 +359,14 @@ def main():
     ap.add_argument("--parabola", type=int, default=1)
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
-    STATE["ctx"] = load_context(args.parabola)
-    frames = STATE["ctx"]["out"] / "frames"
-    frames.mkdir(parents=True, exist_ok=True)
-    app.mount("/frames", StaticFiles(directory=str(frames)), name="frames")
+    STATE["default"] = args.parabola
+    ctx = get_ctx(args.parabola)
+    (ROOT / "output").mkdir(exist_ok=True)
+    app.mount("/output", StaticFiles(directory=str(ROOT / "output")), name="output")
     app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
     import uvicorn
-    print(f"p{args.parabola:02d}: cameras with proxy frames: {sorted(STATE['ctx']['cams'])}")
+    print(f"p{args.parabola:02d}: cameras with proxy frames: {sorted(ctx['cams'])}; "
+          f"every parabola is served, pick one in the page's dropdown (?p=N)")
     print(f"open http://127.0.0.1:{args.port}")
     uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 

@@ -52,6 +52,7 @@
 <body>
 <header>
   <h1 id="title">Tumblenauts multicam</h1>
+    <label style="margin-left:12px">parabola <select id="paraSel"></select></label>
   <button id="play">Play</button>
   <label>speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select></label>
   <span id="tlabel" style="font-variant-numeric:tabular-nums"></span>
@@ -83,7 +84,7 @@
       </div>
       <div class="row">
         <button id="recompute" class="primary">Recompute 3D</button>
-        <a href="/api/export/poses3d.csv">Download poses3d.csv</a>
+        <a id="export" href="/api/export/poses3d.csv">Download poses3d.csv</a>
         <span id="jobstate" style="color:var(--muted)"></span>
       </div>
       <div id="log"></div>
@@ -138,12 +139,26 @@ const S = { t:0, playing:false, mode:'view', meta:null, tracks:{}, poses:[], byR
             frames:{}, imgCache:new Map(), drag:null, lastTick:0 };
 
 const $ = s => document.querySelector(s);
-const api = (p, o) => fetch(p, o).then(r => r.json());
+const P = new URLSearchParams(location.search).get('p');
+const withP = u => P === null ? u : u + (u.includes('?') ? '&' : '?') + 'p=' + P;
+const api = (p, o) => fetch(withP(p), o).then(r => r.json());
+async function loadParabolas() {
+  const d = await api('/api/parabolas');
+  const cur = P === null ? d.default : +P;
+  $('#paraSel').innerHTML = d.parabolas.map(q => {
+    const st = q.poses3d ? '6-cam' : (q.stage ? 'running: ' + q.stage : (q.legacy_tracks ? 'legacy only' : 'no product'));
+    return `<option value="${q.parabola}" ${q.parabola === cur ? 'selected' : ''}>p${String(q.parabola).padStart(2,'0')} · ${q.half} · ${q.window_s} s · ${st}</option>`;
+  }).join('');
+  $('#paraSel').onchange = e => { location.search = '?p=' + e.target.value; };
+}
 
 async function load() {
+  loadParabolas();
   S.meta = await api('/api/meta');
+  S.outBase = `/output/p${String(S.meta.parabola).padStart(2,'0')}_multicam/frames/`;
   const m = S.meta;
   $('#title').textContent = `p${String(m.parabola).padStart(2,'0')} · ${m.half} · 0g ${m.ref_start_s}–${m.ref_end_s} s`;
+  $('#export').href = withP('/api/export/poses3d.csv');
   S.t0 = m.ref_start_s - m.pad_s; S.t1 = m.ref_end_s + m.pad_s; S.t = m.ref_start_s;
   $('#robots').innerHTML = m.robots.map(r => `<span><i class="dot" style="background:${m.colors[r]}"></i>${r.split(' ')[0]}</span>`).join('');
   $('#robotSel').innerHTML = m.robots.map(r => `<option>${r}</option>`).join('');
@@ -202,7 +217,7 @@ function srcFrame(cam, t) { const c = S.meta.cameras[cam]; return Math.round((t 
 function getImage(cam, k) {
   const key = `${cam}/${String(k).padStart(5,'0')}.jpg`;
   if (S.imgCache.has(key)) return S.imgCache.get(key);
-  const im = new Image(); im.src = `/frames/${key}`; im.onload = () => render();
+  const im = new Image(); im.src = S.outBase + key; im.onload = () => render();
   S.imgCache.set(key, im);
   if (S.imgCache.size > 600) S.imgCache.delete(S.imgCache.keys().next().value);
   return im;

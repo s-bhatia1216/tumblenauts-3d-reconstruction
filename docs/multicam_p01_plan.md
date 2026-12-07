@@ -688,6 +688,23 @@ consecutive fixes", response "all coast, exit logged". Caveat: the monitor
 only exists where the six-camera product exists; on the legacy tracks the
 same escape is a single fix and would not trip it.
 
+### 2026-12-07 — every parabola in the web app; six-camera batch over the flight
+
+`webapp/server.py` now serves every parabola from one process: a **parabola
+dropdown** in the header (or `?p=N`) switches; every API route takes `p`,
+frames are served from `/output/pNN_multicam/frames/`, jobs are keyed per
+parabola, and `/api/parabolas` reports each parabola's state (6-cam product,
+pipeline stage if running, legacy only). Start as before:
+`python webapp/server.py --parabola 1 --port 8765`.
+
+The six-camera pipeline is running over the 14 parabolas that only had the
+legacy product (`experiments/run_all_parabolas.py`, started 2026-12-07
+05:44, sequential, order p00, p02–p06, p08–p15; ~2 h per parabola from p07's
+timings scaled by window length, so ~35–40 h). Progress:
+`python experiments/run_all_parabolas.py --progress` or
+`tail -f logs/batch_parabolas.log`; the dropdown shows "running: <stage>"
+until a parabola's `poses3d.csv` lands, then "6-cam".
+
 ## 6. Decisions needed before implementation (answered 2026-12-03)
 
 1. Parabola: **p01** (escape + Barbie + all four round-1 robots), or p07 for
