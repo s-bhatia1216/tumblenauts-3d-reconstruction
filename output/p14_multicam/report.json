@@ -1,0 +1,116 @@
+{
+ "parabola": 14,
+ "half": "half2",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Frozen (Z9)": {
+   "tiers": {
+    "gated_fixes": 19,
+    "pnp": 228,
+    "stereo_polka": 364,
+    "single_ray": 164,
+    "stereo_mixed": 52,
+    "stereo_rod": 59,
+    "interp": 4,
+    "gated_measurements": 12
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 100.0,
+   "attitude_fixes": 1059
+  },
+  "Mermaid (Z10)": {
+   "tiers": {
+    "gated_fixes": 4,
+    "stereo_polka": 347,
+    "single_ray": 129,
+    "stereo_mixed": 90,
+    "pnp": 129,
+    "interp": 54,
+    "stereo_rod": 88,
+    "gated_measurements": 37
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 94.5,
+   "attitude_fixes": 575
+  },
+  "Midnight (Z1)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 180,
+    "stereo_polka": 157,
+    "single_ray": 199,
+    "stereo_mixed": 160,
+    "stereo_rod": 4,
+    "interp": 20,
+    "gated_measurements": 0
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 95.3,
+   "attitude_fixes": 375
+  },
+  "Sunset (Z7)": {
+   "tiers": {
+    "gated_fixes": 7,
+    "stereo_polka": 234,
+    "pnp": 16,
+    "single_ray": 52,
+    "stereo_mixed": 38,
+    "interp": 86,
+    "gated_measurements": 38
+   },
+   "n_segments": 7,
+   "coverage_0g_pct": 46.1,
+   "attitude_fixes": 662
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Sunset (Z7)": 23,
+   "Mermaid (Z10)": 10
+  },
+  "pink_rod": {
+   "Mermaid (Z10)": 28
+  },
+  "blue_polka": {
+   "Sunset (Z7)": 54,
+   "Mermaid (Z10)": 58,
+   "Midnight (Z1)": 17,
+   "Frozen (Z9)": 23
+  },
+  "pink_polka": {
+   "Sunset (Z7)": 10,
+   "Midnight (Z1)": 17,
+   "Frozen (Z9)": 7
+  },
+  "black_polka": {
+   "Mermaid (Z10)": 4,
+   "Midnight (Z1)": 131,
+   "Frozen (Z9)": 4
+  },
+  "body_cam": {
+   "Mermaid (Z10)": 79,
+   "Sunset (Z7)": 9,
+   "Midnight (Z1)": 83,
+   "Frozen (Z9)": 24
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 73,
+  "matched": 54,
+  "unmatched": 19,
+  "max_dist_m": 0.19529
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 348,
+  "median": 0.1282,
+  "p95": 0.35
+ }
+}

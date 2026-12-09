@@ -1,0 +1,109 @@
+{
+ "parabola": 5,
+ "half": "half1",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Barbie (Z6)": {
+   "tiers": {
+    "gated_fixes": 12,
+    "stereo_polka": 125,
+    "stereo_mixed": 247,
+    "stereo_rod": 148,
+    "single_ray": 86,
+    "pnp": 124,
+    "interp": 24,
+    "gated_measurements": 30
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 94.0,
+   "attitude_fixes": 929
+  },
+  "Dora (Z5)": {
+   "tiers": {
+    "gated_fixes": 1,
+    "stereo_polka": 262,
+    "stereo_mixed": 222,
+    "stereo_rod": 92,
+    "single_ray": 61,
+    "interp": 18,
+    "pnp": 19,
+    "gated_measurements": 18
+   },
+   "n_segments": 4,
+   "coverage_0g_pct": 84.8,
+   "attitude_fixes": 975
+  },
+  "Pembroke (Z3)": {
+   "tiers": {
+    "gated_fixes": 24,
+    "pnp": 142,
+    "single_ray": 201,
+    "stereo_polka": 26,
+    "stereo_mixed": 194,
+    "stereo_rod": 253,
+    "gated_measurements": 25
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 100.0,
+   "attitude_fixes": 368
+  },
+  "Wakanda (Z4)": {
+   "tiers": {
+    "gated_fixes": 18,
+    "pnp": 143,
+    "single_ray": 332,
+    "interp": 37,
+    "stereo_rod": 40,
+    "stereo_mixed": 36,
+    "gated_measurements": 12
+   },
+   "n_segments": 4,
+   "coverage_0g_pct": 65.0,
+   "attitude_fixes": 141
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Dora (Z5)": 34,
+   "Barbie (Z6)": 15
+  },
+  "pink_rod": {
+   "Wakanda (Z4)": 49,
+   "Barbie (Z6)": 4,
+   "Pembroke (Z3)": 6
+  },
+  "blue_polka": {
+   "Barbie (Z6)": 70,
+   "Dora (Z5)": 16,
+   "Pembroke (Z3)": 85,
+   "Wakanda (Z4)": 63
+  },
+  "pink_polka": {
+   "Dora (Z5)": 2
+  },
+  "body_cam": {
+   "Dora (Z5)": 4,
+   "Barbie (Z6)": 26,
+   "Pembroke (Z3)": 4
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 178,
+  "matched": 143,
+  "unmatched": 35,
+  "max_dist_m": 0.14879
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 791,
+  "median": 0.1002,
+  "p95": 0.3434
+ }
+}

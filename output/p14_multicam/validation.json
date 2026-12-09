@@ -1,0 +1,262 @@
+{
+ "parabola": 14,
+ "grid_dt": 0.04,
+ "rig": "rigs/p14_rig_solution_refined.json",
+ "n_rows": 2854,
+ "n_truth": 151,
+ "tier_error_vs_rod_truth_m": {
+  "stereo_polka": {
+   "n": 35,
+   "median": 0.2397,
+   "p95": 0.3386,
+   "frac_within_own_e95": 1.0
+  },
+  "pnp": {
+   "n": 23,
+   "median": 0.2211,
+   "p95": 0.9345,
+   "frac_within_own_e95": 0.609
+  },
+  "single_ray": {
+   "n": 25,
+   "median": 0.2548,
+   "p95": 0.3265,
+   "frac_within_own_e95": 1.0
+  },
+  "interp": {
+   "n": 21,
+   "median": 0.6319,
+   "p95": 0.8414,
+   "frac_within_own_e95": 0.0
+  }
+ },
+ "leave_one_camera_out_perp_m": {
+  "blue_rod": {
+   "n": 608,
+   "median": 0.3326,
+   "p95": 1.0271,
+   "by_tier": {
+    "pnp": {
+     "n": 132,
+     "median": 0.0731
+    },
+    "stereo_polka": {
+     "n": 205,
+     "median": 0.6097
+    },
+    "stereo_mixed": {
+     "n": 101,
+     "median": 0.038
+    },
+    "single_ray": {
+     "n": 127,
+     "median": 0.49
+    },
+    "interp": {
+     "n": 43,
+     "median": 0.6619
+    }
+   }
+  },
+  "pink_rod": {
+   "n": 335,
+   "median": 0.1918,
+   "p95": 1.4665,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 80,
+     "median": 0.1082
+    },
+    "single_ray": {
+     "n": 76,
+     "median": 0.2986
+    },
+    "pnp": {
+     "n": 119,
+     "median": 0.1485
+    },
+    "stereo_polka": {
+     "n": 34,
+     "median": 1.2202
+    },
+    "interp": {
+     "n": 26,
+     "median": 0.1975
+    }
+   }
+  },
+  "blue_polka": {
+   "n": 828,
+   "median": 0.3245,
+   "p95": 0.7432,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 129,
+     "median": 0.5025
+    },
+    "single_ray": {
+     "n": 198,
+     "median": 0.3644
+    },
+    "pnp": {
+     "n": 55,
+     "median": 0.3105
+    },
+    "stereo_polka": {
+     "n": 408,
+     "median": 0.3058
+    },
+    "interp": {
+     "n": 30,
+     "median": 0.2465
+    },
+    "stereo_rod": {
+     "n": 8,
+     "median": 0.5165
+    }
+   }
+  },
+  "pink_polka": {
+   "n": 1326,
+   "median": 0.1756,
+   "p95": 0.5275,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 417,
+     "median": 0.297
+    },
+    "pnp": {
+     "n": 388,
+     "median": 0.1674
+    },
+    "single_ray": {
+     "n": 300,
+     "median": 0.1359
+    },
+    "stereo_mixed": {
+     "n": 122,
+     "median": 0.0794
+    },
+    "stereo_rod": {
+     "n": 39,
+     "median": 0.107
+    },
+    "interp": {
+     "n": 60,
+     "median": 0.2355
+    }
+   }
+  },
+  "black_polka": {
+   "n": 1297,
+   "median": 0.1177,
+   "p95": 0.514,
+   "by_tier": {
+    "pnp": {
+     "n": 449,
+     "median": 0.0912
+    },
+    "single_ray": {
+     "n": 215,
+     "median": 0.0974
+    },
+    "interp": {
+     "n": 54,
+     "median": 0.156
+    },
+    "stereo_polka": {
+     "n": 402,
+     "median": 0.2072
+    },
+    "stereo_mixed": {
+     "n": 106,
+     "median": 0.0563
+    },
+    "stereo_rod": {
+     "n": 71,
+     "median": 0.0492
+    }
+   }
+  },
+  "body_cam": {
+   "n": 179,
+   "median": 0.3155,
+   "p95": 0.8904,
+   "by_tier": {
+    "pnp": {
+     "n": 64,
+     "median": 0.1415
+    },
+    "stereo_polka": {
+     "n": 70,
+     "median": 0.4091
+    },
+    "single_ray": {
+     "n": 32,
+     "median": 0.3141
+    },
+    "interp": {
+     "n": 5,
+     "median": 0.409
+    },
+    "stereo_mixed": {
+     "n": 8,
+     "median": 0.2705
+    }
+   }
+  }
+ },
+ "coverage": {
+  "Frozen (Z9)": {
+   "coverage_0g_pct": 100.0,
+   "tiers": {
+    "gated_fixes": 19,
+    "pnp": 228,
+    "stereo_polka": 364,
+    "single_ray": 164,
+    "stereo_mixed": 52,
+    "stereo_rod": 59,
+    "interp": 4,
+    "gated_measurements": 12
+   }
+  },
+  "Mermaid (Z10)": {
+   "coverage_0g_pct": 94.5,
+   "tiers": {
+    "gated_fixes": 4,
+    "stereo_polka": 347,
+    "single_ray": 129,
+    "stereo_mixed": 90,
+    "pnp": 129,
+    "interp": 54,
+    "stereo_rod": 88,
+    "gated_measurements": 37
+   }
+  },
+  "Midnight (Z1)": {
+   "coverage_0g_pct": 95.3,
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 180,
+    "stereo_polka": 157,
+    "single_ray": 199,
+    "stereo_mixed": 160,
+    "stereo_rod": 4,
+    "interp": 20,
+    "gated_measurements": 0
+   }
+  },
+  "Sunset (Z7)": {
+   "coverage_0g_pct": 46.1,
+   "tiers": {
+    "gated_fixes": 7,
+    "stereo_polka": 234,
+    "pnp": 16,
+    "single_ray": 52,
+    "stereo_mixed": 38,
+    "interp": 86,
+    "gated_measurements": 38
+   }
+  }
+ }
+}

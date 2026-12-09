@@ -1,0 +1,32 @@
+{
+  "video": "/Users/sonalbhatia/Desktop/tumblenauts/Nov26ZeroG/DJICameras_RawVideos/Blue/DJI_20261120035358_0009_D.MP4",
+  "width": 3840,
+  "height": 2160,
+  "fps": 50.0,
+  "frames_processed": 815,
+  "frames_with_any_tag": 118,
+  "pct_frames_with_tag": 14.5,
+  "detections_per_tag": {
+    "tag16h5:1": 13,
+    "tag16h5:12": 1,
+    "tag16h5:14": 1,
+    "tag16h5:15": 1,
+    "tag16h5:16": 1,
+    "tag16h5:19": 1,
+    "tag16h5:20": 9,
+    "tag16h5:23": 1,
+    "tag16h5:24": 1,
+    "tag16h5:25": 2,
+    "tag16h5:26": 43,
+    "tag16h5:27": 8,
+    "tag16h5:28": 10,
+    "tag16h5:4": 1,
+    "tag16h5:5": 1,
+    "tag16h5:6": 1,
+    "tag16h5:8": 2,
+    "tag25h9:0": 7,
+    "tag25h9:6": 11,
+    "tag25h9:8": 16,
+    "tag25h9:9": 1
+  }
+}

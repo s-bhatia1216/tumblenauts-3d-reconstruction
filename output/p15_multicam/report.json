@@ -1,0 +1,112 @@
+{
+ "parabola": 15,
+ "half": "half2",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Frozen (Z9)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "stereo_polka": 347,
+    "single_ray": 123,
+    "pnp": 74,
+    "interp": 21,
+    "stereo_mixed": 22,
+    "gated_measurements": 0
+   },
+   "n_segments": 5,
+   "coverage_0g_pct": 50.6,
+   "attitude_fixes": 783
+  },
+  "Mermaid (Z10)": {
+   "tiers": {
+    "gated_fixes": 14,
+    "pnp": 53,
+    "stereo_polka": 136,
+    "stereo_mixed": 172,
+    "single_ray": 292,
+    "stereo_rod": 241,
+    "interp": 31,
+    "gated_measurements": 19
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 87.6,
+   "attitude_fixes": 403
+  },
+  "Midnight (Z1)": {
+   "tiers": {
+    "gated_fixes": 9,
+    "pnp": 60,
+    "stereo_polka": 166,
+    "single_ray": 203,
+    "stereo_mixed": 8,
+    "interp": 31,
+    "gated_measurements": 33
+   },
+   "n_segments": 7,
+   "coverage_0g_pct": 37.5,
+   "attitude_fixes": 130
+  },
+  "Sunset (Z7)": {
+   "tiers": {
+    "gated_fixes": 38,
+    "stereo_polka": 231,
+    "single_ray": 140,
+    "stereo_mixed": 27,
+    "pnp": 448,
+    "interp": 10,
+    "gated_measurements": 118
+   },
+   "n_segments": 5,
+   "coverage_0g_pct": 67.0,
+   "attitude_fixes": 1086
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Mermaid (Z10)": 1,
+   "Sunset (Z7)": 35
+  },
+  "pink_rod": {
+   "Mermaid (Z10)": 57
+  },
+  "blue_polka": {
+   "Sunset (Z7)": 30,
+   "Frozen (Z9)": 403,
+   "Mermaid (Z10)": 35,
+   "Midnight (Z1)": 50
+  },
+  "pink_polka": {
+   "Frozen (Z9)": 6
+  },
+  "black_polka": {
+   "Frozen (Z9)": 86,
+   "Midnight (Z1)": 5,
+   "Mermaid (Z10)": 396
+  },
+  "body_cam": {
+   "Mermaid (Z10)": 59,
+   "Midnight (Z1)": 14,
+   "Frozen (Z9)": 6,
+   "Sunset (Z7)": 1
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 69,
+  "matched": 53,
+  "unmatched": 16,
+  "max_dist_m": 0.19131
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 206,
+  "median": 0.122,
+  "p95": 0.3556
+ }
+}

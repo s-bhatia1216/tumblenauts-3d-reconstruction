@@ -1,0 +1,112 @@
+{
+ "parabola": 10,
+ "half": "half2",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Barbie (Z6)": {
+   "tiers": {
+    "gated_fixes": 57,
+    "stereo_polka": 45,
+    "stereo_mixed": 349,
+    "stereo_rod": 184,
+    "pnp": 44,
+    "single_ray": 108,
+    "gated_measurements": 50
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 93.2,
+   "attitude_fixes": 1314
+  },
+  "Dora (Z5)": {
+   "tiers": {
+    "gated_fixes": 9,
+    "stereo_polka": 338,
+    "stereo_mixed": 49,
+    "stereo_rod": 156,
+    "single_ray": 80,
+    "interp": 54,
+    "pnp": 222,
+    "gated_measurements": 25
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 100.0,
+   "attitude_fixes": 1379
+  },
+  "Pembroke (Z3)": {
+   "tiers": {
+    "gated_fixes": 12,
+    "stereo_polka": 323,
+    "stereo_mixed": 174,
+    "stereo_rod": 108,
+    "pnp": 44,
+    "single_ray": 161,
+    "interp": 17,
+    "gated_measurements": 47
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 94.8,
+   "attitude_fixes": 651
+  },
+  "Wakanda (Z4)": {
+   "tiers": {
+    "gated_fixes": 96,
+    "stereo_polka": 276,
+    "pnp": 96,
+    "single_ray": 82,
+    "stereo_mixed": 177,
+    "stereo_rod": 35,
+    "interp": 8,
+    "gated_measurements": 10
+   },
+   "n_segments": 4,
+   "coverage_0g_pct": 65.3,
+   "attitude_fixes": 478
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Pembroke (Z3)": 8
+  },
+  "pink_rod": {
+   "Dora (Z5)": 2
+  },
+  "blue_polka": {
+   "Wakanda (Z4)": 57,
+   "Dora (Z5)": 157,
+   "Barbie (Z6)": 134,
+   "Pembroke (Z3)": 7
+  },
+  "pink_polka": {
+   "Barbie (Z6)": 5
+  },
+  "black_polka": {
+   "Pembroke (Z3)": 33,
+   "Barbie (Z6)": 1,
+   "Wakanda (Z4)": 26,
+   "Dora (Z5)": 2
+  },
+  "body_cam": {
+   "Dora (Z5)": 29,
+   "Pembroke (Z3)": 7
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 118,
+  "matched": 109,
+  "unmatched": 9,
+  "max_dist_m": 0.26856
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 945,
+  "median": 0.1313,
+  "p95": 0.3986
+ }
+}

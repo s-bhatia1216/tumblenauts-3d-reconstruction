@@ -1,0 +1,108 @@
+{
+ "parabola": 11,
+ "half": "half2",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Frozen (Z9)": {
+   "tiers": {
+    "gated_fixes": 33,
+    "stereo_polka": 339,
+    "stereo_mixed": 141,
+    "stereo_rod": 29,
+    "single_ray": 168,
+    "pnp": 52,
+    "interp": 34,
+    "gated_measurements": 35
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 95.8,
+   "attitude_fixes": 1008
+  },
+  "Mermaid (Z10)": {
+   "tiers": {
+    "gated_fixes": 2,
+    "stereo_polka": 117,
+    "stereo_mixed": 128,
+    "stereo_rod": 114,
+    "pnp": 39,
+    "single_ray": 50,
+    "interp": 7,
+    "gated_measurements": 7
+   },
+   "n_segments": 6,
+   "coverage_0g_pct": 49.2,
+   "attitude_fixes": 704
+  },
+  "Midnight (Z1)": {
+   "tiers": {
+    "gated_fixes": 18,
+    "single_ray": 200,
+    "pnp": 68,
+    "stereo_polka": 162,
+    "stereo_mixed": 145,
+    "stereo_rod": 71,
+    "gated_measurements": 41
+   },
+   "n_segments": 3,
+   "coverage_0g_pct": 84.7,
+   "attitude_fixes": 167
+  },
+  "Sunset (Z7)": {
+   "tiers": {
+    "gated_fixes": 19,
+    "stereo_polka": 173,
+    "stereo_mixed": 18,
+    "stereo_rod": 173,
+    "single_ray": 173,
+    "pnp": 57,
+    "interp": 30,
+    "gated_measurements": 115
+   },
+   "n_segments": 5,
+   "coverage_0g_pct": 76.3,
+   "attitude_fixes": 334
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Mermaid (Z10)": 1
+  },
+  "pink_rod": {
+   "Mermaid (Z10)": 31
+  },
+  "blue_polka": {
+   "Sunset (Z7)": 62,
+   "Midnight (Z1)": 35,
+   "Mermaid (Z10)": 149,
+   "Frozen (Z9)": 18
+  },
+  "black_polka": {
+   "Midnight (Z1)": 3,
+   "Mermaid (Z10)": 1
+  },
+  "body_cam": {
+   "Midnight (Z1)": 44,
+   "Sunset (Z7)": 60,
+   "Mermaid (Z10)": 8
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 130,
+  "matched": 86,
+  "unmatched": 44,
+  "max_dist_m": 0.21463
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 527,
+  "median": 0.1709,
+  "p95": 0.4897
+ }
+}

@@ -759,3 +759,31 @@ but the side/belly ratio on the same camera cancels that: body cam 0.33/0.52,
 pink_polka 0.30/0.64, pink_rod 0.29/0.64 at the 95th percentile, i.e. the side
 black square is 0.46–0.63 of the belly one — 20–27 mm for a 42.8 mm belly
 tag, which brackets the 25.8 mm calipers.
+
+### 2026-12-08 — the batch finished: six-camera products for all 16 parabolas
+
+`experiments/run_all_parabolas.py` ended at 06:09 after 24.4 h (14 parabolas,
+62 to 186 min each; p04 and p05 took 3 h because the sound-branch sweep
+shared the machine). Every parabola now has `output/pNN_multicam/poses3d.csv`
+(1,905 to 3,297 rows at 25 Hz), `report.json`, `validation.json`, and shows as
+"6-cam" in the web app dropdown. One-table summary:
+`python experiments/multicam_summary.py` → `output/multicam_summary.json`
+(coverage per robot, floor-stereo error vs the rod-pair truth, leave-one-
+camera-out, peak stereo speed per robot); the table itself is in
+`docs/docs.md` §1.4 (local). Headlines: coverage per robot 38 to 100 %
+(median 79 %; round 2 lower, the robots sit nearer the walls); floor-stereo
+median 3 to 24 cm per parabola (p01 3.8, p03 3.2, p06 4.0, p08 4.2 cm; p04
+21.4 and p14 24.0 cm are the weak ones; p13 has no polka-vs-rod overlap at
+all); peak stereo speeds active median 0.51 m/s, drifter median 0.50 m/s, the
+p01 escape (0.87 m/s) still the fastest drifter. pnp-tier rows gave 2 to
+3 m/s single-tag outliers on p10 and p13 and are excluded from the speed
+table. To eyeball in the app: p00 (Pembroke 42 %), p13 (Sunset 1.53 m/s on
+stereo_polka at 1592 s), p10 (Barbie / Pembroke 3.4 cm apart at 822 s, a
+near-contact not in the flight log), p04 / p14 (floor-stereo accuracy).
+
+Safety side, same day: every filter replayed on all 16 products
+(`safety/out_1d_replay/run_replays_full.sh`, under two minutes): ODD exit
+36.5 % of control periods over the flight, coast-only filters deny 99.8 to
+100 % inside the ODD on every parabola, 197 E v2 commands, 13 monitor trips
+(p01's two on trusted fixes; the other 11 on low-trust fixes, review list in
+`docs/docs.md` §6 item 16).

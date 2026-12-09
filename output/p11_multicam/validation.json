@@ -1,0 +1,244 @@
+{
+ "parabola": 11,
+ "grid_dt": 0.04,
+ "rig": "rigs/p11_rig_solution_refined.json",
+ "n_rows": 2488,
+ "n_truth": 387,
+ "tier_error_vs_rod_truth_m": {
+  "stereo_polka": {
+   "n": 116,
+   "median": 0.1199,
+   "p95": 0.3286,
+   "frac_within_own_e95": 1.0
+  },
+  "pnp": {
+   "n": 6,
+   "median": 0.3335,
+   "p95": 1.1157,
+   "frac_within_own_e95": 0.167
+  },
+  "single_ray": {
+   "n": 61,
+   "median": 0.3002,
+   "p95": 1.2093,
+   "frac_within_own_e95": 0.754
+  }
+ },
+ "leave_one_camera_out_perp_m": {
+  "blue_rod": {
+   "n": 910,
+   "median": 0.1482,
+   "p95": 0.4983,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 99,
+     "median": 0.1719
+    },
+    "stereo_mixed": {
+     "n": 296,
+     "median": 0.0942
+    },
+    "single_ray": {
+     "n": 351,
+     "median": 0.1776
+    },
+    "pnp": {
+     "n": 131,
+     "median": 0.1223
+    },
+    "interp": {
+     "n": 33,
+     "median": 0.2109
+    }
+   }
+  },
+  "pink_rod": {
+   "n": 974,
+   "median": 0.1176,
+   "p95": 0.7474,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 288,
+     "median": 0.0779
+    },
+    "single_ray": {
+     "n": 410,
+     "median": 0.1392
+    },
+    "pnp": {
+     "n": 100,
+     "median": 0.0989
+    },
+    "stereo_polka": {
+     "n": 172,
+     "median": 0.1485
+    },
+    "interp": {
+     "n": 4,
+     "median": 0.1032
+    }
+   }
+  },
+  "blue_polka": {
+   "n": 922,
+   "median": 0.2137,
+   "p95": 0.4863,
+   "by_tier": {
+    "pnp": {
+     "n": 343,
+     "median": 0.3687
+    },
+    "stereo_mixed": {
+     "n": 174,
+     "median": 0.0804
+    },
+    "stereo_rod": {
+     "n": 93,
+     "median": 0.0476
+    },
+    "stereo_polka": {
+     "n": 151,
+     "median": 0.2398
+    },
+    "single_ray": {
+     "n": 147,
+     "median": 0.1407
+    },
+    "interp": {
+     "n": 14,
+     "median": 0.9796
+    }
+   }
+  },
+  "pink_polka": {
+   "n": 1033,
+   "median": 0.302,
+   "p95": 0.6338,
+   "by_tier": {
+    "pnp": {
+     "n": 363,
+     "median": 0.3371
+    },
+    "stereo_mixed": {
+     "n": 209,
+     "median": 0.1575
+    },
+    "stereo_rod": {
+     "n": 154,
+     "median": 0.1099
+    },
+    "single_ray": {
+     "n": 151,
+     "median": 0.5294
+    },
+    "stereo_polka": {
+     "n": 139,
+     "median": 0.5009
+    },
+    "interp": {
+     "n": 17,
+     "median": 0.2701
+    }
+   }
+  },
+  "black_polka": {
+   "n": 713,
+   "median": 0.1858,
+   "p95": 0.5952,
+   "by_tier": {
+    "pnp": {
+     "n": 199,
+     "median": 0.3015
+    },
+    "stereo_mixed": {
+     "n": 70,
+     "median": 0.0749
+    },
+    "single_ray": {
+     "n": 232,
+     "median": 0.1454
+    },
+    "stereo_polka": {
+     "n": 147,
+     "median": 0.258
+    },
+    "stereo_rod": {
+     "n": 56,
+     "median": 0.0908
+    },
+    "interp": {
+     "n": 9,
+     "median": 0.06
+    }
+   }
+  },
+  "body_cam": {
+   "n": 107,
+   "median": 0.4469,
+   "p95": 0.5759,
+   "by_tier": {
+    "stereo_mixed": {
+     "n": 26,
+     "median": 0.0583
+    },
+    "stereo_polka": {
+     "n": 81,
+     "median": 0.468
+    }
+   }
+  }
+ },
+ "coverage": {
+  "Frozen (Z9)": {
+   "coverage_0g_pct": 95.8,
+   "tiers": {
+    "gated_fixes": 33,
+    "stereo_polka": 339,
+    "stereo_mixed": 141,
+    "stereo_rod": 29,
+    "single_ray": 168,
+    "pnp": 52,
+    "interp": 34,
+    "gated_measurements": 35
+   }
+  },
+  "Mermaid (Z10)": {
+   "coverage_0g_pct": 49.2,
+   "tiers": {
+    "gated_fixes": 2,
+    "stereo_polka": 117,
+    "stereo_mixed": 128,
+    "stereo_rod": 114,
+    "pnp": 39,
+    "single_ray": 50,
+    "interp": 7,
+    "gated_measurements": 7
+   }
+  },
+  "Midnight (Z1)": {
+   "coverage_0g_pct": 84.7,
+   "tiers": {
+    "gated_fixes": 18,
+    "single_ray": 200,
+    "pnp": 68,
+    "stereo_polka": 162,
+    "stereo_mixed": 145,
+    "stereo_rod": 71,
+    "gated_measurements": 41
+   }
+  },
+  "Sunset (Z7)": {
+   "coverage_0g_pct": 76.3,
+   "tiers": {
+    "gated_fixes": 19,
+    "stereo_polka": 173,
+    "stereo_mixed": 18,
+    "stereo_rod": 173,
+    "single_ray": 173,
+    "pnp": 57,
+    "interp": 30,
+    "gated_measurements": 115
+   }
+  }
+ }
+}

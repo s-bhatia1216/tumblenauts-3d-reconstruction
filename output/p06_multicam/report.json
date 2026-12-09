@@ -1,0 +1,89 @@
+{
+ "parabola": 6,
+ "half": "half2",
+ "grid_dt": 0.04,
+ "cameras": [
+  "black_polka",
+  "blue_polka",
+  "blue_rod",
+  "body_cam",
+  "pink_polka",
+  "pink_rod"
+ ],
+ "robots": {
+  "Barbie (Z6)": {
+   "tiers": {
+    "gated_fixes": 69,
+    "pnp": 279,
+    "single_ray": 100,
+    "stereo_polka": 5,
+    "stereo_rod": 245,
+    "stereo_mixed": 3,
+    "gated_measurements": 118
+   },
+   "n_segments": 4,
+   "coverage_0g_pct": 78.9,
+   "attitude_fixes": 1002
+  },
+  "Dora (Z5)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 129,
+    "stereo_mixed": 221,
+    "stereo_rod": 208,
+    "stereo_polka": 208,
+    "gated_measurements": 32
+   },
+   "n_segments": 2,
+   "coverage_0g_pct": 100.0,
+   "attitude_fixes": 1050
+  },
+  "Pembroke (Z3)": {
+   "tiers": {
+    "gated_fixes": 3,
+    "pnp": 45,
+    "single_ray": 61,
+    "stereo_mixed": 541,
+    "stereo_rod": 214,
+    "gated_measurements": 0
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 100.0,
+   "attitude_fixes": 1501
+  },
+  "Wakanda (Z4)": {
+   "tiers": {
+    "gated_fixes": 0,
+    "pnp": 528,
+    "single_ray": 1,
+    "stereo_polka": 237,
+    "gated_measurements": 0
+   },
+   "n_segments": 1,
+   "coverage_0g_pct": 100.0,
+   "attitude_fixes": 1275
+  }
+ },
+ "oversized_masks_dropped": {
+  "blue_rod": {
+   "Dora (Z5)": 1
+  },
+  "pink_rod": {
+   "Dora (Z5)": 1
+  },
+  "blue_polka": {
+   "Barbie (Z6)": 21
+  }
+ },
+ "legacy_trusted_check": {
+  "legacy_points": 203,
+  "matched": 158,
+  "unmatched": 45,
+  "max_dist_m": 0.45044
+ },
+ "pnp_vs_stereo_rod_m": {
+  "n": 1649,
+  "median": 0.0992,
+  "p95": 1.2125
+ }
+}

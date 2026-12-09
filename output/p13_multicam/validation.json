@@ -1,0 +1,235 @@
+{
+ "parabola": 13,
+ "grid_dt": 0.04,
+ "rig": "rigs/p13_rig_solution_refined.json",
+ "n_rows": 2849,
+ "n_truth": 113,
+ "tier_error_vs_rod_truth_m": {
+  "pnp": {
+   "n": 18,
+   "median": 0.2491,
+   "p95": 0.3025,
+   "frac_within_own_e95": 0.889
+  },
+  "single_ray": {
+   "n": 35,
+   "median": 0.5888,
+   "p95": 1.7322,
+   "frac_within_own_e95": 0.314
+  },
+  "interp": {
+   "n": 23,
+   "median": 0.3489,
+   "p95": 0.4655,
+   "frac_within_own_e95": 0.0
+  }
+ },
+ "leave_one_camera_out_perp_m": {
+  "blue_rod": {
+   "n": 433,
+   "median": 0.1619,
+   "p95": 0.8288,
+   "by_tier": {
+    "pnp": {
+     "n": 93,
+     "median": 0.082
+    },
+    "single_ray": {
+     "n": 155,
+     "median": 0.1638
+    },
+    "stereo_mixed": {
+     "n": 103,
+     "median": 0.1263
+    },
+    "stereo_polka": {
+     "n": 73,
+     "median": 0.2223
+    },
+    "interp": {
+     "n": 9,
+     "median": 0.1203
+    }
+   }
+  },
+  "pink_rod": {
+   "n": 392,
+   "median": 0.134,
+   "p95": 1.3109,
+   "by_tier": {
+    "single_ray": {
+     "n": 156,
+     "median": 0.0922
+    },
+    "pnp": {
+     "n": 51,
+     "median": 0.0697
+    },
+    "stereo_mixed": {
+     "n": 117,
+     "median": 0.177
+    },
+    "stereo_polka": {
+     "n": 60,
+     "median": 0.1784
+    },
+    "interp": {
+     "n": 8,
+     "median": 0.0734
+    }
+   }
+  },
+  "blue_polka": {
+   "n": 899,
+   "median": 0.2182,
+   "p95": 0.6539,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 582,
+     "median": 0.0977
+    },
+    "pnp": {
+     "n": 70,
+     "median": 0.3148
+    },
+    "single_ray": {
+     "n": 196,
+     "median": 0.3264
+    },
+    "stereo_mixed": {
+     "n": 35,
+     "median": 0.3945
+    },
+    "interp": {
+     "n": 16,
+     "median": 0.2847
+    }
+   }
+  },
+  "pink_polka": {
+   "n": 1449,
+   "median": 0.1713,
+   "p95": 0.5541,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 585,
+     "median": 0.1258
+    },
+    "pnp": {
+     "n": 449,
+     "median": 0.3181
+    },
+    "single_ray": {
+     "n": 223,
+     "median": 0.2713
+    },
+    "interp": {
+     "n": 59,
+     "median": 0.0655
+    },
+    "stereo_rod": {
+     "n": 40,
+     "median": 0.121
+    },
+    "stereo_mixed": {
+     "n": 93,
+     "median": 0.1106
+    }
+   }
+  },
+  "black_polka": {
+   "n": 1393,
+   "median": 0.1599,
+   "p95": 0.6064,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 590,
+     "median": 0.1013
+    },
+    "stereo_mixed": {
+     "n": 119,
+     "median": 0.3338
+    },
+    "single_ray": {
+     "n": 440,
+     "median": 0.2735
+    },
+    "interp": {
+     "n": 43,
+     "median": 0.4029
+    },
+    "pnp": {
+     "n": 201,
+     "median": 0.1195
+    }
+   }
+  },
+  "body_cam": {
+   "n": 305,
+   "median": 0.2964,
+   "p95": 0.3737,
+   "by_tier": {
+    "stereo_polka": {
+     "n": 269,
+     "median": 0.2977
+    },
+    "pnp": {
+     "n": 36,
+     "median": 0.1607
+    }
+   }
+  }
+ },
+ "coverage": {
+  "Frozen (Z9)": {
+   "coverage_0g_pct": 85.7,
+   "tiers": {
+    "gated_fixes": 7,
+    "stereo_polka": 637,
+    "single_ray": 76,
+    "stereo_mixed": 70,
+    "pnp": 36,
+    "stereo_rod": 57,
+    "interp": 39,
+    "gated_measurements": 43
+   }
+  },
+  "Mermaid (Z10)": {
+   "coverage_0g_pct": 75.9,
+   "tiers": {
+    "gated_fixes": 24,
+    "stereo_polka": 281,
+    "stereo_mixed": 193,
+    "single_ray": 163,
+    "pnp": 46,
+    "interp": 23,
+    "stereo_rod": 8,
+    "gated_measurements": 30
+   }
+  },
+  "Midnight (Z1)": {
+   "coverage_0g_pct": 45.1,
+   "tiers": {
+    "gated_fixes": 17,
+    "pnp": 102,
+    "stereo_polka": 168,
+    "stereo_mixed": 132,
+    "single_ray": 101,
+    "stereo_rod": 48,
+    "interp": 2,
+    "gated_measurements": 14
+   }
+  },
+  "Sunset (Z7)": {
+   "coverage_0g_pct": 53.7,
+   "tiers": {
+    "gated_fixes": 7,
+    "pnp": 408,
+    "stereo_polka": 169,
+    "single_ray": 43,
+    "interp": 47,
+    "gated_measurements": 36
+   }
+  }
+ }
+}
