@@ -1,0 +1,11 @@
+{
+  "control_periods": 44,
+  "safety_lines": 44,
+  "coast_fraction": 0.318,
+  "latency_ms_track_plus_filter": {
+    "mean": 61.2,
+    "p95": 168.8,
+    "max": 177.0
+  },
+  "deadline_misses_over_100ms": 15
+}

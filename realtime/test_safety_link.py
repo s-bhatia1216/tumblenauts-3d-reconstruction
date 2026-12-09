@@ -28,8 +28,9 @@ sys.path.insert(0, str(ROOT / "safety"))
 sys.path.insert(0, str(ROOT / "realtime"))
 from common import Bounds  # noqa: E402
 from command_bridge import BridgeFilter, LiveState  # noqa: E402
-from safety_link import (AgentGate, BaseRelay, SAFE_TIMEOUT_MS,  # noqa: E402
-                         SAFETY_REBCAST_MS, encode_safety, mask_of, wire_id)
+from safety_link import (AgentGate, AgentManeuver, BaseRelay, SAFE_TIMEOUT_MS,  # noqa: E402
+                         SAFETY_REBCAST_MS, encode_burn, encode_evade, encode_safety,
+                         encode_turn, mask_of, parse_maneuver_line, wire_id)
 
 PASS = 0
 
@@ -47,6 +48,13 @@ def test_masks():
     m = mask_of(["Barbie (Z6)", "Pembroke (Z3)", "Robot A (tags 0-2)"])
     check("mask bits", m == (1 << 5) | (1 << 2))
     check("encoding", encode_safety(m) == "SAFETY 24\n")
+    check("LiPo bench ids fold onto bits 16..31", wire_id("Lipo-2") == 102 and mask_of(["Lipo-2"]) == 1 << 17)
+    g = AgentGate(102)
+    g.mode = True
+    g.on_sgate("SGATE 1 20000", 0)
+    check("LiPo robot gated by its own bit", g.open(1))
+    g.on_sgate("SGATE 2 20", 10)
+    check("a Z6 allow does not open a LiPo robot", not g.open(11))
 
 
 def test_pty_roundtrip():
@@ -168,9 +176,83 @@ def test_end_to_end_filter():
           f" coasting again from {coast_at_near:.2f} m)")
 
 
+def test_maneuver_protocol():
+    check("evade line", encode_evade(6, 1, -90, 1000) == "REQ 6 EVADE 1 -90.0 1000\n")
+    check("evade with pwms", encode_evade(6, 2, 45.5, 500, 220, 120) == "REQ 6 EVADE 2 45.5 500 220 120\n")
+    check("burn clamp", encode_burn(3, 99999) == "REQ 3 BURN 5000\n")
+    check("turn line", encode_turn(3, 1, 180) == "REQ 3 TURN 1 180.0\n")
+    try:
+        encode_evade(6, 3, 10, 100)
+        check("bad wheel rejected", False)
+    except ValueError:
+        check("bad wheel rejected", True)
+    ok = parse_maneuver_line("base: EVADE OK n=3 w=1 deg=-90.0 burn_ms=1000 wpwm=200 tpwm=150 t=123456 epoch=0")
+    check("OK reply parsed", ok["kind"] == "ok" and ok["n"] == 3 and ok["deg"] == -90.0 and ok["t"] == 123456)
+    done = parse_maneuver_line("EVADE DONE id=6 n=3 reason=gate w=1 deg_cmd=-90.0 deg=41.2 slew_ms=460 "
+                               "stop_ms=0 burn_ms=0 ax=-0.3 ay=41.1 az=2.0 rate=88.0 total_ms=460")
+    check("DONE line parsed", done["kind"] == "done" and done["reason"] == "gate" and done["ay"] == 41.1)
+    check("ERR parsed", parse_maneuver_line("TURN ERR gated") == {"kind": "err", "verb": "TURN", "why": "gated"})
+    check("other lines ignored", parse_maneuver_line("SAFETY OK 12 20") is None)
+
+
+def test_maneuver_state_machine():
+    """The robot-side phase logic, with a 90 deg/s body-rate model: an evade
+    runs SLEW -> STOP -> BURN and reports its angles; a veto mid-slew aborts
+    it with reason=gate and the motors off; STOP aborts; a drifter never
+    gets a gate-open maneuver because SAFE ON with no allow coasts it."""
+    base = BaseRelay()
+    g = AgentGate(6)
+    g.mode = True
+    g.on_sgate(base.on_serial("SAFETY 20\n", 0), 0)      # Z6 allowed
+    m = AgentManeuver(g, rate_dps=90.0, stop_decay_dps2=400.0)
+    check("start accepted", m.start(1, 90, 1000, 0).startswith("OK"))
+    check("wheel drives during slew", m.motor[1] > 0 and m.phase == "SLEW")
+    t = 0
+    phases = []
+    while m.active and t < 6000:
+        t += 10
+        if t % 100 == 0:                                 # laptop keeps the gate fresh
+            g.on_sgate(base.on_serial("SAFETY 20\n", t), t)
+        m.tick(t)
+        if not phases or phases[-1] != m.phase:
+            phases.append(m.phase)
+    check("phases in order", phases == ["SLEW", "STOP", "BURN", "NONE"])
+    r = m.last
+    check("completed ok", r["reason"] == "ok" and r["burn_ms"] >= 1000)
+    check("turned about the commanded angle", 85 <= r["deg"] <= 110)
+    check("slew time ~ angle / rate", 900 <= r["slew_ms"] <= 1100)
+    check("motors off at the end", all(v == 0 for v in m.motor.values()))
+    # a veto during the slew ends the maneuver at once
+    check("second start accepted", m.start(2, -180, 500, t).startswith("OK"))
+    for k in range(20):
+        t += 10
+        m.tick(t)
+    check("still slewing", m.phase == "SLEW" and m.motor[2] < 0)
+    g.on_sgate(base.on_serial("SAFETY 0\n", t), t)       # veto
+    m.tick(t + 10)
+    check("veto aborts with reason=gate", not m.active and m.last["reason"] == "gate")
+    check("aborted maneuver coasts", all(v == 0 for v in m.motor.values()))
+    check("gated robot refuses a new maneuver", m.start(1, 30, 0, t + 20) == "ERR gated")
+    # STOP from the operator
+    g.on_sgate(base.on_serial("SAFETY 20\n", t + 30), t + 30)
+    check("start after re-allow", m.start(1, 45, 0, t + 40).startswith("OK"))
+    m.abort("stop", t + 50)
+    check("STOP aborts with reason=stop", m.last["reason"] == "stop")
+    # deadman during a burn: the laptop dies, the robot coasts within 600 ms
+    check("burn-only start", m.start(1, 0, 3000, t + 60).startswith("OK"))
+    check("thruster on", m.motor[3] > 0 and m.phase == "BURN")
+    t_dead = t + 60
+    tt = t_dead
+    while m.active and tt < t_dead + 2000:
+        tt += 10
+        m.tick(tt)
+    check("deadman ends the burn", m.last["reason"] == "gate" and tt - t_dead <= SAFE_TIMEOUT_MS + 20)
+
+
 if __name__ == "__main__":
     for fn in (test_masks, test_pty_roundtrip, test_gating_and_deadman,
-               test_staleness_and_resume, test_end_to_end_filter):
+               test_staleness_and_resume, test_end_to_end_filter,
+               test_maneuver_protocol, test_maneuver_state_machine):
         print(fn.__name__)
         fn()
     print(f"\nall {PASS} checks passed")

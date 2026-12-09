@@ -19,6 +19,15 @@ Benchtop checklist (firmware: safety-filtering branch):
 
 Without hardware, --dry-run prints the SAFETY lines instead. With --video the
 camera is replaced by recorded footage played at its own fps (offline demo).
+
+Forced recovery burns (the filter's force_thrust, Filter P/E recovery) go out
+as "REQ <id> BURN <ms> <pwm>" (propeller only; the bench showed the LiPo
+units' flywheels do not reorient the body, so no EVADE is sent from here).
+
+--direct: the robot itself is on this USB port (no base; agent.cpp USB
+console). The loop then plays the base: "SAFE ON" once, one "SGATE <seq>
+<maskhex>" per control period (the robot's 600 ms deadman still applies),
+"BURN ..." without the REQ prefix, and an all-coast SGATE at the end.
 """
 import argparse
 import json
@@ -35,7 +44,7 @@ sys.path.insert(0, str(ROOT / "realtime"))
 from common import Bounds  # noqa: E402
 from command_bridge import BridgeFilter, LiveState  # noqa: E402
 from fast_tracker import FastTagTracker  # noqa: E402
-from safety_link import encode_safety, mask_of  # noqa: E402
+from safety_link import encode_burn, encode_safety, mask_of, register_wire_ids, wire_id  # noqa: E402
 
 
 def main():
@@ -48,19 +57,44 @@ def main():
     ap.add_argument("--rig", default="rigs/2026-10-15_arena.json")
     ap.add_argument("--serial", help="base node port; omit with --dry-run")
     ap.add_argument("--dry-run", action="store_true", help="print SAFETY lines instead of sending")
+    ap.add_argument("--direct", action="store_true", help="--serial is the robot's own USB port, not the base")
+    ap.add_argument("--burn-pwm", type=int, default=150, help="thruster PWM for forced recovery burns (<= 200 on the bench)")
+    ap.add_argument("--id", action="append", default=[], metavar="NAME=ID",
+                    help="wire id for a tracker name that carries none, e.g. \"Robot B (tags 3-5)=102\"")
     ap.add_argument("--seconds", type=float, default=0, help="stop after this long (0 = until EOF/Ctrl-C)")
     ap.add_argument("--out", default="realtime/out/live")
     args = ap.parse_args()
     if not args.serial and not args.dry_run:
         ap.error("--serial <port> or --dry-run")
 
+    register_wire_ids(dict(kv.rsplit("=", 1) for kv in args.id))
     tracker = FastTagTracker(ROOT / args.robots, ROOT / "tracks/error_model.json", ROOT / args.rig)
     b = Bounds.from_error_model(str(ROOT / "tracks/error_model.json"))
 
     port = None
+    seq = 0
+    burn_ms = int(b.dt_ctrl * 1000) + 50      # one control period, overlapping the next decision
+
+    def gate_line(mask):
+        nonlocal seq
+        if args.direct:
+            seq += 1
+            return f"SGATE {seq} {mask:X}\n"
+        return encode_safety(mask)
+
+    def burn_line(name):
+        rid = wire_id(name)
+        if rid is None:
+            return None
+        line = encode_burn(rid, burn_ms, args.burn_pwm)
+        return line.split(" ", 2)[2] if args.direct else line     # drop "REQ <id> " on USB
+
     if args.serial:
         import serial
         port = serial.Serial(args.serial, 115200, timeout=0)
+        if args.direct:
+            time.sleep(0.5)                   # the port open resets the robot; it boots ARMED
+            port.write(b"DISARM\nSAFE ON\n")
 
     if args.camera is not None:
         cap = cv2.VideoCapture(args.camera)
@@ -114,7 +148,7 @@ def main():
                 filt = BridgeFilter(b, len(roster), arena=(1000.0, 1000.0, 1000.0))
             if filt is None:
                 if port:
-                    port.write(encode_safety(0).encode())  # nothing tracked -> all coast
+                    port.write(gate_line(0).encode())      # nothing tracked -> all coast
                 continue
 
             n = len(roster)
@@ -134,24 +168,30 @@ def main():
             lat.append((time.perf_counter() - tic) * 1000 + ms_track)
             steps += 1
             allowed = [r for k, r in enumerate(roster) if cmd["thrust_allowed"][k]]
+            forced = [r for k, r in enumerate(roster) if cmd.get("force_thrust", np.zeros(n, bool))[k]]
             denied += n - len(allowed)
             mask = mask_of(allowed)
             masks += 1
-            line = encode_safety(mask)
+            line = gate_line(mask)
+            burns = [bl for bl in (burn_line(r) for r in forced) if bl]
             if port:
                 port.write(line.encode())
-                while port.in_waiting:  # echo the base's replies (SAFETY OK <seq> <mask>)
+                for bl in burns:
+                    port.write(bl.encode())
+                while port.in_waiting:  # echo the base's/robot's replies (SAFETY OK, BURN OK, EVADE DONE ...)
                     sys.stdout.write("base: " + port.readline().decode(errors="replace"))
             if args.dry_run:
-                print(f"t={now:7.2f}  {line.strip():14s} allowed={','.join(allowed) or '-'}", flush=True)
+                print(f"t={now:7.2f}  {line.strip():14s} allowed={','.join(allowed) or '-'}"
+                      + (f"  burn={','.join(forced)}" if forced else ""), flush=True)
             log.write(json.dumps({"t": round(now, 2), "mask": f"{mask:X}",
-                                  "allowed": allowed, "tracked": roster,
+                                  "allowed": allowed, "forced": forced, "tracked": roster,
                                   "ms": round(lat[-1], 1)}) + "\n")
     except KeyboardInterrupt:
         pass
     finally:
         if port:
-            port.write(b"SAFETY OFF\n")   # one all-coast gate; the deadman owns the rest
+            # one all-coast gate; the deadman owns the rest (SAFE stays ON on the robot)
+            port.write(gate_line(0).encode() if args.direct else b"SAFETY OFF\n")
             port.close()
         log.close()
 
