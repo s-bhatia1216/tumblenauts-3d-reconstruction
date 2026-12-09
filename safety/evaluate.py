@@ -83,11 +83,14 @@ def make_filter(name, cfg):
     if name == "priority":
         from priority_filter import PriorityFilter
         return PriorityFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m)
-    if name == "evade":
+    if name in ("evade", "evade_hj"):
         from evade_filter import EvadeFilter
-        return EvadeFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m,
-                           reorient_s=cfg.evade_reorient_s, cone_deg=cfg.evade_cone_deg,
-                           burn_s=cfg.evade_burn_s, thrust_n=cfg.thrust_n, mass_kg=cfg.mass_kg)
+        cls = EvadeFilter
+        if name == "evade_hj":
+            from evade_hj import EvadeHJFilter as cls
+        return cls(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m,
+                   reorient_s=cfg.evade_reorient_s, cone_deg=cfg.evade_cone_deg,
+                   burn_s=cfg.evade_burn_s, thrust_n=cfg.thrust_n, mass_kg=cfg.mass_kg)
     if name in ("fleet", "fleet_strict"):
         from fleet_filter import FleetFilter
         return FleetFilter(b, cfg.n_robots, arena=cfg.arena_m, radius=cfg.radius_m, best_effort=name == "fleet")
@@ -178,6 +181,12 @@ def main():
     ap.add_argument("--horizon", type=float)
     ap.add_argument("--nu", type=float)
     ap.add_argument("--evade-burn", type=float, help="burn length (s) of the commanded evade (sim and Filter E)")
+    ap.add_argument("--reach", choices=["ball", "segment"], default=None,
+                    help="reachable-set shape of the ball-based filters (coast_filter.py): isotropic drag "
+                         "term (ball, default) or drag along -v only (segment)")
+    ap.add_argument("--wall-growth", choices=["full", "restitution"], default=None,
+                    help="growth of the frozen set after a possible net contact: full pre-bounce speed "
+                         "(sound, default) or restitution x speed (midterm model; reproduces out_v2)")
     ap.add_argument("--save-episodes", action="store_true",
                     help="also store per-episode arrays in results.json (for error bars and paired tests)")
     args = ap.parse_args()
@@ -187,6 +196,10 @@ def main():
         OVERRIDES["nu"] = args.nu
     if args.evade_burn is not None:
         OVERRIDES["evade_burn_s"] = args.evade_burn
+    if args.reach is not None:
+        OVERRIDES["reach"] = args.reach
+    if args.wall_growth is not None:
+        OVERRIDES["wall_growth"] = args.wall_growth
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     log = open(out / "evaluate.log", "w", buffering=1)

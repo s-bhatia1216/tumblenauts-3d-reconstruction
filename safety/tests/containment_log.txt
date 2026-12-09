@@ -1,0 +1,7 @@
+segment distance basics ok
+coast, free space: 4000/4000 samples contained; min slack 0.03 mm
+burn, free space: 4000/4000 samples contained
+coast, near the net (segment): 4000/4000 samples contained (2782 bounced)
+coast, near the net (ball): 4000/4000 samples contained (2782 bounced)
+pair margins (segment minus ball): median +2.7 cm, p90 +7.6 cm, max +19.6 cm; positive in 87 % of pairs; below the ball in 0/4000 pairs
+ALL PASSED

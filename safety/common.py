@@ -35,6 +35,14 @@ class Bounds:
                                     # an exit (None = off). Net stretch on the flight tracks is <= 0.17 m.
     workspace_persist_fixes: int = 5  # ... after this many consecutive fixes outside (stereo outliers on the
                                     # flight tracks run <= 4 fixes; the p01 escape ran 22)
+    reach: str = "ball"             # reachable-set shape for the ball-based filters (coast_filter.py):
+                                    # "ball" (isotropic drag term) or "segment" (drag along -v only)
+    wall_growth: str = "full"       # growth of the frozen set once it may touch the net (coast_filter.py):
+                                    # "full": at the pre-bounce speed bound (sound: the robot may still be
+                                    # approaching at full speed when the set first touches the box);
+                                    # "restitution": at e x that speed (the midterm model, reproduces
+                                    # safety/out_midterm and out_v2; found unsound 2026-12-07, see
+                                    # safety/tests/test_segment_containment.py)
 
     @property
     def a_drag(self):

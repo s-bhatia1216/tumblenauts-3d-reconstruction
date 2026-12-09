@@ -48,7 +48,7 @@ DT = 0.1
 MIN_PTS = 20
 
 
-FILTERS = ("coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade")
+FILTERS = ("coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade", "evade_hj")
 
 
 def fleet_thrust():
@@ -70,11 +70,14 @@ def make_filter(name, b, n, robots=None):
     if name == "priority":
         from priority_filter import PriorityFilter
         return PriorityFilter(b, n, **kw)
-    if name == "evade":
+    if name in ("evade", "evade_hj"):
         from evade_filter import EvadeFilter
+        cls = EvadeFilter
+        if name == "evade_hj":
+            from evade_hj import EvadeHJFilter as cls
         th = fleet_thrust()
         thrust = [0.0 if rob in DRIFTERS else th.get(rob, 0.014) for rob in robots]
-        return EvadeFilter(b, n, thrust_n=thrust, **kw)
+        return cls(b, n, thrust_n=thrust, **kw)
     raise ValueError(name)
 
 
@@ -209,11 +212,15 @@ def main():
     ap.add_argument("--out", default="safety/out_flight_replay")
     ap.add_argument("--workspace-margin", type=float, default=None,
                     help="ODD workspace monitor: trip when a fix is this far (m) outside the box")
+    ap.add_argument("--wall-growth", choices=["full", "restitution"], default="full",
+                    help="frozen-set growth after a possible net contact (coast_filter.py)")
+    ap.add_argument("--reach", choices=["ball", "segment"], default="ball",
+                    help="reachable-set shape of the ball-based filters (coast_filter.py)")
     ap.add_argument("--source", default="legacy", choices=["legacy", "multicam"],
                     help="legacy: tracks/vej02_tracks (10 Hz, rod-pair stereo); "
                          "multicam: output/pNN_multicam/poses3d.csv (25 Hz, six cameras)")
     args = ap.parse_args()
-    b = Bounds.from_error_model(ERR, workspace_margin_m=args.workspace_margin)
+    b = Bounds.from_error_model(ERR, workspace_margin_m=args.workspace_margin, reach=args.reach, wall_growth=args.wall_growth)
     results = {}
     print(f"{'par':>3} {'robots':>6} {'steps':>5} {'ODD%':>5} {'deny/ctl':>8} "
           f"{'min pair':>8} {'h_min':>6} {'h<0 s':>6}")
@@ -234,7 +241,9 @@ def main():
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     name = f"replay_{args.filter}" + ("" if args.source == "legacy" else "_multicam") + \
-        ("" if args.workspace_margin is None else f"_ws{args.workspace_margin:g}")
+        ("" if args.workspace_margin is None else f"_ws{args.workspace_margin:g}") + \
+        ("" if args.reach == "ball" else f"_{args.reach}") + \
+        ("" if args.wall_growth == "full" else "_oldwall")
     (out / f"{name}.json").write_text(json.dumps(
         {"filter": args.filter, "source": args.source, "box": BOX, "offset": OFFSET.tolist(),
          "parabolas": results}, indent=1))

@@ -26,14 +26,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIOS = ["dense", "out_of_odd", "arena", "adversarial", "onboard", "aggressive", "nominal", "flight"]
-FILTERS = ["none", "coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade"]
+FILTERS = ["none", "coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade",
+           "evade_hj"]
 # rough relative cost, so the slow jobs start first
 COST = {"dense": 4.0, "flight": 0.15}
-FCOST = {"none": 0.3, "fleet": 1.6, "fleet_strict": 1.6, "evade": 1.4, "priority": 1.2}
+FCOST = {"none": 0.3, "fleet": 1.6, "fleet_strict": 1.6, "evade": 1.4, "priority": 1.2, "evade_hj": 1.5}
 
 
 def job_dir(out, sc, fn):
     return out / "jobs" / f"{sc}_{fn}"
+
+
+EXTRA = []   # extra evaluate.py arguments (e.g. --reach segment), set from main()
 
 
 def run_job(out, sc, fn, episodes, seconds, log):
@@ -44,7 +48,7 @@ def run_job(out, sc, fn, episodes, seconds, log):
     t0 = time.time()
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     r = subprocess.run([sys.executable, "safety/evaluate.py", "--episodes", str(episodes), "--seconds", str(seconds),
-                        "--scenarios", sc, "--filters", fn, "--out", str(d.relative_to(ROOT)), "--save-episodes"],
+                        "--scenarios", sc, "--filters", fn, "--out", str(d.relative_to(ROOT)), "--save-episodes"] + EXTRA,
                        cwd=ROOT, env=env, capture_output=True, text=True)
     if r.returncode != 0:
         (d / "error.txt").write_text(r.stderr)
@@ -90,7 +94,16 @@ def main():
     ap.add_argument("--filters", nargs="*", default=FILTERS)
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--progress", action="store_true")
+    ap.add_argument("--reach", choices=["ball", "segment"], help="passed to evaluate.py")
+    ap.add_argument("--evade-burn", type=float, help="passed to evaluate.py")
+    ap.add_argument("--wall-growth", choices=["full", "restitution"], help="passed to evaluate.py")
     args = ap.parse_args()
+    if args.wall_growth:
+        EXTRA.extend(["--wall-growth", args.wall_growth])
+    if args.reach:
+        EXTRA.extend(["--reach", args.reach])
+    if args.evade_burn is not None:
+        EXTRA.extend(["--evade-burn", str(args.evade_burn)])
     out = ROOT / args.out
     if args.progress:
         return progress(out)

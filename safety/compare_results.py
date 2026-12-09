@@ -15,10 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
-ORDER = ["none", "coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade"]
+ORDER = ["none", "coast", "coast_strict", "reach", "reach_strict", "fleet", "fleet_strict", "priority", "evade", "evade_hj"]
 LABEL = {"none": "no filter", "coast": "A coast", "coast_strict": "A strict", "reach": "B reach",
          "reach_strict": "B strict", "fleet": "F fleet", "fleet_strict": "F strict", "priority": "P priority",
-         "evade": "E evade"}
+         "evade": "E evade", "evade_hj": "E-HJ"}
 
 
 def fast(r):

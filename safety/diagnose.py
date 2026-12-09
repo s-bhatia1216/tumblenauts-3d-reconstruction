@@ -9,7 +9,10 @@ burn checks, over the window from that burn to the entry:
   - whether a later tumble re-aimed either robot.
 
 Usage:
-    python safety/diagnose.py --scenario adversarial --filter coast --episodes 50
+    python safety/diagnose.py --scenario adversarial --filter coast --episodes 50 [--wall-growth full] [--reach segment]
+
+The --wall-growth / --reach flags select the reachable-set variant exactly as
+evaluate.py does, so the episodes replayed here are the sweep's own.
 """
 
 import argparse
@@ -32,7 +35,13 @@ def main():
     ap.add_argument("--filter", default="coast")
     ap.add_argument("--episodes", type=int, default=50)
     ap.add_argument("--seconds", type=float, default=180)
+    ap.add_argument("--wall-growth", choices=["full", "restitution"], default=None)
+    ap.add_argument("--reach", choices=["ball", "segment"], default=None)
     args = ap.parse_args()
+    if args.wall_growth is not None:
+        ev.OVERRIDES["wall_growth"] = args.wall_growth
+    if args.reach is not None:
+        ev.OVERRIDES["reach"] = args.reach
     causes = []
     for ep in range(args.episodes):
         cfg = Config(blind_spots_json=ev.BLIND, error_model_json=ev.ERR, seed=10_000 + ep, **ev.SCENARIOS[args.scenario])
@@ -68,7 +77,8 @@ def main():
                            "position_bound_exceeded": pos_exceed, "velocity_bound_exceeded": vel_exceed,
                            "net_bounces": sum(1 for h in hits if h[1] == "wall"),
                            "contact_with_third_robot": third, "tumbled_in_between": retumble})
-    print(f"{args.scenario} / {args.filter}: {len(causes)} entries after a certified burn")
+    print(f"{args.scenario} / {args.filter} (wall_growth={ev.OVERRIDES.get('wall_growth', 'full')}, "
+          f"reach={ev.OVERRIDES.get('reach', 'ball')}): {len(causes)} entries after a certified burn")
     for c in causes:
         print("  ", c)
 

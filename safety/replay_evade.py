@@ -98,14 +98,17 @@ def pair_min(dense, a, b, t0=None, t1=None):
 
 
 # ------------------------------------------------------------------ part 1
-def replay_inloop(n, b, reorient_s, cone_deg, burn_s):
+def replay_inloop(n, b, reorient_s, cone_deg, burn_s, filter_name="evade"):
     tracks = load_parabola(n, "multicam")
     robots = sorted(tracks)
     N = len(robots)
     th = fleet_thrust()
     thrust = [0.0 if rob in DRIFTERS else th[rob] * 1e-3 for rob in robots]
-    filt = EvadeFilter(b, N, arena=BOX, radius=RADIUS, reorient_s=reorient_s,
-                       cone_deg=cone_deg, burn_s=burn_s, thrust_n=thrust, mass_kg=MASS_KG)
+    cls = EvadeFilter
+    if filter_name == "evade_hj":
+        from evade_hj import EvadeHJFilter as cls
+    filt = cls(b, N, arena=BOX, radius=RADIUS, reorient_s=reorient_s,
+               cone_deg=cone_deg, burn_s=burn_s, thrust_n=thrust, mass_kg=MASS_KG)
     firing = np.array([rob not in DRIFTERS for rob in robots])
     ticks = sorted({t for pts in tracks.values() for t in pts})
     p_hat = np.array([tracks[rob][min(tracks[rob])][0] for rob in robots])
@@ -165,25 +168,29 @@ def cone_dirs(d, cone_deg, k, rng):
 
 
 def rollout(dense, evader, t_cmd, thrust_mN, b, reorient_s, burn_s, cone_deg, others,
-            n_samples=64, seed=0, horizon_after_s=3.0, t_contact=None):
+            n_samples=64, seed=0, horizon_after_s=3.0, t_contact=None, direction=None):
     """Min separation evader-vs-each-other over [t_cmd, t_cmd + reorient + burn + horizon]
-    for the exact commanded direction and for sampled headings inside the cone."""
+    for the exact commanded direction and for sampled headings inside the cone.
+    direction: the heading the filter issued (box frame); None = away from the
+    nearest other robot (Filter E v2's rule, used for the lead-time sweep)."""
     st = at(dense[evader], t_cmd)
     if st is None:
         return None
     p0, v0 = st
-    # commanded direction: away from the nearest other robot (as the filter does)
-    near = None
-    for o in others:
-        q = at(dense[o], t_cmd)
-        if q is None:
-            continue
-        d = np.linalg.norm(p0 - q[0])
-        if near is None or d < near[0]:
-            near = (d, q[0])
-    if near is None:
-        return None
-    direction = p0 - near[1]
+    if direction is None:
+        # commanded direction: away from the nearest other robot (as Filter E v2 does)
+        near = None
+        for o in others:
+            q = at(dense[o], t_cmd)
+            if q is None:
+                continue
+            d = np.linalg.norm(p0 - q[0])
+            if near is None or d < near[0]:
+                near = (d, q[0])
+        if near is None:
+            return None
+        direction = p0 - near[1]
+    direction = np.asarray(direction, float)
     rng = np.random.default_rng(seed)
     dirs = cone_dirs(direction, cone_deg, n_samples, rng)
     a_burn = thrust_mN * 1e-3 / MASS_KG
@@ -231,8 +238,14 @@ def main():
     ap.add_argument("--burns", nargs="*", type=float, default=[0.5, 1.0, 2.0, 4.0, 8.0])
     ap.add_argument("--leads", nargs="*", type=float, default=[1, 2, 3, 4, 5, 6, 8, 10, 12])
     ap.add_argument("--out", default="safety/out_flight_replay")
+    ap.add_argument("--filter", default="evade", choices=["evade", "evade_hj"],
+                    help="in-the-loop filter: E v2 (away from the nearest robot) or E-HJ (value-function heading)")
+    ap.add_argument("--wall-growth", choices=["full", "restitution"], default="full",
+                    help="frozen-set growth after a possible net contact (coast_filter.py)")
+    ap.add_argument("--reach", choices=["ball", "segment"], default="ball",
+                    help="reachable-set shape of the in-the-loop filter (coast_filter.py)")
     args = ap.parse_args()
-    b = Bounds.from_error_model(ERR)
+    b = Bounds.from_error_model(ERR, reach=args.reach, wall_growth=args.wall_growth)
     n = args.parabola
     dense = dense_tracks(n)
     thrust = fleet_thrust()
@@ -242,10 +255,10 @@ def main():
           f"(d_min {b.d_min:.4f} m)")
 
     # -- part 1
-    loop = replay_inloop(n, b, args.reorient, args.cone, args.burn)
+    loop = replay_inloop(n, b, args.reorient, args.cone, args.burn, args.filter)
     ev = loop["evade_events"]
     before = [e for e in ev if e["t_ref_s"] <= t_contact and e["robot"] in (a, c)]
-    print(f"\nFilter E in the loop: {loop['steps']} periods, ODD exit {100*loop['odd_frac']:.0f} %, "
+    print(f"\nFilter {'E-HJ' if args.filter == 'evade_hj' else 'E v2'} in the loop: {loop['steps']} periods, ODD exit {100*loop['odd_frac']:.0f} %, "
           f"stats {loop['stats']}")
     print(f"  evade commands: {len(ev)} total, {len(before)} for the pair before the contact")
     for e in before[:8]:
@@ -255,7 +268,8 @@ def main():
     commanded = []
     for e in before:
         r = rollout(dense, e["robot"], e["t_ref_s"], thrust[e["robot"]], b, args.reorient, args.burn,
-                    args.cone, [x for x in dense if x != e["robot"]], t_contact=t_contact)
+                    args.cone, [x for x in dense if x != e["robot"]], t_contact=t_contact,
+                    direction=e["direction_box"])
         if r is not None:
             commanded.append({"robot": e["robot"], "t_ref_s": e["t_ref_s"],
                               "lead_s": round(t_contact - e["t_ref_s"], 2), **r})
@@ -314,14 +328,16 @@ def main():
 
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"evade_p{n:02d}.json").write_text(json.dumps(
+    tag = ("" if args.filter == "evade" else "_hj") + ("" if args.reach == "ball" else f"_{args.reach}") + \
+        ("" if args.wall_growth == "full" else "_oldwall")
+    (out / f"evade_p{n:02d}{tag}.json").write_text(json.dumps(
         {"parabola": n, "pair": [a, c], "recorded_min_m": round(d_contact, 3), "t_contact_s": t_contact,
          "params": {"reorient_s": args.reorient, "cone_deg": args.cone, "burn_s_in_loop": args.burn, "mass_kg": MASS_KG,
                     "thrust_mN": {a: thrust[a], c: thrust[c]}},
          "in_loop": {k: v for k, v in loop.items() if k != "h_by_t"},
          "available_lead_s": available, "commanded": commanded,
          "required_lead_s": required, "sweep": sweep}, indent=1))
-    print(f"-> {out}/evade_p{n:02d}.json")
+    print(f"-> {out}/evade_p{n:02d}{tag}.json")
 
 
 if __name__ == "__main__":

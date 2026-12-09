@@ -76,13 +76,16 @@ class EvadeFilter(PriorityFilter):
         self._k_evade = int(np.searchsorted(self.t, reorient_s - 1e-9))
 
     def evade_ball(self, i, coast_ball, direction):
-        c0, R0 = coast_ball
+        c0, R0 = coast_ball[0], coast_ball[1]
         t = self.t
         tb = np.clip(t - self.reorient_s, 0.0, self.burn_s)
         Te = self.a_burn[i] * (0.5 * tb ** 2 + self.burn_s * np.maximum(t - self.reorient_s - self.burn_s, 0.0))
         lo, hi = self.radius, self.arena - self.radius
-        c = np.clip(c0 + np.outer(Te, direction), lo, hi)
+        shift = np.outer(Te, direction)
+        c = np.clip(c0 + shift, lo, hi)
         R = R0 + Te * np.sin(np.radians(self.cone_deg))
+        if len(coast_ball) == 4:  # capsule-and-ball: the drag segment moves with the burn displacement
+            return c, R, np.clip(coast_ball[2] + shift, lo, hi), coast_ball[3] + Te * np.sin(np.radians(self.cone_deg))
         return c, R
 
     def prepare(self, s, est):
@@ -97,10 +100,6 @@ class EvadeFilter(PriorityFilter):
             away = away / (np.linalg.norm(away) + 1e-12)
             self.evade_dirs[i] = away
             self.balls2.append(self.evade_ball(i, self.balls0[i], away))
-
-    def pair_curve(self, bi, bj):
-        (ci, Ri), (cj, Rj) = bi, bj
-        return np.linalg.norm(ci - cj, axis=1) - Ri - Rj - self.b.d_min
 
     def decide(self, s, requested, in_run):
         from itertools import combinations
