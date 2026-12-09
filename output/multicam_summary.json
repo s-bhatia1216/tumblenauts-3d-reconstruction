@@ -311,20 +311,20 @@
   "p07": {
    "half": "half2",
    "window_s": 0,
-   "n_rows": 1905,
+   "n_rows": 1904,
    "coverage_pct": {
     "Barbie (Z6)": 100.0,
     "Dora (Z5)": 51.0,
     "Pembroke (Z3)": 100.0,
-    "Wakanda (Z4)": 56.0
+    "Wakanda (Z4)": 55.7
    },
    "floor_stereo_vs_rod_truth_m": {
-    "n": 607,
-    "median": 0.0747,
-    "p95": 0.5294,
-    "frac_within_own_e95": 0.987
+    "n": 563,
+    "median": 0.0776,
+    "p95": 0.5346,
+    "frac_within_own_e95": 0.986
    },
-   "leave_one_out_median_m": 0.0852,
+   "leave_one_out_median_m": 0.0847,
    "peak_speed": {
     "Barbie (Z6)": {
      "peak_speed_mps": 0.365,
@@ -345,10 +345,10 @@
      "n_fixes": 431
     },
     "Wakanda (Z4)": {
-     "peak_speed_mps": 0.664,
-     "t_ref_s": 260.52,
+     "peak_speed_mps": 0.641,
+     "t_ref_s": 260.48,
      "tier": "stereo_rod",
-     "n_fixes": 254
+     "n_fixes": 237
     }
    }
   },

@@ -84,24 +84,24 @@
     "n": 1237
    },
    "blue_polka@dense": {
-    "p95_m": 0.252,
-    "median_m": 0.106,
-    "n": 1949
+    "p95_m": 0.256,
+    "median_m": 0.105,
+    "n": 1913
    },
    "blue_polka@multicam": {
-    "p95_m": 0.333,
-    "median_m": 0.11,
-    "n": 2206
+    "p95_m": 0.324,
+    "median_m": 0.109,
+    "n": 2160
    },
    "blue_rod@dense": {
-    "p95_m": 0.125,
+    "p95_m": 0.124,
     "median_m": 0.082,
-    "n": 2938
+    "n": 2891
    },
    "blue_rod@multicam": {
     "p95_m": 0.09,
     "median_m": 0.08,
-    "n": 3641
+    "n": 3593
    },
    "body_cam@multicam": {
     "p95_m": 0.262,
@@ -109,24 +109,24 @@
     "n": 117
    },
    "pink_polka@dense": {
-    "p95_m": 0.346,
+    "p95_m": 0.352,
     "median_m": 0.125,
-    "n": 2001
+    "n": 1961
    },
    "pink_polka@multicam": {
-    "p95_m": 0.399,
+    "p95_m": 0.402,
     "median_m": 0.128,
-    "n": 2355
+    "n": 2309
    },
    "pink_rod@dense": {
-    "p95_m": 0.112,
+    "p95_m": 0.111,
     "median_m": 0.081,
-    "n": 2742
+    "n": 2726
    },
    "pink_rod@multicam": {
     "p95_m": 0.09,
     "median_m": 0.08,
-    "n": 3641
+    "n": 3593
    }
   }
  },
@@ -2356,27 +2356,27 @@
      "source": "this parabola"
     },
     "blue_polka@dense": {
-     "p95_m": 0.242,
-     "n": 534,
-     "median_m": 0.113,
+     "p95_m": 0.244,
+     "n": 498,
+     "median_m": 0.11,
      "source": "this parabola"
     },
     "blue_polka@multicam": {
-     "p95_m": 0.286,
-     "n": 575,
-     "median_m": 0.118,
+     "p95_m": 0.261,
+     "n": 529,
+     "median_m": 0.112,
      "source": "this parabola"
     },
     "blue_rod@dense": {
-     "p95_m": 0.145,
-     "n": 579,
+     "p95_m": 0.147,
+     "n": 532,
      "median_m": 0.083,
      "source": "this parabola"
     },
     "blue_rod@multicam": {
-     "p95_m": 0.088,
-     "n": 613,
-     "median_m": 0.079,
+     "p95_m": 0.089,
+     "n": 565,
+     "median_m": 0.08,
      "source": "this parabola"
     },
     "body_cam@multicam": {
@@ -2386,27 +2386,27 @@
      "source": "pooled half2"
     },
     "pink_polka@dense": {
-     "p95_m": 0.369,
-     "n": 592,
+     "p95_m": 0.37,
+     "n": 552,
      "median_m": 0.138,
      "source": "this parabola"
     },
     "pink_polka@multicam": {
-     "p95_m": 0.356,
-     "n": 609,
-     "median_m": 0.142,
+     "p95_m": 0.351,
+     "n": 563,
+     "median_m": 0.141,
      "source": "this parabola"
     },
     "pink_rod@dense": {
-     "p95_m": 0.106,
-     "n": 563,
-     "median_m": 0.083,
+     "p95_m": 0.099,
+     "n": 547,
+     "median_m": 0.082,
      "source": "this parabola"
     },
     "pink_rod@multicam": {
-     "p95_m": 0.088,
-     "n": 613,
-     "median_m": 0.079,
+     "p95_m": 0.089,
+     "n": 565,
+     "median_m": 0.08,
      "source": "this parabola"
     }
    },
@@ -2420,7 +2420,7 @@
     "Barbie (Z6)": 0.806,
     "Dora (Z5)": 0.158,
     "Pembroke (Z3)": 0.788,
-    "Wakanda (Z4)": 0.324
+    "Wakanda (Z4)": 0.28
    },
    "pairs": {
     "Barbie (Z6) | Dora (Z5)": {
@@ -2458,38 +2458,38 @@
      "min_seen_m": 0.343,
      "min_seen_t_ref_s": 261.12,
      "min_bound_m": 0.0,
-     "excluded_s": 13.5,
+     "excluded_s": 12.9,
      "excluded_by_kind_s": {
-      "ball-ball": 9.6,
-      "ball-tube": 3.9
+      "ball-ball": 9.0,
+      "ball-tube": 4.0
      },
      "cleared_gap_s": 0.0,
-     "candidate_s": 2.0,
+     "candidate_s": 2.5,
      "unverifiable_s": 0.0,
      "gaps": 0,
      "uncleared_gaps": 0,
      "worst_gap": null,
      "worst_candidate": {
-      "t_ref_s": 266.36,
+      "t_ref_s": 263.6,
       "bound_m": 0.0
      },
      "close_approaches": []
     },
     "Barbie (Z6) | Wakanda (Z4)": {
-     "co_ticks": 125,
+     "co_ticks": 108,
      "seen_ticks": 223,
      "coverage": 0.578,
-     "min_seen_m": 0.314,
-     "min_seen_t_ref_s": 261.12,
+     "min_seen_m": 0.292,
+     "min_seen_t_ref_s": 261.36,
      "min_bound_m": 0.0,
-     "excluded_s": 8.6,
+     "excluded_s": 8.2,
      "excluded_by_kind_s": {
-      "ball-ball": 5.0,
-      "ball-tube": 3.1,
+      "ball-ball": 4.2,
+      "ball-tube": 3.6,
       "tube-tube": 0.4
      },
      "cleared_gap_s": 0.1,
-     "candidate_s": 0.4,
+     "candidate_s": 0.8,
      "unverifiable_s": 6.5,
      "gaps": 2,
      "uncleared_gaps": 1,
@@ -2546,17 +2546,15 @@
      ]
     },
     "Dora (Z5) | Wakanda (Z4)": {
-     "co_ticks": 51,
+     "co_ticks": 45,
      "seen_ticks": 137,
      "coverage": 0.355,
-     "min_seen_m": 0.042,
-     "min_seen_t_ref_s": 261.92,
+     "min_seen_m": 0.147,
+     "min_seen_t_ref_s": 261.8,
      "min_bound_m": 0.0,
      "excluded_s": 1.1,
      "excluded_by_kind_s": {
-      "ball-ball": 0.2,
-      "ball-tube": 0.8,
-      "tube-tube": 0.1
+      "ball-tube": 1.1
      },
      "cleared_gap_s": 0.0,
      "candidate_s": 4.4,
@@ -2573,8 +2571,8 @@
      },
      "close_approaches": [
       {
-       "t_ref_s": 261.92,
-       "min_m": 0.042,
+       "t_ref_s": 261.8,
+       "min_m": 0.147,
        "dur_s": 0.16,
        "tiers": [
         "stereo_polka",
@@ -2582,23 +2580,23 @@
        ],
        "e95_m": [
         0.539,
-        0.215
+        0.309
        ],
        "bound_m": 0.0
       }
      ]
     },
     "Pembroke (Z3) | Wakanda (Z4)": {
-     "co_ticks": 125,
+     "co_ticks": 108,
      "seen_ticks": 223,
      "coverage": 0.578,
-     "min_seen_m": 0.034,
-     "min_seen_t_ref_s": 262.56,
+     "min_seen_m": 0.042,
+     "min_seen_t_ref_s": 261.32,
      "min_bound_m": 0.0,
      "excluded_s": 8.1,
      "excluded_by_kind_s": {
-      "ball-ball": 4.1,
-      "ball-tube": 3.9
+      "ball-ball": 3.6,
+      "ball-tube": 4.4
      },
      "cleared_gap_s": 0.1,
      "candidate_s": 0.9,
@@ -2616,8 +2614,8 @@
      "close_approaches": [
       {
        "t_ref_s": 261.32,
-       "min_m": 0.082,
-       "dur_s": 0.96,
+       "min_m": 0.042,
+       "dur_s": 0.44,
        "tiers": [
         "stereo_rod",
         "stereo_rod"
@@ -2629,31 +2627,31 @@
        "bound_m": 0.0
       },
       {
-       "t_ref_s": 262.56,
-       "min_m": 0.034,
-       "dur_s": 0.44,
+       "t_ref_s": 261.56,
+       "min_m": 0.176,
+       "dur_s": 0.16,
        "tiers": [
         "stereo_rod",
         "stereo_mixed"
        ],
        "e95_m": [
         0.068,
-        0.309
+        0.22
        ],
-       "bound_m": 0.358
+       "bound_m": 0.0
       }
      ]
     }
    },
    "totals": {
-    "excluded_s": 38.9,
-    "candidate_s": 14.1,
+    "excluded_s": 37.9,
+    "candidate_s": 15.0,
     "unverifiable_s": 40.2,
     "window_s": 92.4
    },
    "totals_pct": {
-    "excluded_s": 42.1,
-    "candidate_s": 15.3,
+    "excluded_s": 41.0,
+    "candidate_s": 16.2,
     "unverifiable_s": 43.5
    },
    "legacy_pct": {
@@ -4176,9 +4174,9 @@
      "source": "this parabola"
     },
     "blue_polka@dense": {
-     "p95_m": 0.252,
-     "n": 1949,
-     "median_m": 0.106,
+     "p95_m": 0.256,
+     "n": 1913,
+     "median_m": 0.105,
      "source": "pooled half2"
     },
     "blue_polka@multicam": {
@@ -4475,15 +4473,15 @@
      "source": "pooled half2"
     },
     "blue_polka@dense": {
-     "p95_m": 0.252,
-     "n": 1949,
-     "median_m": 0.106,
+     "p95_m": 0.256,
+     "n": 1913,
+     "median_m": 0.105,
      "source": "pooled half2"
     },
     "blue_polka@multicam": {
-     "p95_m": 0.333,
-     "n": 2206,
-     "median_m": 0.11,
+     "p95_m": 0.324,
+     "n": 2160,
+     "median_m": 0.109,
      "source": "pooled half2"
     },
     "blue_rod@dense": {
@@ -4505,14 +4503,14 @@
      "source": "pooled half2"
     },
     "pink_polka@dense": {
-     "p95_m": 0.346,
-     "n": 2001,
+     "p95_m": 0.352,
+     "n": 1961,
      "median_m": 0.125,
      "source": "pooled half2"
     },
     "pink_polka@multicam": {
-     "p95_m": 0.399,
-     "n": 2355,
+     "p95_m": 0.402,
+     "n": 2309,
      "median_m": 0.128,
      "source": "pooled half2"
     },
@@ -4777,7 +4775,7 @@
       "dur_s": 3.9
      },
      "worst_candidate": {
-      "t_ref_s": 1578.68,
+      "t_ref_s": 1578.64,
       "bound_m": 0.0
      },
      "close_approaches": []
@@ -4789,14 +4787,14 @@
      "min_seen_m": 0.262,
      "min_seen_t_ref_s": 1579.6,
      "min_bound_m": 0.0,
-     "excluded_s": 7.5,
+     "excluded_s": 7.6,
      "excluded_by_kind_s": {
       "ball-ball": 3.0,
-      "ball-tube": 2.3,
+      "ball-tube": 2.4,
       "tube-tube": 0.7
      },
      "cleared_gap_s": 1.4,
-     "candidate_s": 2.7,
+     "candidate_s": 2.6,
      "unverifiable_s": 21.2,
      "gaps": 9,
      "uncleared_gaps": 6,
@@ -4812,13 +4810,13 @@
     }
    },
    "totals": {
-    "excluded_s": 41.5,
-    "candidate_s": 38.0,
+    "excluded_s": 41.6,
+    "candidate_s": 37.9,
     "unverifiable_s": 108.7,
     "window_s": 186.0
    },
    "totals_pct": {
-    "excluded_s": 22.3,
+    "excluded_s": 22.4,
     "candidate_s": 20.4,
     "unverifiable_s": 58.4
    },
@@ -4858,15 +4856,15 @@
      "source": "this parabola"
     },
     "blue_polka@dense": {
-     "p95_m": 0.252,
-     "n": 1949,
-     "median_m": 0.106,
+     "p95_m": 0.256,
+     "n": 1913,
+     "median_m": 0.105,
      "source": "pooled half2"
     },
     "blue_polka@multicam": {
-     "p95_m": 0.333,
-     "n": 2206,
-     "median_m": 0.11,
+     "p95_m": 0.324,
+     "n": 2160,
+     "median_m": 0.109,
      "source": "pooled half2"
     },
     "blue_rod@dense": {
@@ -4888,14 +4886,14 @@
      "source": "pooled half2"
     },
     "pink_polka@dense": {
-     "p95_m": 0.346,
-     "n": 2001,
+     "p95_m": 0.352,
+     "n": 1961,
      "median_m": 0.125,
      "source": "pooled half2"
     },
     "pink_polka@multicam": {
-     "p95_m": 0.399,
-     "n": 2355,
+     "p95_m": 0.402,
+     "n": 2309,
      "median_m": 0.128,
      "source": "pooled half2"
     },
@@ -5018,7 +5016,7 @@
      "min_bound_m": 0.0,
      "excluded_s": 14.0,
      "excluded_by_kind_s": {
-      "ball-ball": 4.8,
+      "ball-ball": 4.7,
       "ball-tube": 5.8,
       "tube-tube": 1.3
      },
@@ -5076,7 +5074,7 @@
         0.22,
         0.215
        ],
-       "bound_m": 0.262
+       "bound_m": 0.271
       }
      ]
     },
@@ -5115,14 +5113,14 @@
      "min_seen_m": 0.154,
      "min_seen_t_ref_s": 1758.04,
      "min_bound_m": 0.0,
-     "excluded_s": 5.4,
+     "excluded_s": 5.3,
      "excluded_by_kind_s": {
-      "ball-ball": 1.6,
+      "ball-ball": 1.4,
       "ball-tube": 2.1,
       "tube-tube": 0.5
      },
      "cleared_gap_s": 1.2,
-     "candidate_s": 4.3,
+     "candidate_s": 4.4,
      "unverifiable_s": 15.5,
      "gaps": 10,
      "uncleared_gaps": 7,
@@ -5153,14 +5151,14 @@
     }
    },
    "totals": {
-    "excluded_s": 62.7,
-    "candidate_s": 38.3,
+    "excluded_s": 62.6,
+    "candidate_s": 38.4,
     "unverifiable_s": 49.9,
     "window_s": 148.8
    },
    "totals_pct": {
     "excluded_s": 42.1,
-    "candidate_s": 25.7,
+    "candidate_s": 25.8,
     "unverifiable_s": 33.5
    },
    "legacy_pct": {
@@ -5199,9 +5197,9 @@
      "source": "this parabola"
     },
     "blue_polka@dense": {
-     "p95_m": 0.252,
-     "n": 1949,
-     "median_m": 0.106,
+     "p95_m": 0.256,
+     "n": 1913,
+     "median_m": 0.105,
      "source": "pooled half2"
     },
     "blue_polka@multicam": {
@@ -5229,8 +5227,8 @@
      "source": "pooled half2"
     },
     "pink_polka@dense": {
-     "p95_m": 0.346,
-     "n": 2001,
+     "p95_m": 0.352,
+     "n": 1961,
      "median_m": 0.125,
      "source": "pooled half2"
     },
@@ -5508,7 +5506,7 @@
   "window_s": 1951.2,
   "six_camera_pct": {
    "excluded_s": 40.6,
-   "candidate_s": 26.4,
+   "candidate_s": 26.5,
    "unverifiable_s": 34.0
   },
   "legacy_pct": {
@@ -5518,21 +5516,21 @@
   }
  },
  "totals": {
-  "excluded_s": 1017.0,
-  "candidate_s": 628.3,
+  "excluded_s": 1016.0,
+  "candidate_s": 629.2,
   "unverifiable_s": 879.0,
   "window_s": 2498.4
  },
  "totals_pct": {
   "excluded_s": 40.7,
-  "candidate_s": 25.1,
+  "candidate_s": 25.2,
   "unverifiable_s": 35.2
  },
  "excluded_by_kind_s": {
-  "ball-ball": 449.3,
-  "ball-tube": 432.8,
+  "ball-ball": 446.9,
+  "ball-tube": 434.3,
   "cleared_gap": 42.0,
-  "tube-tube": 92.7
+  "tube-tube": 92.6
  },
  "legacy_totals_pct": {
   "excluded_s": 23.2,

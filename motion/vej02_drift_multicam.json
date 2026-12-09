@@ -1,0 +1,1926 @@
+{
+ "method": "Same fit as experiments/vej02_drift.py (per-axis quadratic over continuous\nsegments >= 2.5 s inside the 0g window; the quadratic term is the residual\nacceleration, the fit RMS the track noise), applied to the RAW stereo fixes of\nthe 25 Hz products instead of the legacy rod-pair tracks. Two variants:",
+ "variants": {
+  "rod": {
+   "tiers": [
+    "stereo_rod"
+   ],
+   "parabolas": {
+    "0": {
+     "dur_s": 21.0,
+     "robots": {}
+    },
+    "1": {
+     "dur_s": 32.0,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 75,
+       "coverage_pct": 9.4,
+       "segments": [
+        {
+         "t0": 955.68,
+         "dur_s": 2.7,
+         "n": 58,
+         "speed_mps": 0.342,
+         "accel_mps2": 0.71,
+         "accel_xyz": [
+          -0.259,
+          -0.2,
+          0.63
+         ],
+         "fit_rms_cm": 13.84
+        }
+       ],
+       "median_accel_mps2": 0.71,
+       "median_speed_mps": 0.342,
+       "median_fit_rms_cm": 13.84
+      },
+      "Pembroke (Z3)": {
+       "points": 113,
+       "coverage_pct": 14.1,
+       "segments": [
+        {
+         "t0": 948.08,
+         "dur_s": 3.7,
+         "n": 92,
+         "speed_mps": 0.177,
+         "accel_mps2": 0.143,
+         "accel_xyz": [
+          0.023,
+          -0.05,
+          0.132
+         ],
+         "fit_rms_cm": 2.78
+        }
+       ],
+       "median_accel_mps2": 0.143,
+       "median_speed_mps": 0.177,
+       "median_fit_rms_cm": 2.78
+      }
+     }
+    },
+    "2": {
+     "dur_s": 25.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 95,
+       "coverage_pct": 15.0,
+       "segments": [
+        {
+         "t0": 1141.12,
+         "dur_s": 3.8,
+         "n": 88,
+         "speed_mps": 0.187,
+         "accel_mps2": 0.203,
+         "accel_xyz": [
+          0.079,
+          0.168,
+          -0.083
+         ],
+         "fit_rms_cm": 13.31
+        }
+       ],
+       "median_accel_mps2": 0.203,
+       "median_speed_mps": 0.187,
+       "median_fit_rms_cm": 13.31
+      },
+      "Wakanda (Z4)": {
+       "points": 121,
+       "coverage_pct": 19.1,
+       "segments": [
+        {
+         "t0": 1132.96,
+         "dur_s": 2.8,
+         "n": 66,
+         "speed_mps": 0.494,
+         "accel_mps2": 0.103,
+         "accel_xyz": [
+          0.048,
+          -0.058,
+          0.071
+         ],
+         "fit_rms_cm": 3.65
+        }
+       ],
+       "median_accel_mps2": 0.103,
+       "median_speed_mps": 0.494,
+       "median_fit_rms_cm": 3.65
+      }
+     }
+    },
+    "3": {
+     "dur_s": 27.1,
+     "robots": {}
+    },
+    "4": {
+     "dur_s": 26.7,
+     "robots": {}
+    },
+    "5": {
+     "dur_s": 22.6,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 97,
+       "coverage_pct": 17.2,
+       "segments": [
+        {
+         "t0": 1661.24,
+         "dur_s": 3.2,
+         "n": 78,
+         "speed_mps": 0.023,
+         "accel_mps2": 0.031,
+         "accel_xyz": [
+          -0.015,
+          -0.012,
+          0.024
+         ],
+         "fit_rms_cm": 1.24
+        }
+       ],
+       "median_accel_mps2": 0.031,
+       "median_speed_mps": 0.023,
+       "median_fit_rms_cm": 1.24
+      },
+      "Pembroke (Z3)": {
+       "points": 253,
+       "coverage_pct": 44.8,
+       "segments": [
+        {
+         "t0": 1664.56,
+         "dur_s": 8.1,
+         "n": 178,
+         "speed_mps": 0.03,
+         "accel_mps2": 0.033,
+         "accel_xyz": [
+          -0.026,
+          0.02,
+          0.0
+         ],
+         "fit_rms_cm": 16.03
+        }
+       ],
+       "median_accel_mps2": 0.033,
+       "median_speed_mps": 0.03,
+       "median_fit_rms_cm": 16.03
+      }
+     }
+    },
+    "6": {
+     "dur_s": 25.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 121,
+       "coverage_pct": 19.1,
+       "segments": [
+        {
+         "t0": 40.72,
+         "dur_s": 4.9,
+         "n": 121,
+         "speed_mps": 0.326,
+         "accel_mps2": 0.16,
+         "accel_xyz": [
+          -0.107,
+          -0.112,
+          0.04
+         ],
+         "fit_rms_cm": 10.34
+        }
+       ],
+       "median_accel_mps2": 0.16,
+       "median_speed_mps": 0.326,
+       "median_fit_rms_cm": 10.34
+      },
+      "Dora (Z5)": {
+       "points": 208,
+       "coverage_pct": 32.8,
+       "segments": [
+        {
+         "t0": 23.6,
+         "dur_s": 7.7,
+         "n": 194,
+         "speed_mps": 0.001,
+         "accel_mps2": 0.001,
+         "accel_xyz": [
+          -0.0,
+          0.0,
+          -0.0
+         ],
+         "fit_rms_cm": 0.6
+        }
+       ],
+       "median_accel_mps2": 0.001,
+       "median_speed_mps": 0.001,
+       "median_fit_rms_cm": 0.6
+      },
+      "Pembroke (Z3)": {
+       "points": 97,
+       "coverage_pct": 15.3,
+       "segments": [
+        {
+         "t0": 41.52,
+         "dur_s": 3.9,
+         "n": 97,
+         "speed_mps": 0.031,
+         "accel_mps2": 0.01,
+         "accel_xyz": [
+          -0.008,
+          0.005,
+          0.004
+         ],
+         "fit_rms_cm": 5.82
+        }
+       ],
+       "median_accel_mps2": 0.01,
+       "median_speed_mps": 0.031,
+       "median_fit_rms_cm": 5.82
+      }
+     }
+    },
+    "7": {
+     "dur_s": 15.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 134,
+       "coverage_pct": 34.8,
+       "segments": [
+        {
+         "t0": 258.8,
+         "dur_s": 3.6,
+         "n": 83,
+         "speed_mps": 0.03,
+         "accel_mps2": 0.048,
+         "accel_xyz": [
+          -0.029,
+          0.028,
+          0.025
+         ],
+         "fit_rms_cm": 3.64
+        }
+       ],
+       "median_accel_mps2": 0.048,
+       "median_speed_mps": 0.03,
+       "median_fit_rms_cm": 3.64
+      },
+      "Pembroke (Z3)": {
+       "points": 207,
+       "coverage_pct": 53.8,
+       "segments": [
+        {
+         "t0": 258.8,
+         "dur_s": 4.9,
+         "n": 116,
+         "speed_mps": 0.017,
+         "accel_mps2": 0.014,
+         "accel_xyz": [
+          0.008,
+          0.004,
+          -0.011
+         ],
+         "fit_rms_cm": 5.74
+        },
+        {
+         "t0": 264.56,
+         "dur_s": 3.0,
+         "n": 59,
+         "speed_mps": 0.016,
+         "accel_mps2": 0.187,
+         "accel_xyz": [
+          -0.005,
+          -0.099,
+          0.158
+         ],
+         "fit_rms_cm": 4.54
+        }
+       ],
+       "median_accel_mps2": 0.101,
+       "median_speed_mps": 0.017,
+       "median_fit_rms_cm": 5.14
+      }
+     }
+    },
+    "8": {
+     "dur_s": 28.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 231,
+       "coverage_pct": 32.5,
+       "segments": [
+        {
+         "t0": 441.4,
+         "dur_s": 5.4,
+         "n": 126,
+         "speed_mps": 0.041,
+         "accel_mps2": 0.069,
+         "accel_xyz": [
+          -0.006,
+          0.055,
+          -0.04
+         ],
+         "fit_rms_cm": 18.63
+        },
+        {
+         "t0": 449.84,
+         "dur_s": 3.7,
+         "n": 94,
+         "speed_mps": 0.298,
+         "accel_mps2": 0.115,
+         "accel_xyz": [
+          -0.007,
+          -0.103,
+          0.05
+         ],
+         "fit_rms_cm": 4.39
+        }
+       ],
+       "median_accel_mps2": 0.092,
+       "median_speed_mps": 0.169,
+       "median_fit_rms_cm": 11.51
+      },
+      "Dora (Z5)": {
+       "points": 261,
+       "coverage_pct": 36.8,
+       "segments": [
+        {
+         "t0": 441.56,
+         "dur_s": 10.6,
+         "n": 261,
+         "speed_mps": 0.025,
+         "accel_mps2": 0.021,
+         "accel_xyz": [
+          -0.01,
+          -0.009,
+          0.016
+         ],
+         "fit_rms_cm": 6.85
+        }
+       ],
+       "median_accel_mps2": 0.021,
+       "median_speed_mps": 0.025,
+       "median_fit_rms_cm": 6.85
+      }
+     }
+    },
+    "9": {
+     "dur_s": 26.1,
+     "robots": {
+      "Dora (Z5)": {
+       "points": 100,
+       "coverage_pct": 15.3,
+       "segments": [
+        {
+         "t0": 624.36,
+         "dur_s": 3.0,
+         "n": 75,
+         "speed_mps": 0.117,
+         "accel_mps2": 0.038,
+         "accel_xyz": [
+          0.001,
+          -0.035,
+          -0.015
+         ],
+         "fit_rms_cm": 4.6
+        }
+       ],
+       "median_accel_mps2": 0.038,
+       "median_speed_mps": 0.117,
+       "median_fit_rms_cm": 4.6
+      }
+     }
+    },
+    "10": {
+     "dur_s": 25.9,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 184,
+       "coverage_pct": 28.4,
+       "segments": [
+        {
+         "t0": 800.96,
+         "dur_s": 3.5,
+         "n": 74,
+         "speed_mps": 0.121,
+         "accel_mps2": 0.116,
+         "accel_xyz": [
+          -0.088,
+          0.07,
+          0.026
+         ],
+         "fit_rms_cm": 4.86
+        },
+        {
+         "t0": 808.2,
+         "dur_s": 3.8,
+         "n": 94,
+         "speed_mps": 0.152,
+         "accel_mps2": 0.13,
+         "accel_xyz": [
+          -0.067,
+          0.071,
+          -0.087
+         ],
+         "fit_rms_cm": 15.98
+        }
+       ],
+       "median_accel_mps2": 0.123,
+       "median_speed_mps": 0.137,
+       "median_fit_rms_cm": 10.42
+      },
+      "Dora (Z5)": {
+       "points": 156,
+       "coverage_pct": 24.1,
+       "segments": [
+        {
+         "t0": 801.52,
+         "dur_s": 2.8,
+         "n": 70,
+         "speed_mps": 0.198,
+         "accel_mps2": 0.164,
+         "accel_xyz": [
+          -0.105,
+          0.044,
+          0.118
+         ],
+         "fit_rms_cm": 5.24
+        },
+        {
+         "t0": 808.0,
+         "dur_s": 2.9,
+         "n": 74,
+         "speed_mps": 0.157,
+         "accel_mps2": 0.081,
+         "accel_xyz": [
+          -0.01,
+          -0.06,
+          -0.053
+         ],
+         "fit_rms_cm": 3.15
+        }
+       ],
+       "median_accel_mps2": 0.122,
+       "median_speed_mps": 0.177,
+       "median_fit_rms_cm": 4.2
+      },
+      "Pembroke (Z3)": {
+       "points": 108,
+       "coverage_pct": 16.7,
+       "segments": [
+        {
+         "t0": 811.2,
+         "dur_s": 2.8,
+         "n": 68,
+         "speed_mps": 0.093,
+         "accel_mps2": 0.099,
+         "accel_xyz": [
+          -0.038,
+          -0.092,
+          0.005
+         ],
+         "fit_rms_cm": 2.17
+        }
+       ],
+       "median_accel_mps2": 0.099,
+       "median_speed_mps": 0.093,
+       "median_fit_rms_cm": 2.17
+      }
+     }
+    },
+    "11": {
+     "dur_s": 25.9,
+     "robots": {
+      "Mermaid (Z10)": {
+       "points": 114,
+       "coverage_pct": 17.6,
+       "segments": [
+        {
+         "t0": 1220.24,
+         "dur_s": 2.6,
+         "n": 62,
+         "speed_mps": 0.217,
+         "accel_mps2": 0.198,
+         "accel_xyz": [
+          -0.064,
+          -0.044,
+          0.183
+         ],
+         "fit_rms_cm": 6.87
+        }
+       ],
+       "median_accel_mps2": 0.198,
+       "median_speed_mps": 0.217,
+       "median_fit_rms_cm": 6.87
+      },
+      "Sunset (Z7)": {
+       "points": 173,
+       "coverage_pct": 26.7,
+       "segments": [
+        {
+         "t0": 1228.4,
+         "dur_s": 2.6,
+         "n": 65,
+         "speed_mps": 0.093,
+         "accel_mps2": 0.146,
+         "accel_xyz": [
+          -0.017,
+          0.037,
+          -0.14
+         ],
+         "fit_rms_cm": 1.96
+        }
+       ],
+       "median_accel_mps2": 0.146,
+       "median_speed_mps": 0.093,
+       "median_fit_rms_cm": 1.96
+      }
+     }
+    },
+    "12": {
+     "dur_s": 22.6,
+     "robots": {}
+    },
+    "13": {
+     "dur_s": 31.0,
+     "robots": {
+      "Frozen (Z9)": {
+       "points": 57,
+       "coverage_pct": 7.4,
+       "segments": [
+        {
+         "t0": 1583.6,
+         "dur_s": 2.5,
+         "n": 57,
+         "speed_mps": 0.162,
+         "accel_mps2": 0.314,
+         "accel_xyz": [
+          -0.082,
+          -0.083,
+          0.291
+         ],
+         "fit_rms_cm": 5.97
+        }
+       ],
+       "median_accel_mps2": 0.314,
+       "median_speed_mps": 0.162,
+       "median_fit_rms_cm": 5.97
+      }
+     }
+    },
+    "14": {
+     "dur_s": 24.8,
+     "robots": {
+      "Mermaid (Z10)": {
+       "points": 88,
+       "coverage_pct": 14.2,
+       "segments": [
+        {
+         "t0": 1774.24,
+         "dur_s": 3.6,
+         "n": 88,
+         "speed_mps": 0.189,
+         "accel_mps2": 0.118,
+         "accel_xyz": [
+          0.076,
+          -0.077,
+          -0.049
+         ],
+         "fit_rms_cm": 5.32
+        }
+       ],
+       "median_accel_mps2": 0.118,
+       "median_speed_mps": 0.189,
+       "median_fit_rms_cm": 5.32
+      }
+     }
+    },
+    "15": {
+     "dur_s": 36.1,
+     "robots": {
+      "Mermaid (Z10)": {
+       "points": 241,
+       "coverage_pct": 26.7,
+       "segments": [
+        {
+         "t0": 1968.08,
+         "dur_s": 6.5,
+         "n": 147,
+         "speed_mps": 0.013,
+         "accel_mps2": 0.008,
+         "accel_xyz": [
+          -0.004,
+          -0.006,
+          -0.001
+         ],
+         "fit_rms_cm": 2.61
+        }
+       ],
+       "median_accel_mps2": 0.008,
+       "median_speed_mps": 0.013,
+       "median_fit_rms_cm": 2.61
+      }
+     }
+    }
+   },
+   "n_segments": 26,
+   "accel_median_mps2": 0.109,
+   "accel_p90_mps2": 0.201,
+   "accel_median_mg": 11.1,
+   "fit_rms_median_cm": 5.05,
+   "drifters": {
+    "n_segments": 10,
+    "accel_median_mps2": 0.123,
+    "accel_max_mps2": 0.71
+   }
+  },
+  "stereo": {
+   "tiers": [
+    "stereo_rod",
+    "stereo_mixed"
+   ],
+   "parabolas": {
+    "0": {
+     "dur_s": 21.0,
+     "robots": {}
+    },
+    "1": {
+     "dur_s": 32.0,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 159,
+       "coverage_pct": 19.9,
+       "segments": [
+        {
+         "t0": 954.8,
+         "dur_s": 3.6,
+         "n": 81,
+         "speed_mps": 0.521,
+         "accel_mps2": 0.511,
+         "accel_xyz": [
+          -0.176,
+          -0.218,
+          0.428
+         ],
+         "fit_rms_cm": 19.31
+        }
+       ],
+       "median_accel_mps2": 0.511,
+       "median_speed_mps": 0.521,
+       "median_fit_rms_cm": 19.31
+      },
+      "Pembroke (Z3)": {
+       "points": 159,
+       "coverage_pct": 19.9,
+       "segments": [
+        {
+         "t0": 947.72,
+         "dur_s": 4.6,
+         "n": 112,
+         "speed_mps": 0.186,
+         "accel_mps2": 0.128,
+         "accel_xyz": [
+          0.029,
+          -0.033,
+          0.12
+         ],
+         "fit_rms_cm": 3.51
+        }
+       ],
+       "median_accel_mps2": 0.128,
+       "median_speed_mps": 0.186,
+       "median_fit_rms_cm": 3.51
+      }
+     }
+    },
+    "2": {
+     "dur_s": 25.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 170,
+       "coverage_pct": 26.8,
+       "segments": [
+        {
+         "t0": 1141.08,
+         "dur_s": 4.8,
+         "n": 121,
+         "speed_mps": 0.132,
+         "accel_mps2": 0.115,
+         "accel_xyz": [
+          -0.017,
+          0.114,
+          0.008
+         ],
+         "fit_rms_cm": 16.43
+        }
+       ],
+       "median_accel_mps2": 0.115,
+       "median_speed_mps": 0.132,
+       "median_fit_rms_cm": 16.43
+      },
+      "Pembroke (Z3)": {
+       "points": 214,
+       "coverage_pct": 33.7,
+       "segments": [
+        {
+         "t0": 1120.6,
+         "dur_s": 3.1,
+         "n": 79,
+         "speed_mps": 0.289,
+         "accel_mps2": 0.293,
+         "accel_xyz": [
+          0.257,
+          -0.046,
+          0.133
+         ],
+         "fit_rms_cm": 17.96
+        },
+        {
+         "t0": 1127.92,
+         "dur_s": 4.5,
+         "n": 101,
+         "speed_mps": 0.272,
+         "accel_mps2": 0.147,
+         "accel_xyz": [
+          0.108,
+          0.01,
+          0.099
+         ],
+         "fit_rms_cm": 10.83
+        }
+       ],
+       "median_accel_mps2": 0.22,
+       "median_speed_mps": 0.28,
+       "median_fit_rms_cm": 14.39
+      },
+      "Wakanda (Z4)": {
+       "points": 222,
+       "coverage_pct": 35.0,
+       "segments": [
+        {
+         "t0": 1124.16,
+         "dur_s": 5.2,
+         "n": 131,
+         "speed_mps": 0.174,
+         "accel_mps2": 0.074,
+         "accel_xyz": [
+          -0.031,
+          0.046,
+          0.049
+         ],
+         "fit_rms_cm": 6.84
+        },
+        {
+         "t0": 1132.88,
+         "dur_s": 3.4,
+         "n": 87,
+         "speed_mps": 0.422,
+         "accel_mps2": 0.229,
+         "accel_xyz": [
+          0.038,
+          -0.22,
+          0.048
+         ],
+         "fit_rms_cm": 7.82
+        }
+       ],
+       "median_accel_mps2": 0.151,
+       "median_speed_mps": 0.298,
+       "median_fit_rms_cm": 7.33
+      }
+     }
+    },
+    "3": {
+     "dur_s": 27.1,
+     "robots": {
+      "Pembroke (Z3)": {
+       "points": 222,
+       "coverage_pct": 32.8,
+       "segments": [
+        {
+         "t0": 1298.72,
+         "dur_s": 5.9,
+         "n": 147,
+         "speed_mps": 0.078,
+         "accel_mps2": 0.068,
+         "accel_xyz": [
+          0.024,
+          0.046,
+          0.044
+         ],
+         "fit_rms_cm": 10.58
+        },
+        {
+         "t0": 1316.72,
+         "dur_s": 3.2,
+         "n": 75,
+         "speed_mps": 0.499,
+         "accel_mps2": 0.124,
+         "accel_xyz": [
+          0.106,
+          -0.033,
+          -0.055
+         ],
+         "fit_rms_cm": 8.06
+        }
+       ],
+       "median_accel_mps2": 0.096,
+       "median_speed_mps": 0.288,
+       "median_fit_rms_cm": 9.32
+      }
+     }
+    },
+    "4": {
+     "dur_s": 26.7,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 173,
+       "coverage_pct": 25.9,
+       "segments": [
+        {
+         "t0": 1480.4,
+         "dur_s": 3.2,
+         "n": 81,
+         "speed_mps": 0.007,
+         "accel_mps2": 0.042,
+         "accel_xyz": [
+          -0.024,
+          -0.02,
+          0.028
+         ],
+         "fit_rms_cm": 6.18
+        }
+       ],
+       "median_accel_mps2": 0.042,
+       "median_speed_mps": 0.007,
+       "median_fit_rms_cm": 6.18
+      },
+      "Dora (Z5)": {
+       "points": 290,
+       "coverage_pct": 43.4,
+       "segments": [
+        {
+         "t0": 1499.2,
+         "dur_s": 5.0,
+         "n": 127,
+         "speed_mps": 0.031,
+         "accel_mps2": 0.045,
+         "accel_xyz": [
+          0.03,
+          -0.017,
+          -0.029
+         ],
+         "fit_rms_cm": 9.92
+        }
+       ],
+       "median_accel_mps2": 0.045,
+       "median_speed_mps": 0.031,
+       "median_fit_rms_cm": 9.92
+      }
+     }
+    },
+    "5": {
+     "dur_s": 22.6,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 237,
+       "coverage_pct": 41.9,
+       "segments": [
+        {
+         "t0": 1658.6,
+         "dur_s": 8.5,
+         "n": 213,
+         "speed_mps": 0.078,
+         "accel_mps2": 0.053,
+         "accel_xyz": [
+          -0.036,
+          -0.03,
+          0.025
+         ],
+         "fit_rms_cm": 7.01
+        }
+       ],
+       "median_accel_mps2": 0.053,
+       "median_speed_mps": 0.078,
+       "median_fit_rms_cm": 7.01
+      },
+      "Dora (Z5)": {
+       "points": 256,
+       "coverage_pct": 45.3,
+       "segments": [
+        {
+         "t0": 1664.08,
+         "dur_s": 7.9,
+         "n": 198,
+         "speed_mps": 0.075,
+         "accel_mps2": 0.019,
+         "accel_xyz": [
+          -0.007,
+          0.017,
+          0.006
+         ],
+         "fit_rms_cm": 4.25
+        }
+       ],
+       "median_accel_mps2": 0.019,
+       "median_speed_mps": 0.075,
+       "median_fit_rms_cm": 4.25
+      },
+      "Pembroke (Z3)": {
+       "points": 375,
+       "coverage_pct": 66.4,
+       "segments": [
+        {
+         "t0": 1664.52,
+         "dur_s": 10.2,
+         "n": 256,
+         "speed_mps": 0.048,
+         "accel_mps2": 0.035,
+         "accel_xyz": [
+          0.004,
+          0.007,
+          0.034
+         ],
+         "fit_rms_cm": 20.37
+        },
+        {
+         "t0": 1677.32,
+         "dur_s": 3.9,
+         "n": 98,
+         "speed_mps": 0.292,
+         "accel_mps2": 0.179,
+         "accel_xyz": [
+          0.013,
+          -0.17,
+          -0.052
+         ],
+         "fit_rms_cm": 14.14
+        }
+       ],
+       "median_accel_mps2": 0.107,
+       "median_speed_mps": 0.17,
+       "median_fit_rms_cm": 17.26
+      },
+      "Wakanda (Z4)": {
+       "points": 76,
+       "coverage_pct": 13.5,
+       "segments": [
+        {
+         "t0": 1664.0,
+         "dur_s": 2.8,
+         "n": 69,
+         "speed_mps": 0.201,
+         "accel_mps2": 0.552,
+         "accel_xyz": [
+          -0.453,
+          0.228,
+          -0.219
+         ],
+         "fit_rms_cm": 15.22
+        }
+       ],
+       "median_accel_mps2": 0.552,
+       "median_speed_mps": 0.201,
+       "median_fit_rms_cm": 15.22
+      }
+     }
+    },
+    "6": {
+     "dur_s": 25.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 123,
+       "coverage_pct": 19.4,
+       "segments": [
+        {
+         "t0": 40.72,
+         "dur_s": 4.9,
+         "n": 123,
+         "speed_mps": 0.326,
+         "accel_mps2": 0.16,
+         "accel_xyz": [
+          -0.107,
+          -0.113,
+          0.039
+         ],
+         "fit_rms_cm": 10.44
+        }
+       ],
+       "median_accel_mps2": 0.16,
+       "median_speed_mps": 0.326,
+       "median_fit_rms_cm": 10.44
+      },
+      "Dora (Z5)": {
+       "points": 429,
+       "coverage_pct": 67.6,
+       "segments": [
+        {
+         "t0": 21.04,
+         "dur_s": 12.6,
+         "n": 317,
+         "speed_mps": 0.002,
+         "accel_mps2": 0.0,
+         "accel_xyz": [
+          -0.0,
+          0.0,
+          0.0
+         ],
+         "fit_rms_cm": 0.77
+        },
+        {
+         "t0": 40.84,
+         "dur_s": 4.4,
+         "n": 112,
+         "speed_mps": 0.106,
+         "accel_mps2": 0.045,
+         "accel_xyz": [
+          -0.032,
+          -0.031,
+          -0.001
+         ],
+         "fit_rms_cm": 5.55
+        }
+       ],
+       "median_accel_mps2": 0.022,
+       "median_speed_mps": 0.054,
+       "median_fit_rms_cm": 3.16
+      },
+      "Pembroke (Z3)": {
+       "points": 625,
+       "coverage_pct": 98.4,
+       "segments": [
+        {
+         "t0": 20.2,
+         "dur_s": 15.3,
+         "n": 383,
+         "speed_mps": 0.002,
+         "accel_mps2": 0.001,
+         "accel_xyz": [
+          0.0,
+          -0.0,
+          0.001
+         ],
+         "fit_rms_cm": 2.54
+        },
+        {
+         "t0": 35.96,
+         "dur_s": 9.6,
+         "n": 242,
+         "speed_mps": 0.027,
+         "accel_mps2": 0.005,
+         "accel_xyz": [
+          0.003,
+          0.003,
+          -0.001
+         ],
+         "fit_rms_cm": 4.61
+        }
+       ],
+       "median_accel_mps2": 0.003,
+       "median_speed_mps": 0.014,
+       "median_fit_rms_cm": 3.58
+      }
+     }
+    },
+    "7": {
+     "dur_s": 15.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 232,
+       "coverage_pct": 60.3,
+       "segments": [
+        {
+         "t0": 258.8,
+         "dur_s": 6.6,
+         "n": 165,
+         "speed_mps": 0.147,
+         "accel_mps2": 0.062,
+         "accel_xyz": [
+          -0.042,
+          0.042,
+          0.016
+         ],
+         "fit_rms_cm": 6.88
+        }
+       ],
+       "median_accel_mps2": 0.062,
+       "median_speed_mps": 0.147,
+       "median_fit_rms_cm": 6.88
+      },
+      "Pembroke (Z3)": {
+       "points": 283,
+       "coverage_pct": 73.5,
+       "segments": [
+        {
+         "t0": 258.8,
+         "dur_s": 11.2,
+         "n": 281,
+         "speed_mps": 0.056,
+         "accel_mps2": 0.034,
+         "accel_xyz": [
+          -0.017,
+          0.002,
+          0.03
+         ],
+         "fit_rms_cm": 12.76
+        }
+       ],
+       "median_accel_mps2": 0.034,
+       "median_speed_mps": 0.056,
+       "median_fit_rms_cm": 12.76
+      },
+      "Wakanda (Z4)": {
+       "points": 125,
+       "coverage_pct": 32.5,
+       "segments": [
+        {
+         "t0": 259.2,
+         "dur_s": 5.4,
+         "n": 125,
+         "speed_mps": 0.248,
+         "accel_mps2": 0.298,
+         "accel_xyz": [
+          -0.026,
+          -0.062,
+          0.29
+         ],
+         "fit_rms_cm": 24.37
+        }
+       ],
+       "median_accel_mps2": 0.298,
+       "median_speed_mps": 0.248,
+       "median_fit_rms_cm": 24.37
+      }
+     }
+    },
+    "8": {
+     "dur_s": 28.4,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 319,
+       "coverage_pct": 44.9,
+       "segments": [
+        {
+         "t0": 439.04,
+         "dur_s": 8.6,
+         "n": 214,
+         "speed_mps": 0.041,
+         "accel_mps2": 0.015,
+         "accel_xyz": [
+          0.001,
+          0.013,
+          0.008
+         ],
+         "fit_rms_cm": 17.03
+        },
+        {
+         "t0": 449.56,
+         "dur_s": 4.2,
+         "n": 105,
+         "speed_mps": 0.288,
+         "accel_mps2": 0.097,
+         "accel_xyz": [
+          -0.007,
+          -0.086,
+          0.043
+         ],
+         "fit_rms_cm": 4.63
+        }
+       ],
+       "median_accel_mps2": 0.056,
+       "median_speed_mps": 0.164,
+       "median_fit_rms_cm": 10.83
+      },
+      "Dora (Z5)": {
+       "points": 320,
+       "coverage_pct": 45.1,
+       "segments": [
+        {
+         "t0": 440.48,
+         "dur_s": 12.7,
+         "n": 319,
+         "speed_mps": 0.036,
+         "accel_mps2": 0.022,
+         "accel_xyz": [
+          -0.013,
+          -0.012,
+          0.013
+         ],
+         "fit_rms_cm": 9.58
+        }
+       ],
+       "median_accel_mps2": 0.022,
+       "median_speed_mps": 0.036,
+       "median_fit_rms_cm": 9.58
+      },
+      "Pembroke (Z3)": {
+       "points": 238,
+       "coverage_pct": 33.5,
+       "segments": [
+        {
+         "t0": 445.08,
+         "dur_s": 4.2,
+         "n": 102,
+         "speed_mps": 0.196,
+         "accel_mps2": 0.067,
+         "accel_xyz": [
+          0.024,
+          -0.057,
+          0.025
+         ],
+         "fit_rms_cm": 10.07
+        },
+        {
+         "t0": 449.8,
+         "dur_s": 2.6,
+         "n": 67,
+         "speed_mps": 0.361,
+         "accel_mps2": 0.09,
+         "accel_xyz": [
+          0.014,
+          -0.062,
+          0.064
+         ],
+         "fit_rms_cm": 5.68
+        }
+       ],
+       "median_accel_mps2": 0.079,
+       "median_speed_mps": 0.278,
+       "median_fit_rms_cm": 7.88
+      },
+      "Wakanda (Z4)": {
+       "points": 214,
+       "coverage_pct": 30.1,
+       "segments": [
+        {
+         "t0": 446.48,
+         "dur_s": 5.3,
+         "n": 133,
+         "speed_mps": 0.138,
+         "accel_mps2": 0.086,
+         "accel_xyz": [
+          0.028,
+          0.005,
+          0.081
+         ],
+         "fit_rms_cm": 3.53
+        }
+       ],
+       "median_accel_mps2": 0.086,
+       "median_speed_mps": 0.138,
+       "median_fit_rms_cm": 3.53
+      }
+     }
+    },
+    "9": {
+     "dur_s": 26.1,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 253,
+       "coverage_pct": 38.8,
+       "segments": [
+        {
+         "t0": 625.24,
+         "dur_s": 3.3,
+         "n": 78,
+         "speed_mps": 0.249,
+         "accel_mps2": 0.072,
+         "accel_xyz": [
+          0.037,
+          -0.051,
+          -0.035
+         ],
+         "fit_rms_cm": 8.16
+        },
+        {
+         "t0": 629.04,
+         "dur_s": 3.2,
+         "n": 75,
+         "speed_mps": 0.032,
+         "accel_mps2": 0.035,
+         "accel_xyz": [
+          0.009,
+          0.034,
+          -0.003
+         ],
+         "fit_rms_cm": 3.96
+        },
+        {
+         "t0": 633.36,
+         "dur_s": 3.8,
+         "n": 96,
+         "speed_mps": 0.42,
+         "accel_mps2": 0.211,
+         "accel_xyz": [
+          0.101,
+          -0.073,
+          0.171
+         ],
+         "fit_rms_cm": 14.77
+        }
+       ],
+       "median_accel_mps2": 0.072,
+       "median_speed_mps": 0.249,
+       "median_fit_rms_cm": 8.16
+      },
+      "Dora (Z5)": {
+       "points": 292,
+       "coverage_pct": 44.8,
+       "segments": [
+        {
+         "t0": 623.84,
+         "dur_s": 9.1,
+         "n": 204,
+         "speed_mps": 0.072,
+         "accel_mps2": 0.035,
+         "accel_xyz": [
+          0.028,
+          0.019,
+          0.009
+         ],
+         "fit_rms_cm": 11.01
+        },
+        {
+         "t0": 636.44,
+         "dur_s": 3.5,
+         "n": 86,
+         "speed_mps": 0.112,
+         "accel_mps2": 0.139,
+         "accel_xyz": [
+          -0.132,
+          0.026,
+          -0.034
+         ],
+         "fit_rms_cm": 5.48
+        }
+       ],
+       "median_accel_mps2": 0.087,
+       "median_speed_mps": 0.092,
+       "median_fit_rms_cm": 8.25
+      },
+      "Pembroke (Z3)": {
+       "points": 226,
+       "coverage_pct": 34.6,
+       "segments": [
+        {
+         "t0": 617.24,
+         "dur_s": 2.9,
+         "n": 73,
+         "speed_mps": 0.422,
+         "accel_mps2": 0.2,
+         "accel_xyz": [
+          -0.062,
+          0.023,
+          -0.189
+         ],
+         "fit_rms_cm": 6.17
+        },
+        {
+         "t0": 623.4,
+         "dur_s": 3.4,
+         "n": 87,
+         "speed_mps": 0.185,
+         "accel_mps2": 0.099,
+         "accel_xyz": [
+          -0.022,
+          0.077,
+          -0.059
+         ],
+         "fit_rms_cm": 6.7
+        },
+        {
+         "t0": 633.92,
+         "dur_s": 2.6,
+         "n": 66,
+         "speed_mps": 0.199,
+         "accel_mps2": 0.387,
+         "accel_xyz": [
+          -0.071,
+          -0.269,
+          0.268
+         ],
+         "fit_rms_cm": 13.47
+        }
+       ],
+       "median_accel_mps2": 0.2,
+       "median_speed_mps": 0.199,
+       "median_fit_rms_cm": 6.7
+      }
+     }
+    },
+    "10": {
+     "dur_s": 25.9,
+     "robots": {
+      "Barbie (Z6)": {
+       "points": 408,
+       "coverage_pct": 63.0,
+       "segments": [
+        {
+         "t0": 798.72,
+         "dur_s": 14.0,
+         "n": 346,
+         "speed_mps": 0.102,
+         "accel_mps2": 0.027,
+         "accel_xyz": [
+          0.005,
+          -0.027,
+          -0.001
+         ],
+         "fit_rms_cm": 21.39
+        },
+        {
+         "t0": 816.0,
+         "dur_s": 3.6,
+         "n": 62,
+         "speed_mps": 0.119,
+         "accel_mps2": 0.157,
+         "accel_xyz": [
+          -0.14,
+          -0.026,
+          -0.067
+         ],
+         "fit_rms_cm": 14.6
+        }
+       ],
+       "median_accel_mps2": 0.092,
+       "median_speed_mps": 0.11,
+       "median_fit_rms_cm": 18.0
+      },
+      "Dora (Z5)": {
+       "points": 205,
+       "coverage_pct": 31.7,
+       "segments": [
+        {
+         "t0": 801.36,
+         "dur_s": 4.4,
+         "n": 110,
+         "speed_mps": 0.23,
+         "accel_mps2": 0.06,
+         "accel_xyz": [
+          -0.046,
+          0.022,
+          0.032
+         ],
+         "fit_rms_cm": 8.1
+        },
+        {
+         "t0": 807.8,
+         "dur_s": 3.8,
+         "n": 95,
+         "speed_mps": 0.184,
+         "accel_mps2": 0.081,
+         "accel_xyz": [
+          -0.043,
+          -0.044,
+          -0.053
+         ],
+         "fit_rms_cm": 5.7
+        }
+       ],
+       "median_accel_mps2": 0.071,
+       "median_speed_mps": 0.207,
+       "median_fit_rms_cm": 6.9
+      },
+      "Pembroke (Z3)": {
+       "points": 282,
+       "coverage_pct": 43.6,
+       "segments": [
+        {
+         "t0": 799.4,
+         "dur_s": 2.9,
+         "n": 74,
+         "speed_mps": 0.409,
+         "accel_mps2": 0.283,
+         "accel_xyz": [
+          0.013,
+          -0.022,
+          0.281
+         ],
+         "fit_rms_cm": 12.74
+        },
+        {
+         "t0": 811.04,
+         "dur_s": 8.3,
+         "n": 208,
+         "speed_mps": 0.022,
+         "accel_mps2": 0.018,
+         "accel_xyz": [
+          -0.013,
+          0.003,
+          -0.011
+         ],
+         "fit_rms_cm": 4.37
+        }
+       ],
+       "median_accel_mps2": 0.15,
+       "median_speed_mps": 0.215,
+       "median_fit_rms_cm": 8.55
+      },
+      "Wakanda (Z4)": {
+       "points": 212,
+       "coverage_pct": 32.7,
+       "segments": [
+        {
+         "t0": 799.68,
+         "dur_s": 8.6,
+         "n": 212,
+         "speed_mps": 0.151,
+         "accel_mps2": 0.097,
+         "accel_xyz": [
+          0.06,
+          -0.056,
+          0.051
+         ],
+         "fit_rms_cm": 32.81
+        }
+       ],
+       "median_accel_mps2": 0.097,
+       "median_speed_mps": 0.151,
+       "median_fit_rms_cm": 32.81
+      }
+     }
+    },
+    "11": {
+     "dur_s": 25.9,
+     "robots": {
+      "Frozen (Z9)": {
+       "points": 170,
+       "coverage_pct": 26.3,
+       "segments": [
+        {
+         "t0": 1218.64,
+         "dur_s": 4.2,
+         "n": 107,
+         "speed_mps": 0.085,
+         "accel_mps2": 0.1,
+         "accel_xyz": [
+          -0.035,
+          -0.035,
+          0.087
+         ],
+         "fit_rms_cm": 10.89
+        }
+       ],
+       "median_accel_mps2": 0.1,
+       "median_speed_mps": 0.085,
+       "median_fit_rms_cm": 10.89
+      },
+      "Mermaid (Z10)": {
+       "points": 213,
+       "coverage_pct": 32.9,
+       "segments": [
+        {
+         "t0": 1218.0,
+         "dur_s": 5.2,
+         "n": 131,
+         "speed_mps": 0.143,
+         "accel_mps2": 0.089,
+         "accel_xyz": [
+          -0.075,
+          0.005,
+          0.049
+         ],
+         "fit_rms_cm": 8.27
+        },
+        {
+         "t0": 1226.6,
+         "dur_s": 2.8,
+         "n": 68,
+         "speed_mps": 0.42,
+         "accel_mps2": 0.081,
+         "accel_xyz": [
+          -0.074,
+          0.032,
+          -0.001
+         ],
+         "fit_rms_cm": 6.79
+        }
+       ],
+       "median_accel_mps2": 0.085,
+       "median_speed_mps": 0.281,
+       "median_fit_rms_cm": 7.53
+      },
+      "Midnight (Z1)": {
+       "points": 216,
+       "coverage_pct": 33.4,
+       "segments": [
+        {
+         "t0": 1221.92,
+         "dur_s": 2.9,
+         "n": 73,
+         "speed_mps": 0.195,
+         "accel_mps2": 0.6,
+         "accel_xyz": [
+          -0.407,
+          0.238,
+          -0.37
+         ],
+         "fit_rms_cm": 18.99
+        },
+        {
+         "t0": 1228.76,
+         "dur_s": 4.3,
+         "n": 108,
+         "speed_mps": 0.115,
+         "accel_mps2": 0.089,
+         "accel_xyz": [
+          0.016,
+          -0.021,
+          -0.085
+         ],
+         "fit_rms_cm": 2.24
+        }
+       ],
+       "median_accel_mps2": 0.344,
+       "median_speed_mps": 0.155,
+       "median_fit_rms_cm": 10.61
+      },
+      "Sunset (Z7)": {
+       "points": 191,
+       "coverage_pct": 29.5,
+       "segments": [
+        {
+         "t0": 1228.4,
+         "dur_s": 2.6,
+         "n": 67,
+         "speed_mps": 0.093,
+         "accel_mps2": 0.148,
+         "accel_xyz": [
+          -0.018,
+          0.037,
+          -0.142
+         ],
+         "fit_rms_cm": 2.03
+        }
+       ],
+       "median_accel_mps2": 0.148,
+       "median_speed_mps": 0.093,
+       "median_fit_rms_cm": 2.03
+      }
+     }
+    },
+    "12": {
+     "dur_s": 22.6,
+     "robots": {
+      "Frozen (Z9)": {
+       "points": 162,
+       "coverage_pct": 28.7,
+       "segments": [
+        {
+         "t0": 1411.72,
+         "dur_s": 6.4,
+         "n": 161,
+         "speed_mps": 0.12,
+         "accel_mps2": 0.056,
+         "accel_xyz": [
+          -0.005,
+          -0.056,
+          0.006
+         ],
+         "fit_rms_cm": 9.58
+        }
+       ],
+       "median_accel_mps2": 0.056,
+       "median_speed_mps": 0.12,
+       "median_fit_rms_cm": 9.58
+      },
+      "Sunset (Z7)": {
+       "points": 123,
+       "coverage_pct": 21.8,
+       "segments": [
+        {
+         "t0": 1414.12,
+         "dur_s": 4.1,
+         "n": 99,
+         "speed_mps": 0.172,
+         "accel_mps2": 0.156,
+         "accel_xyz": [
+          0.061,
+          -0.052,
+          -0.134
+         ],
+         "fit_rms_cm": 5.27
+        }
+       ],
+       "median_accel_mps2": 0.156,
+       "median_speed_mps": 0.172,
+       "median_fit_rms_cm": 5.27
+      }
+     }
+    },
+    "13": {
+     "dur_s": 31.0,
+     "robots": {
+      "Frozen (Z9)": {
+       "points": 127,
+       "coverage_pct": 16.4,
+       "segments": [
+        {
+         "t0": 1583.6,
+         "dur_s": 4.3,
+         "n": 109,
+         "speed_mps": 0.191,
+         "accel_mps2": 0.161,
+         "accel_xyz": [
+          -0.107,
+          -0.045,
+          0.112
+         ],
+         "fit_rms_cm": 8.47
+        }
+       ],
+       "median_accel_mps2": 0.161,
+       "median_speed_mps": 0.191,
+       "median_fit_rms_cm": 8.47
+      },
+      "Mermaid (Z10)": {
+       "points": 201,
+       "coverage_pct": 25.9,
+       "segments": [
+        {
+         "t0": 1588.32,
+         "dur_s": 3.4,
+         "n": 87,
+         "speed_mps": 0.126,
+         "accel_mps2": 0.11,
+         "accel_xyz": [
+          -0.011,
+          -0.064,
+          -0.089
+         ],
+         "fit_rms_cm": 4.7
+        }
+       ],
+       "median_accel_mps2": 0.11,
+       "median_speed_mps": 0.126,
+       "median_fit_rms_cm": 4.7
+      },
+      "Midnight (Z1)": {
+       "points": 180,
+       "coverage_pct": 23.2,
+       "segments": [
+        {
+         "t0": 1578.56,
+         "dur_s": 3.4,
+         "n": 86,
+         "speed_mps": 0.286,
+         "accel_mps2": 0.28,
+         "accel_xyz": [
+          -0.061,
+          0.033,
+          0.271
+         ],
+         "fit_rms_cm": 7.33
+        },
+        {
+         "t0": 1591.96,
+         "dur_s": 3.2,
+         "n": 73,
+         "speed_mps": 0.108,
+         "accel_mps2": 0.199,
+         "accel_xyz": [
+          -0.009,
+          -0.071,
+          0.185
+         ],
+         "fit_rms_cm": 20.12
+        }
+       ],
+       "median_accel_mps2": 0.24,
+       "median_speed_mps": 0.197,
+       "median_fit_rms_cm": 13.73
+      }
+     }
+    },
+    "14": {
+     "dur_s": 24.8,
+     "robots": {
+      "Frozen (Z9)": {
+       "points": 111,
+       "coverage_pct": 17.9,
+       "segments": [
+        {
+         "t0": 1767.68,
+         "dur_s": 2.7,
+         "n": 69,
+         "speed_mps": 0.27,
+         "accel_mps2": 0.128,
+         "accel_xyz": [
+          -0.074,
+          0.008,
+          -0.104
+         ],
+         "fit_rms_cm": 5.81
+        }
+       ],
+       "median_accel_mps2": 0.128,
+       "median_speed_mps": 0.27,
+       "median_fit_rms_cm": 5.81
+      },
+      "Mermaid (Z10)": {
+       "points": 174,
+       "coverage_pct": 28.1,
+       "segments": [
+        {
+         "t0": 1774.24,
+         "dur_s": 4.4,
+         "n": 105,
+         "speed_mps": 0.208,
+         "accel_mps2": 0.109,
+         "accel_xyz": [
+          0.038,
+          -0.102,
+          -0.005
+         ],
+         "fit_rms_cm": 6.29
+        }
+       ],
+       "median_accel_mps2": 0.109,
+       "median_speed_mps": 0.208,
+       "median_fit_rms_cm": 6.29
+      },
+      "Midnight (Z1)": {
+       "points": 164,
+       "coverage_pct": 26.5,
+       "segments": [
+        {
+         "t0": 1757.84,
+         "dur_s": 3.1,
+         "n": 73,
+         "speed_mps": 0.546,
+         "accel_mps2": 0.215,
+         "accel_xyz": [
+          -0.214,
+          -0.02,
+          0.016
+         ],
+         "fit_rms_cm": 11.5
+        }
+       ],
+       "median_accel_mps2": 0.215,
+       "median_speed_mps": 0.546,
+       "median_fit_rms_cm": 11.5
+      }
+     }
+    },
+    "15": {
+     "dur_s": 36.1,
+     "robots": {
+      "Mermaid (Z10)": {
+       "points": 413,
+       "coverage_pct": 45.8,
+       "segments": [
+        {
+         "t0": 1945.72,
+         "dur_s": 7.5,
+         "n": 182,
+         "speed_mps": 0.165,
+         "accel_mps2": 0.069,
+         "accel_xyz": [
+          -0.054,
+          -0.037,
+          0.021
+         ],
+         "fit_rms_cm": 8.02
+        },
+        {
+         "t0": 1967.6,
+         "dur_s": 7.0,
+         "n": 172,
+         "speed_mps": 0.011,
+         "accel_mps2": 0.008,
+         "accel_xyz": [
+          -0.005,
+          -0.006,
+          -0.001
+         ],
+         "fit_rms_cm": 2.52
+        }
+       ],
+       "median_accel_mps2": 0.039,
+       "median_speed_mps": 0.088,
+       "median_fit_rms_cm": 5.27
+      }
+     }
+    }
+   },
+   "n_segments": 62,
+   "accel_median_mps2": 0.093,
+   "accel_p90_mps2": 0.283,
+   "accel_median_mg": 9.5,
+   "fit_rms_median_cm": 8.08,
+   "drifters": {
+    "n_segments": 17,
+    "accel_median_mps2": 0.097,
+    "accel_max_mps2": 0.511
+   }
+  }
+ },
+ "legacy": {
+  "n_segments": 24,
+  "accel_median_mps2": 0.113,
+  "accel_p90_mps2": 0.316,
+  "fit_rms_median_cm": 3.52,
+  "drifters": {
+   "n_segments": 7,
+   "accel_median_mps2": 0.13,
+   "accel_max_mps2": 0.271
+  }
+ }
+}

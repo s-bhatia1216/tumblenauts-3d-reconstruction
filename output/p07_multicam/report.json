@@ -40,10 +40,10 @@
   },
   "Pembroke (Z3)": {
    "tiers": {
-    "gated_fixes": 5,
-    "stereo_mixed": 104,
-    "stereo_rod": 306,
-    "stereo_polka": 21,
+    "gated_fixes": 4,
+    "stereo_mixed": 120,
+    "stereo_rod": 266,
+    "stereo_polka": 45,
     "single_ray": 85,
     "pnp": 22,
     "gated_measurements": 9
@@ -54,23 +54,21 @@
   },
   "Wakanda (Z4)": {
    "tiers": {
-    "gated_fixes": 0,
+    "gated_fixes": 4,
     "stereo_polka": 129,
-    "pnp": 34,
-    "single_ray": 134,
-    "stereo_mixed": 77,
-    "stereo_rod": 48,
-    "gated_measurements": 7
+    "pnp": 36,
+    "single_ray": 147,
+    "stereo_mixed": 68,
+    "stereo_rod": 40,
+    "interp": 1,
+    "gated_measurements": 11
    },
    "n_segments": 2,
-   "coverage_0g_pct": 56.0,
+   "coverage_0g_pct": 55.7,
    "attitude_fixes": 238
   }
  },
  "oversized_masks_dropped": {
-  "blue_rod": {
-   "Wakanda (Z4)": 4
-  },
   "pink_rod": {
    "Pembroke (Z3)": 115
   },
@@ -93,13 +91,13 @@
  },
  "legacy_trusted_check": {
   "legacy_points": 228,
-  "matched": 194,
-  "unmatched": 34,
+  "matched": 191,
+  "unmatched": 37,
   "max_dist_m": 0.2711
  },
  "pnp_vs_stereo_rod_m": {
-  "n": 1787,
-  "median": 0.1368,
-  "p95": 0.3317
+  "n": 1702,
+  "median": 0.1381,
+  "p95": 0.332
  }
 }

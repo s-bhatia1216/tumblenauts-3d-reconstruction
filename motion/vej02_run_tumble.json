@@ -295,5 +295,27 @@
   "trusted-track stretches are sparse: tens of adjacent-block pairs, not hundreds",
   "commanded-behavior numbers are the dashboard defaults; in-flight overrides unlogged",
   "contacts and net touches also change velocity and count as events"
- ]
+ ],
+ "flown_thrust_pwm": {
+  "value": 150,
+  "source": "user's recollection, 2026-12-08 (dashboard preset randft allows 100 to 250; per-robot overrides unlogged)",
+  "full_power_thrust_mN": {
+   "Pembroke (Z3)": 9.81,
+   "Wakanda (Z4)": 8.83,
+   "Dora (Z5)": 10.79,
+   "Midnight (Z1)": 10.79
+  },
+  "mean_full_power_mN": 10.05,
+  "duty": 0.588,
+  "thrust_at_pwm_mN": {
+   "linear_in_duty": 5.91,
+   "quadratic_in_duty": 3.48
+  },
+  "accel_at_pwm_mps2_0.16kg": {
+   "linear_in_duty": 0.037,
+   "quadratic_in_duty": 0.0217
+  },
+  "measured_along_track_signature_mps2": 0.016,
+  "reading": "the fitted 0.016 m/s^2 (lower bound: 2 s fits mixing pulses and coasting) sits just under the quadratic-law value 0.021 and well under the linear-law 0.036; the simulator's 3.06 mN burn is within 10 % of the quadratic-law 3.4 mN. The discrepancy is explained by PWM 150 under a quadratic thrust law; a bench thrust-vs-PWM curve (docs/firmware_week.md step 3) would settle the law."
+ }
 }
