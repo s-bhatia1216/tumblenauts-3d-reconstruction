@@ -1,0 +1,5543 @@
+{
+ "method": "see module docstring",
+ "grid_dt_s": 0.04,
+ "d_min_m": 0.1102,
+ "v_rel_bound_mps": 1.4,
+ "close_approach_list_below_m": 0.2,
+ "flight_volume_lo_m": [
+  -3.823,
+  -5.072,
+  -1.977
+ ],
+ "flight_volume_hi_m": [
+  2.827,
+  3.393,
+  5.052
+ ],
+ "mono_pooled_by_half": {
+  "half1": {
+   "black_polka@dense": {
+    "p95_m": 0.169,
+    "median_m": 0.097,
+    "n": 247
+   },
+   "black_polka@multicam": {
+    "p95_m": 0.331,
+    "median_m": 0.111,
+    "n": 619
+   },
+   "blue_polka@dense": {
+    "p95_m": 0.394,
+    "median_m": 0.115,
+    "n": 525
+   },
+   "blue_polka@multicam": {
+    "p95_m": 0.294,
+    "median_m": 0.112,
+    "n": 622
+   },
+   "blue_rod@dense": {
+    "p95_m": 0.125,
+    "median_m": 0.083,
+    "n": 1191
+   },
+   "blue_rod@multicam": {
+    "p95_m": 0.091,
+    "median_m": 0.078,
+    "n": 1553
+   },
+   "body_cam@multicam": {
+    "p95_m": 0.188,
+    "median_m": 0.127,
+    "n": 40
+   },
+   "pink_polka@dense": {
+    "p95_m": 0.227,
+    "median_m": 0.11,
+    "n": 535
+   },
+   "pink_polka@multicam": {
+    "p95_m": 0.307,
+    "median_m": 0.112,
+    "n": 849
+   },
+   "pink_rod@dense": {
+    "p95_m": 0.121,
+    "median_m": 0.083,
+    "n": 1222
+   },
+   "pink_rod@multicam": {
+    "p95_m": 0.091,
+    "median_m": 0.078,
+    "n": 1553
+   }
+  },
+  "half2": {
+   "black_polka@dense": {
+    "p95_m": 0.248,
+    "median_m": 0.106,
+    "n": 997
+   },
+   "black_polka@multicam": {
+    "p95_m": 0.288,
+    "median_m": 0.111,
+    "n": 1237
+   },
+   "blue_polka@dense": {
+    "p95_m": 0.252,
+    "median_m": 0.106,
+    "n": 1949
+   },
+   "blue_polka@multicam": {
+    "p95_m": 0.333,
+    "median_m": 0.11,
+    "n": 2206
+   },
+   "blue_rod@dense": {
+    "p95_m": 0.125,
+    "median_m": 0.082,
+    "n": 2938
+   },
+   "blue_rod@multicam": {
+    "p95_m": 0.09,
+    "median_m": 0.08,
+    "n": 3641
+   },
+   "body_cam@multicam": {
+    "p95_m": 0.262,
+    "median_m": 0.158,
+    "n": 117
+   },
+   "pink_polka@dense": {
+    "p95_m": 0.346,
+    "median_m": 0.125,
+    "n": 2001
+   },
+   "pink_polka@multicam": {
+    "p95_m": 0.399,
+    "median_m": 0.128,
+    "n": 2355
+   },
+   "pink_rod@dense": {
+    "p95_m": 0.112,
+    "median_m": 0.081,
+    "n": 2742
+   },
+   "pink_rod@multicam": {
+    "p95_m": 0.09,
+    "median_m": 0.08,
+    "n": 3641
+   }
+  }
+ },
+ "parabolas": {
+  "0": {
+   "window_s": 21.0,
+   "half": "half1",
+   "rig": "rigs/p00_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.169,
+     "n": 247,
+     "median_m": 0.097,
+     "source": "pooled half1"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.148,
+     "n": 62,
+     "median_m": 0.105,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.394,
+     "n": 525,
+     "median_m": 0.115,
+     "source": "pooled half1"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.294,
+     "n": 622,
+     "median_m": 0.112,
+     "source": "pooled half1"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.139,
+     "n": 92,
+     "median_m": 0.081,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 115,
+     "median_m": 0.076,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.5,
+     "n": 0,
+     "median_m": null,
+     "source": "fallback"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.158,
+     "n": 67,
+     "median_m": 0.094,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.156,
+     "n": 98,
+     "median_m": 0.1,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.105,
+     "n": 98,
+     "median_m": 0.078,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 115,
+     "median_m": 0.076,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.953,
+    "Dora (Z5)": 0.844,
+    "Pembroke (Z3)": 0.454,
+    "Wakanda (Z4)": 1.0
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.271,
+    "Dora (Z5)": 0.097,
+    "Pembroke (Z3)": 0.19,
+    "Wakanda (Z4)": 0.393
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 44,
+     "seen_ticks": 420,
+     "coverage": 0.797,
+     "min_seen_m": 0.109,
+     "min_seen_t_ref_s": 80.88,
+     "min_bound_m": 0.0,
+     "excluded_s": 4.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.0,
+      "ball-tube": 2.9,
+      "tube-tube": 0.6
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 12.3,
+     "unverifiable_s": 4.4,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 71.6,
+      "dur_s": 2.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 71.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 80.88,
+       "min_m": 0.109,
+       "dur_s": 0.24,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 82.48,
+       "min_m": 0.118,
+       "dur_s": 0.56,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 43,
+     "seen_ticks": 214,
+     "coverage": 0.406,
+     "min_seen_m": 0.396,
+     "min_seen_t_ref_s": 87.0,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.7,
+      "ball-tube": 2.0,
+      "tube-tube": 0.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 4.7,
+     "unverifiable_s": 12.7,
+     "gaps": 5,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 71.36,
+      "dur_s": 5.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 70.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 125,
+     "seen_ticks": 502,
+     "coverage": 0.953,
+     "min_seen_m": 0.292,
+     "min_seen_t_ref_s": 90.4,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.3,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.8,
+      "ball-tube": 2.0,
+      "tube-tube": 0.5
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 14.8,
+     "unverifiable_s": 1.1,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 88.8,
+      "dur_s": 0.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 70.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 0,
+     "seen_ticks": 224,
+     "coverage": 0.425,
+     "min_seen_m": null,
+     "min_seen_t_ref_s": null,
+     "min_bound_m": 0.0,
+     "excluded_s": 2.8,
+     "excluded_by_kind_s": {
+      "ball-tube": 2.7,
+      "tube-tube": 0.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 6.2,
+     "unverifiable_s": 12.2,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 70.88,
+      "dur_s": 6.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 76.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 49,
+     "seen_ticks": 445,
+     "coverage": 0.844,
+     "min_seen_m": 0.378,
+     "min_seen_t_ref_s": 89.2,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.7,
+      "ball-tube": 1.6,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 14.2,
+     "unverifiable_s": 3.4,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 71.6,
+      "dur_s": 2.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 71.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 46,
+     "seen_ticks": 239,
+     "coverage": 0.454,
+     "min_seen_m": 0.29,
+     "min_seen_t_ref_s": 88.76,
+     "min_bound_m": 0.0,
+     "excluded_s": 1.8,
+     "excluded_by_kind_s": {
+      "ball-tube": 1.8,
+      "tube-tube": 0.0
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 7.7,
+     "unverifiable_s": 11.6,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 71.36,
+      "dur_s": 5.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 70.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 21.9,
+    "candidate_s": 59.9,
+    "unverifiable_s": 45.4,
+    "window_s": 126.0
+   },
+   "totals_pct": {
+    "excluded_s": 17.4,
+    "candidate_s": 47.5,
+    "unverifiable_s": 36.0
+   },
+   "legacy_pct": {
+    "excluded_s": 2.4,
+    "candidate_s": 66.4,
+    "unverifiable_s": 32.5
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "1": {
+   "window_s": 32.0,
+   "half": "half1",
+   "rig": "rigs/p01_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.117,
+     "n": 71,
+     "median_m": 0.096,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.132,
+     "n": 89,
+     "median_m": 0.101,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.19,
+     "n": 84,
+     "median_m": 0.118,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.318,
+     "n": 159,
+     "median_m": 0.113,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.154,
+     "n": 168,
+     "median_m": 0.08,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.086,
+     "n": 203,
+     "median_m": 0.074,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.5,
+     "n": 0,
+     "median_m": null,
+     "source": "fallback"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.183,
+     "n": 82,
+     "median_m": 0.092,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.168,
+     "n": 79,
+     "median_m": 0.091,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.107,
+     "n": 180,
+     "median_m": 0.079,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.086,
+     "n": 203,
+     "median_m": 0.074,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.814,
+    "Dora (Z5)": 0.737,
+    "Pembroke (Z3)": 0.668,
+    "Wakanda (Z4)": 0.777
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.387,
+    "Dora (Z5)": 0.519,
+    "Pembroke (Z3)": 0.489,
+    "Wakanda (Z4)": 0.335
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 165,
+     "seen_ticks": 527,
+     "coverage": 0.658,
+     "min_seen_m": 0.404,
+     "min_seen_t_ref_s": 951.48,
+     "min_bound_m": 0.0,
+     "excluded_s": 6.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.0,
+      "ball-tube": 2.9,
+      "tube-tube": 0.1
+     },
+     "cleared_gap_s": 0.7,
+     "candidate_s": 15.0,
+     "unverifiable_s": 10.4,
+     "gaps": 6,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 962.88,
+      "dur_s": 6.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 939.08,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 183,
+     "seen_ticks": 508,
+     "coverage": 0.634,
+     "min_seen_m": 0.274,
+     "min_seen_t_ref_s": 939.64,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.3,
+      "ball-tube": 6.2,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.5,
+     "candidate_s": 10.6,
+     "unverifiable_s": 11.5,
+     "gaps": 7,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 961.96,
+      "dur_s": 7.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 937.68,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 121,
+     "seen_ticks": 578,
+     "coverage": 0.722,
+     "min_seen_m": 0.425,
+     "min_seen_t_ref_s": 950.56,
+     "min_bound_m": 0.0,
+     "excluded_s": 17.9,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.3,
+      "ball-tube": 10.4,
+      "tube-tube": 2.9
+     },
+     "cleared_gap_s": 0.4,
+     "candidate_s": 5.6,
+     "unverifiable_s": 8.8,
+     "gaps": 8,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 962.68,
+      "dur_s": 7.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 941.72,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 322,
+     "seen_ticks": 475,
+     "coverage": 0.593,
+     "min_seen_m": 0.281,
+     "min_seen_t_ref_s": 952.28,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 11.6,
+      "ball-tube": 1.5,
+      "tube-tube": 0.7
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 5.2,
+     "unverifiable_s": 13.2,
+     "gaps": 5,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 958.88,
+      "dur_s": 10.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 951.84,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 267,
+     "seen_ticks": 518,
+     "coverage": 0.647,
+     "min_seen_m": 0.38,
+     "min_seen_t_ref_s": 939.24,
+     "min_bound_m": 0.0,
+     "excluded_s": 14.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 9.9,
+      "ball-tube": 3.5,
+      "tube-tube": 0.6
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 6.7,
+     "unverifiable_s": 11.4,
+     "gaps": 9,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 962.68,
+      "dur_s": 7.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 950.92,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 213,
+     "seen_ticks": 529,
+     "coverage": 0.66,
+     "min_seen_m": 0.245,
+     "min_seen_t_ref_s": 945.84,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.9,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.7,
+      "ball-tube": 5.7,
+      "tube-tube": 2.4
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 11.4,
+     "unverifiable_s": 11.0,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 961.96,
+      "dur_s": 7.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 937.68,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 72.8,
+    "candidate_s": 54.5,
+    "unverifiable_s": 66.3,
+    "window_s": 192.0
+   },
+   "totals_pct": {
+    "excluded_s": 37.9,
+    "candidate_s": 28.4,
+    "unverifiable_s": 34.5
+   },
+   "legacy_pct": {
+    "excluded_s": 14.4,
+    "candidate_s": 61.0,
+    "unverifiable_s": 25.6
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ]
+  },
+  "2": {
+   "window_s": 25.4,
+   "half": "half1",
+   "rig": "rigs/p02_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.169,
+     "n": 247,
+     "median_m": 0.097,
+     "source": "pooled half1"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.423,
+     "n": 64,
+     "median_m": 0.138,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.407,
+     "n": 195,
+     "median_m": 0.134,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.33,
+     "n": 214,
+     "median_m": 0.119,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.119,
+     "n": 118,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.09,
+     "n": 269,
+     "median_m": 0.075,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.5,
+     "n": 0,
+     "median_m": null,
+     "source": "fallback"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.227,
+     "n": 535,
+     "median_m": 0.11,
+     "source": "pooled half1"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.364,
+     "n": 121,
+     "median_m": 0.113,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.101,
+     "n": 198,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.09,
+     "n": 269,
+     "median_m": 0.075,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.819,
+    "Dora (Z5)": 0.786,
+    "Pembroke (Z3)": 0.878,
+    "Wakanda (Z4)": 0.744
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.35,
+    "Dora (Z5)": 0.59,
+    "Pembroke (Z3)": 0.458,
+    "Wakanda (Z4)": 0.493
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 101,
+     "seen_ticks": 439,
+     "coverage": 0.689,
+     "min_seen_m": 0.509,
+     "min_seen_t_ref_s": 1136.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.6,
+      "ball-tube": 2.9,
+      "tube-tube": 1.0
+     },
+     "cleared_gap_s": 0.3,
+     "candidate_s": 12.0,
+     "unverifiable_s": 8.0,
+     "gaps": 11,
+     "uncleared_gaps": 8,
+     "worst_gap": {
+      "t_ref_s": 1137.64,
+      "dur_s": 2.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 1120.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 81,
+     "seen_ticks": 444,
+     "coverage": 0.697,
+     "min_seen_m": 0.281,
+     "min_seen_t_ref_s": 1130.84,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.7,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.7,
+      "ball-tube": 5.2,
+      "tube-tube": 1.6
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 9.2,
+     "unverifiable_s": 7.8,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1143.24,
+      "dur_s": 2.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 1122.28,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 81,
+     "seen_ticks": 395,
+     "coverage": 0.62,
+     "min_seen_m": 0.201,
+     "min_seen_t_ref_s": 1125.04,
+     "min_bound_m": 0.0,
+     "excluded_s": 6.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.2,
+      "ball-tube": 3.6,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 9.6,
+     "unverifiable_s": 9.9,
+     "gaps": 7,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1137.64,
+      "dur_s": 3.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 1122.24,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 269,
+     "seen_ticks": 483,
+     "coverage": 0.758,
+     "min_seen_m": 0.161,
+     "min_seen_t_ref_s": 1135.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 9.5,
+      "ball-tube": 2.5,
+      "tube-tube": 2.8
+     },
+     "cleared_gap_s": 0.3,
+     "candidate_s": 4.5,
+     "unverifiable_s": 6.0,
+     "gaps": 6,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 1143.0,
+      "dur_s": 2.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 1124.84,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1134.88,
+       "min_m": 0.173,
+       "dur_s": 0.08,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.222,
+        0.45
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1135.12,
+       "min_m": 0.161,
+       "dur_s": 0.12,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.222,
+        0.45
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 278,
+     "seen_ticks": 437,
+     "coverage": 0.686,
+     "min_seen_m": 0.483,
+     "min_seen_t_ref_s": 1132.52,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.5,
+     "excluded_by_kind_s": {
+      "ball-ball": 10.3,
+      "ball-tube": 3.0,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 4.0,
+     "unverifiable_s": 8.3,
+     "gaps": 9,
+     "uncleared_gaps": 9,
+     "worst_gap": {
+      "t_ref_s": 1137.64,
+      "dur_s": 3.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 1120.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 197,
+     "seen_ticks": 454,
+     "coverage": 0.713,
+     "min_seen_m": 0.124,
+     "min_seen_t_ref_s": 1128.68,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.2,
+      "ball-tube": 4.9,
+      "tube-tube": 1.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 7.9,
+     "unverifiable_s": 7.5,
+     "gaps": 5,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1138.44,
+      "dur_s": 3.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1120.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1128.68,
+       "min_m": 0.124,
+       "dur_s": 1.08,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.238,
+        0.238
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1130.36,
+       "min_m": 0.171,
+       "dur_s": 0.32,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.322,
+        0.322
+       ],
+       "bound_m": 0.049
+      },
+      {
+       "t_ref_s": 1132.32,
+       "min_m": 0.136,
+       "dur_s": 0.28,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.248,
+        0.322
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "excluded_s": 59.6,
+    "candidate_s": 47.2,
+    "unverifiable_s": 47.5,
+    "window_s": 152.4
+   },
+   "totals_pct": {
+    "excluded_s": 39.1,
+    "candidate_s": 31.0,
+    "unverifiable_s": 31.2
+   },
+   "legacy_pct": {
+    "excluded_s": 24.6,
+    "candidate_s": 50.2,
+    "unverifiable_s": 27.0
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "3": {
+   "window_s": 27.1,
+   "half": "half1",
+   "rig": "rigs/p03_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.169,
+     "n": 247,
+     "median_m": 0.097,
+     "source": "pooled half1"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.13,
+     "n": 53,
+     "median_m": 0.097,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.124,
+     "n": 76,
+     "median_m": 0.105,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.135,
+     "n": 76,
+     "median_m": 0.104,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.103,
+     "n": 113,
+     "median_m": 0.08,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 188,
+     "median_m": 0.077,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.5,
+     "n": 0,
+     "median_m": null,
+     "source": "fallback"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.142,
+     "n": 78,
+     "median_m": 0.1,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.158,
+     "n": 95,
+     "median_m": 0.1,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.102,
+     "n": 123,
+     "median_m": 0.079,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 188,
+     "median_m": 0.077,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.81,
+    "Dora (Z5)": 0.55,
+    "Pembroke (Z3)": 0.674,
+    "Wakanda (Z4)": 0.701
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.407,
+    "Dora (Z5)": 0.224,
+    "Pembroke (Z3)": 0.36,
+    "Wakanda (Z4)": 0.211
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 114,
+     "seen_ticks": 356,
+     "coverage": 0.525,
+     "min_seen_m": 0.552,
+     "min_seen_t_ref_s": 1304.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 12.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.6,
+      "ball-tube": 6.2,
+      "tube-tube": 1.6
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 1.8,
+     "unverifiable_s": 13.0,
+     "gaps": 9,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1319.56,
+      "dur_s": 6.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 1305.76,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 167,
+     "seen_ticks": 382,
+     "coverage": 0.563,
+     "min_seen_m": 0.252,
+     "min_seen_t_ref_s": 1304.92,
+     "min_bound_m": 0.0,
+     "excluded_s": 12.5,
+     "excluded_by_kind_s": {
+      "ball-ball": 6.2,
+      "ball-tube": 2.8,
+      "tube-tube": 1.8
+     },
+     "cleared_gap_s": 1.7,
+     "candidate_s": 4.4,
+     "unverifiable_s": 10.4,
+     "gaps": 8,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1320.8,
+      "dur_s": 5.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1313.96,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 70,
+     "seen_ticks": 387,
+     "coverage": 0.571,
+     "min_seen_m": 0.275,
+     "min_seen_t_ref_s": 1317.2,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.2,
+      "ball-tube": 2.4,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.4,
+     "candidate_s": 10.6,
+     "unverifiable_s": 11.7,
+     "gaps": 12,
+     "uncleared_gaps": 10,
+     "worst_gap": {
+      "t_ref_s": 1300.76,
+      "dur_s": 2.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 1304.32,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 85,
+     "seen_ticks": 301,
+     "coverage": 0.444,
+     "min_seen_m": 0.585,
+     "min_seen_t_ref_s": 1304.44,
+     "min_bound_m": 0.136,
+     "excluded_s": 13.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.4,
+      "ball-tube": 6.4,
+      "tube-tube": 2.2
+     },
+     "cleared_gap_s": 1.8,
+     "candidate_s": 0.0,
+     "unverifiable_s": 13.8,
+     "gaps": 12,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1319.88,
+      "dur_s": 5.9
+     },
+     "worst_candidate": null,
+     "close_approaches": []
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 42,
+     "seen_ticks": 243,
+     "coverage": 0.358,
+     "min_seen_m": 0.053,
+     "min_seen_t_ref_s": 1298.84,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.3,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.5,
+      "ball-tube": 1.6,
+      "tube-tube": 1.0
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 6.6,
+     "unverifiable_s": 17.6,
+     "gaps": 11,
+     "uncleared_gaps": 10,
+     "worst_gap": {
+      "t_ref_s": 1319.88,
+      "dur_s": 5.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 1298.72,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1298.84,
+       "min_m": 0.053,
+       "dur_s": 1.04,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.358,
+        0.322
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 73,
+     "seen_ticks": 276,
+     "coverage": 0.407,
+     "min_seen_m": 0.802,
+     "min_seen_t_ref_s": 1300.08,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.5,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.9,
+      "ball-tube": 3.0,
+      "tube-tube": 2.7
+     },
+     "cleared_gap_s": 2.0,
+     "candidate_s": 2.5,
+     "unverifiable_s": 14.6,
+     "gaps": 13,
+     "uncleared_gaps": 9,
+     "worst_gap": {
+      "t_ref_s": 1306.44,
+      "dur_s": 4.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1314.24,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 57.9,
+    "candidate_s": 25.9,
+    "unverifiable_s": 81.1,
+    "window_s": 162.6
+   },
+   "totals_pct": {
+    "excluded_s": 35.6,
+    "candidate_s": 15.9,
+    "unverifiable_s": 49.9
+   },
+   "legacy_pct": {
+    "excluded_s": 23.4,
+    "candidate_s": 54.5,
+    "unverifiable_s": 24.5
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "4": {
+   "window_s": 26.7,
+   "half": "half1",
+   "rig": "rigs/p04_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.169,
+     "n": 247,
+     "median_m": 0.097,
+     "source": "pooled half1"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.177,
+     "n": 64,
+     "median_m": 0.104,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.394,
+     "n": 525,
+     "median_m": 0.115,
+     "source": "pooled half1"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.294,
+     "n": 622,
+     "median_m": 0.112,
+     "source": "pooled half1"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.11,
+     "n": 222,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 245,
+     "median_m": 0.08,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.5,
+     "n": 0,
+     "median_m": null,
+     "source": "fallback"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.227,
+     "n": 535,
+     "median_m": 0.11,
+     "source": "pooled half1"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.445,
+     "n": 90,
+     "median_m": 0.163,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.132,
+     "n": 190,
+     "median_m": 0.084,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 245,
+     "median_m": 0.08,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.613,
+    "Dora (Z5)": 0.912,
+    "Pembroke (Z3)": 0.809,
+    "Wakanda (Z4)": 0.653
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.286,
+    "Dora (Z5)": 0.59,
+    "Pembroke (Z3)": 0.38,
+    "Wakanda (Z4)": 0.317
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 131,
+     "seen_ticks": 410,
+     "coverage": 0.613,
+     "min_seen_m": 0.027,
+     "min_seen_t_ref_s": 1486.32,
+     "min_bound_m": 0.0,
+     "excluded_s": 14.7,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.5,
+      "ball-tube": 7.9,
+      "tube-tube": 1.8
+     },
+     "cleared_gap_s": 0.5,
+     "candidate_s": 2.2,
+     "unverifiable_s": 10.0,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1490.32,
+      "dur_s": 3.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 1485.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1486.32,
+       "min_m": 0.027,
+       "dur_s": 0.56,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.222,
+        0.843
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 135,
+     "seen_ticks": 351,
+     "coverage": 0.525,
+     "min_seen_m": 0.324,
+     "min_seen_t_ref_s": 1486.08,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.9,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.2,
+      "ball-tube": 2.8,
+      "tube-tube": 1.0
+     },
+     "cleared_gap_s": 0.9,
+     "candidate_s": 5.0,
+     "unverifiable_s": 12.1,
+     "gaps": 8,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1490.32,
+      "dur_s": 3.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 1486.4,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 148,
+     "seen_ticks": 351,
+     "coverage": 0.525,
+     "min_seen_m": 0.318,
+     "min_seen_t_ref_s": 1482.76,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.0,
+      "ball-tube": 3.3,
+      "tube-tube": 1.2
+     },
+     "cleared_gap_s": 0.6,
+     "candidate_s": 4.4,
+     "unverifiable_s": 12.4,
+     "gaps": 9,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1487.72,
+      "dur_s": 6.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1481.04,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 173,
+     "seen_ticks": 541,
+     "coverage": 0.809,
+     "min_seen_m": 0.164,
+     "min_seen_t_ref_s": 1480.92,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.3,
+      "ball-tube": 7.0,
+      "tube-tube": 2.8
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 8.5,
+     "unverifiable_s": 5.3,
+     "gaps": 7,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1504.12,
+      "dur_s": 3.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1480.4,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1480.92,
+       "min_m": 0.164,
+       "dur_s": 0.28,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.322,
+        0.843
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 123,
+     "seen_ticks": 428,
+     "coverage": 0.64,
+     "min_seen_m": 0.39,
+     "min_seen_t_ref_s": 1486.24,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.2,
+      "ball-tube": 9.2,
+      "tube-tube": 1.3
+     },
+     "cleared_gap_s": 1.1,
+     "candidate_s": 2.5,
+     "unverifiable_s": 8.9,
+     "gaps": 10,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1488.24,
+      "dur_s": 4.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1485.8,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 146,
+     "seen_ticks": 380,
+     "coverage": 0.568,
+     "min_seen_m": 0.596,
+     "min_seen_t_ref_s": 1486.0,
+     "min_bound_m": 0.0,
+     "excluded_s": 14.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.8,
+      "ball-tube": 3.7,
+      "tube-tube": 3.3
+     },
+     "cleared_gap_s": 1.9,
+     "candidate_s": 2.3,
+     "unverifiable_s": 10.2,
+     "gaps": 13,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1488.24,
+      "dur_s": 4.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1485.4,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 78.6,
+    "candidate_s": 24.9,
+    "unverifiable_s": 58.9,
+    "window_s": 160.2
+   },
+   "totals_pct": {
+    "excluded_s": 49.1,
+    "candidate_s": 15.5,
+    "unverifiable_s": 36.8
+   },
+   "legacy_pct": {
+    "excluded_s": 47.9,
+    "candidate_s": 23.7,
+    "unverifiable_s": 29.7
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ]
+  },
+  "5": {
+   "window_s": 22.6,
+   "half": "half1",
+   "rig": "rigs/p05_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.228,
+     "n": 80,
+     "median_m": 0.098,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.441,
+     "n": 287,
+     "median_m": 0.131,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.17,
+     "n": 136,
+     "median_m": 0.11,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.281,
+     "n": 134,
+     "median_m": 0.107,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.127,
+     "n": 478,
+     "median_m": 0.085,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 533,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.5,
+     "n": 0,
+     "median_m": null,
+     "source": "fallback"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.253,
+     "n": 258,
+     "median_m": 0.112,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.31,
+     "n": 366,
+     "median_m": 0.119,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.129,
+     "n": 433,
+     "median_m": 0.086,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 533,
+     "median_m": 0.082,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.94,
+    "Dora (Z5)": 0.85,
+    "Pembroke (Z3)": 1.0,
+    "Wakanda (Z4)": 0.622
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.599,
+    "Dora (Z5)": 0.694,
+    "Pembroke (Z3)": 0.708,
+    "Wakanda (Z4)": 0.134
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 262,
+     "seen_ticks": 447,
+     "coverage": 0.79,
+     "min_seen_m": 0.158,
+     "min_seen_t_ref_s": 1663.24,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.6,
+      "ball-tube": 5.4,
+      "tube-tube": 0.0
+     },
+     "cleared_gap_s": 0.8,
+     "candidate_s": 7.9,
+     "unverifiable_s": 4.2,
+     "gaps": 8,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1677.2,
+      "dur_s": 1.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1658.6,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1663.24,
+       "min_m": 0.158,
+       "dur_s": 1.2,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.238
+       ],
+       "bound_m": 1.171
+      }
+     ]
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 213,
+     "seen_ticks": 532,
+     "coverage": 0.94,
+     "min_seen_m": 0.318,
+     "min_seen_t_ref_s": 1678.32,
+     "min_bound_m": 0.0,
+     "excluded_s": 18.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 8.3,
+      "ball-tube": 9.4,
+      "tube-tube": 0.7
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 2.8,
+     "unverifiable_s": 1.3,
+     "gaps": 4,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1674.44,
+      "dur_s": 0.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 1664.12,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 70,
+     "seen_ticks": 335,
+     "coverage": 0.592,
+     "min_seen_m": 0.761,
+     "min_seen_t_ref_s": 1666.4,
+     "min_bound_m": 0.0,
+     "excluded_s": 7.1,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.8,
+      "ball-tube": 3.1,
+      "tube-tube": 1.0
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 6.4,
+     "unverifiable_s": 9.4,
+     "gaps": 8,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1673.84,
+      "dur_s": 4.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 1658.84,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 275,
+     "seen_ticks": 481,
+     "coverage": 0.85,
+     "min_seen_m": 0.158,
+     "min_seen_t_ref_s": 1661.96,
+     "min_bound_m": 0.0,
+     "excluded_s": 14.5,
+     "excluded_by_kind_s": {
+      "ball-ball": 9.5,
+      "ball-tube": 4.2,
+      "tube-tube": 0.8
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 4.7,
+     "unverifiable_s": 3.5,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1677.2,
+      "dur_s": 1.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1661.44,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1661.96,
+       "min_m": 0.158,
+       "dur_s": 0.12,
+       "tiers": [
+        "stereo_polka",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.322,
+        0.266
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 76,
+     "seen_ticks": 325,
+     "coverage": 0.574,
+     "min_seen_m": 0.859,
+     "min_seen_t_ref_s": 1664.44,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.0,
+      "ball-tube": 2.7,
+      "tube-tube": 0.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 7.2,
+     "unverifiable_s": 9.9,
+     "gaps": 7,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1675.08,
+      "dur_s": 4.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1661.04,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 63,
+     "seen_ticks": 352,
+     "coverage": 0.622,
+     "min_seen_m": 0.441,
+     "min_seen_t_ref_s": 1664.56,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.7,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.5,
+      "ball-tube": 2.9,
+      "tube-tube": 0.3
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 8.4,
+     "unverifiable_s": 8.8,
+     "gaps": 7,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1675.08,
+      "dur_s": 3.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1658.6,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 62.5,
+    "candidate_s": 37.4,
+    "unverifiable_s": 37.1,
+    "window_s": 135.6
+   },
+   "totals_pct": {
+    "excluded_s": 46.1,
+    "candidate_s": 27.6,
+    "unverifiable_s": 27.4
+   },
+   "legacy_pct": {
+    "excluded_s": 35.8,
+    "candidate_s": 31.4,
+    "unverifiable_s": 34.4
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "6": {
+   "window_s": 25.4,
+   "half": "half2",
+   "rig": "rigs/p06_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.151,
+     "n": 180,
+     "median_m": 0.08,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.147,
+     "n": 180,
+     "median_m": 0.08,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.197,
+     "n": 645,
+     "median_m": 0.093,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.194,
+     "n": 634,
+     "median_m": 0.09,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.107,
+     "n": 400,
+     "median_m": 0.078,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.086,
+     "n": 667,
+     "median_m": 0.079,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.4,
+     "n": 243,
+     "median_m": 0.109,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.922,
+     "n": 288,
+     "median_m": 0.114,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.094,
+     "n": 455,
+     "median_m": 0.077,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.086,
+     "n": 667,
+     "median_m": 0.079,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.796,
+    "Dora (Z5)": 1.0,
+    "Pembroke (Z3)": 1.0,
+    "Wakanda (Z4)": 1.0
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.201,
+    "Dora (Z5)": 0.813,
+    "Pembroke (Z3)": 0.983,
+    "Wakanda (Z4)": 0.176
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 128,
+     "seen_ticks": 506,
+     "coverage": 0.796,
+     "min_seen_m": 0.612,
+     "min_seen_t_ref_s": 41.76,
+     "min_bound_m": 0.0,
+     "excluded_s": 11.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.1,
+      "ball-tube": 6.6,
+      "tube-tube": 0.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 8.4,
+     "unverifiable_s": 5.3,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 34.64,
+      "dur_s": 2.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 20.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 128,
+     "seen_ticks": 506,
+     "coverage": 0.796,
+     "min_seen_m": 0.391,
+     "min_seen_t_ref_s": 42.36,
+     "min_bound_m": 0.035,
+     "excluded_s": 17.1,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.1,
+      "ball-tube": 12.0
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 3.2,
+     "unverifiable_s": 5.3,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 34.64,
+      "dur_s": 2.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 38.8,
+      "bound_m": 0.035
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 112,
+     "seen_ticks": 506,
+     "coverage": 0.796,
+     "min_seen_m": 1.182,
+     "min_seen_t_ref_s": 41.28,
+     "min_bound_m": 0.0,
+     "excluded_s": 6.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.5,
+      "ball-tube": 0.6,
+      "tube-tube": 0.8
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 14.3,
+     "unverifiable_s": 5.3,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 34.64,
+      "dur_s": 2.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 20.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 517,
+     "seen_ticks": 636,
+     "coverage": 1.0,
+     "min_seen_m": 0.181,
+     "min_seen_t_ref_s": 21.04,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.6,
+      "ball-tube": 0.2
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 21.6,
+     "unverifiable_s": 0.0,
+     "gaps": 0,
+     "uncleared_gaps": 0,
+     "worst_gap": null,
+     "worst_candidate": {
+      "t_ref_s": 20.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 21.04,
+       "min_m": 0.181,
+       "dur_s": 1.36,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.309,
+        0.215
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 23.56,
+       "min_m": 0.193,
+       "dur_s": 0.08,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.309,
+        0.215
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 25.0,
+       "min_m": 0.2,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.215
+       ],
+       "bound_m": 0.027
+      },
+      {
+       "t_ref_s": 41.44,
+       "min_m": 0.185,
+       "dur_s": 0.2,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.215
+       ],
+       "bound_m": 0.021
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 112,
+     "seen_ticks": 636,
+     "coverage": 1.0,
+     "min_seen_m": 0.406,
+     "min_seen_t_ref_s": 45.52,
+     "min_bound_m": 0.0,
+     "excluded_s": 18.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.5,
+      "ball-tube": 13.8,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 7.0,
+     "unverifiable_s": 0.0,
+     "gaps": 0,
+     "uncleared_gaps": 0,
+     "worst_gap": null,
+     "worst_candidate": {
+      "t_ref_s": 20.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 112,
+     "seen_ticks": 636,
+     "coverage": 1.0,
+     "min_seen_m": 0.897,
+     "min_seen_t_ref_s": 43.16,
+     "min_bound_m": 0.0,
+     "excluded_s": 25.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.5,
+      "ball-tube": 20.5
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 0.4,
+     "unverifiable_s": 0.0,
+     "gaps": 0,
+     "uncleared_gaps": 0,
+     "worst_gap": null,
+     "worst_candidate": {
+      "t_ref_s": 35.52,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 82.1,
+    "candidate_s": 54.9,
+    "unverifiable_s": 15.9,
+    "window_s": 152.4
+   },
+   "totals_pct": {
+    "excluded_s": 53.9,
+    "candidate_s": 36.0,
+    "unverifiable_s": 10.4
+   },
+   "legacy_pct": {
+    "excluded_s": 15.7,
+    "candidate_s": 79.9,
+    "unverifiable_s": 5.5
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)"
+   ]
+  },
+  "7": {
+   "window_s": 15.4,
+   "half": "half2",
+   "rig": "rigs/p07_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.253,
+     "n": 78,
+     "median_m": 0.161,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 1.013,
+     "n": 104,
+     "median_m": 0.17,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.242,
+     "n": 534,
+     "median_m": 0.113,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.286,
+     "n": 575,
+     "median_m": 0.118,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.145,
+     "n": 579,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.088,
+     "n": 613,
+     "median_m": 0.079,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.369,
+     "n": 592,
+     "median_m": 0.138,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.356,
+     "n": 609,
+     "median_m": 0.142,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.106,
+     "n": 563,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.088,
+     "n": 613,
+     "median_m": 0.079,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 1.0,
+    "Dora (Z5)": 0.448,
+    "Pembroke (Z3)": 1.0,
+    "Wakanda (Z4)": 0.578
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.806,
+    "Dora (Z5)": 0.158,
+    "Pembroke (Z3)": 0.788,
+    "Wakanda (Z4)": 0.324
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 61,
+     "seen_ticks": 173,
+     "coverage": 0.448,
+     "min_seen_m": 0.397,
+     "min_seen_t_ref_s": 261.8,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.1,
+      "ball-tube": 1.4,
+      "tube-tube": 0.3
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 3.2,
+     "unverifiable_s": 8.6,
+     "gaps": 4,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 269.52,
+      "dur_s": 4.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 260.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 247,
+     "seen_ticks": 386,
+     "coverage": 1.0,
+     "min_seen_m": 0.343,
+     "min_seen_t_ref_s": 261.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.5,
+     "excluded_by_kind_s": {
+      "ball-ball": 9.6,
+      "ball-tube": 3.9
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 2.0,
+     "unverifiable_s": 0.0,
+     "gaps": 0,
+     "uncleared_gaps": 0,
+     "worst_gap": null,
+     "worst_candidate": {
+      "t_ref_s": 266.36,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 125,
+     "seen_ticks": 223,
+     "coverage": 0.578,
+     "min_seen_m": 0.314,
+     "min_seen_t_ref_s": 261.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.0,
+      "ball-tube": 3.1,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 0.4,
+     "unverifiable_s": 6.5,
+     "gaps": 2,
+     "uncleared_gaps": 1,
+     "worst_gap": {
+      "t_ref_s": 267.72,
+      "dur_s": 6.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 266.16,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 61,
+     "seen_ticks": 173,
+     "coverage": 0.448,
+     "min_seen_m": 0.175,
+     "min_seen_t_ref_s": 261.92,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.9,
+      "ball-tube": 1.8
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 3.2,
+     "unverifiable_s": 8.6,
+     "gaps": 4,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 269.52,
+      "dur_s": 4.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 261.12,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 261.92,
+       "min_m": 0.175,
+       "dur_s": 0.08,
+       "tiers": [
+        "stereo_polka",
+        "stereo_rod"
+       ],
+       "e95_m": [
+        0.539,
+        0.068
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 51,
+     "seen_ticks": 137,
+     "coverage": 0.355,
+     "min_seen_m": 0.042,
+     "min_seen_t_ref_s": 261.92,
+     "min_bound_m": 0.0,
+     "excluded_s": 1.1,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.2,
+      "ball-tube": 0.8,
+      "tube-tube": 0.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 4.4,
+     "unverifiable_s": 10.0,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 265.16,
+      "dur_s": 9.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 258.8,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 261.92,
+       "min_m": 0.042,
+       "dur_s": 0.16,
+       "tiers": [
+        "stereo_polka",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.539,
+        0.215
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 125,
+     "seen_ticks": 223,
+     "coverage": 0.578,
+     "min_seen_m": 0.034,
+     "min_seen_t_ref_s": 262.56,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.1,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.1,
+      "ball-tube": 3.9
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 0.9,
+     "unverifiable_s": 6.5,
+     "gaps": 2,
+     "uncleared_gaps": 1,
+     "worst_gap": {
+      "t_ref_s": 267.72,
+      "dur_s": 6.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 261.28,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 261.32,
+       "min_m": 0.082,
+       "dur_s": 0.96,
+       "tiers": [
+        "stereo_rod",
+        "stereo_rod"
+       ],
+       "e95_m": [
+        0.068,
+        0.068
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 262.56,
+       "min_m": 0.034,
+       "dur_s": 0.44,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.309
+       ],
+       "bound_m": 0.358
+      }
+     ]
+    }
+   },
+   "totals": {
+    "excluded_s": 38.9,
+    "candidate_s": 14.1,
+    "unverifiable_s": 40.2,
+    "window_s": 92.4
+   },
+   "totals_pct": {
+    "excluded_s": 42.1,
+    "candidate_s": 15.3,
+    "unverifiable_s": 43.5
+   },
+   "legacy_pct": {
+    "excluded_s": 47.2,
+    "candidate_s": 12.6,
+    "unverifiable_s": 40.9
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "8": {
+   "window_s": 28.4,
+   "half": "half2",
+   "rig": "rigs/p08_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.157,
+     "n": 207,
+     "median_m": 0.097,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.248,
+     "n": 261,
+     "median_m": 0.098,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.274,
+     "n": 316,
+     "median_m": 0.096,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.27,
+     "n": 330,
+     "median_m": 0.096,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.104,
+     "n": 465,
+     "median_m": 0.078,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 525,
+     "median_m": 0.077,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.277,
+     "n": 426,
+     "median_m": 0.097,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.273,
+     "n": 454,
+     "median_m": 0.097,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.101,
+     "n": 366,
+     "median_m": 0.077,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 525,
+     "median_m": 0.077,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.948,
+    "Dora (Z5)": 1.0,
+    "Pembroke (Z3)": 0.932,
+    "Wakanda (Z4)": 0.767
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.653,
+    "Dora (Z5)": 0.664,
+    "Pembroke (Z3)": 0.74,
+    "Wakanda (Z4)": 0.565
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 392,
+     "seen_ticks": 674,
+     "coverage": 0.948,
+     "min_seen_m": 0.429,
+     "min_seen_t_ref_s": 440.4,
+     "min_bound_m": 0.0,
+     "excluded_s": 18.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 14.2,
+      "ball-tube": 3.2,
+      "tube-tube": 1.4
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 8.2,
+     "unverifiable_s": 1.5,
+     "gaps": 1,
+     "uncleared_gaps": 1,
+     "worst_gap": {
+      "t_ref_s": 465.24,
+      "dur_s": 1.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 438.36,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 352,
+     "seen_ticks": 626,
+     "coverage": 0.88,
+     "min_seen_m": 0.332,
+     "min_seen_t_ref_s": 453.04,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 13.4,
+      "ball-tube": 1.9,
+      "tube-tube": 0.0
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 9.7,
+     "unverifiable_s": 3.5,
+     "gaps": 3,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 465.24,
+      "dur_s": 1.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 449.32,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 386,
+     "seen_ticks": 545,
+     "coverage": 0.767,
+     "min_seen_m": 0.048,
+     "min_seen_t_ref_s": 456.88,
+     "min_bound_m": 0.0,
+     "excluded_s": 14.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 10.2,
+      "ball-tube": 2.4,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 1.4,
+     "candidate_s": 9.0,
+     "unverifiable_s": 5.4,
+     "gaps": 5,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 461.72,
+      "dur_s": 5.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 441.28,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 447.6,
+       "min_m": 0.195,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.172,
+        0.172
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 454.36,
+       "min_m": 0.178,
+       "dur_s": 0.2,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.827,
+        0.651
+       ],
+       "bound_m": 1.014
+      },
+      {
+       "t_ref_s": 456.56,
+       "min_m": 0.087,
+       "dur_s": 1.72,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.827,
+        0.651
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 456.88,
+       "min_m": 0.048,
+       "dur_s": 0.4,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.827,
+        0.651
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 316,
+     "seen_ticks": 663,
+     "coverage": 0.932,
+     "min_seen_m": 0.088,
+     "min_seen_t_ref_s": 441.56,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 10.8,
+      "ball-tube": 4.2
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 11.5,
+     "unverifiable_s": 2.0,
+     "gaps": 2,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 442.24,
+      "dur_s": 1.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 438.8,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 441.56,
+       "min_m": 0.088,
+       "dur_s": 0.12,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.215
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 326,
+     "seen_ticks": 545,
+     "coverage": 0.767,
+     "min_seen_m": 0.157,
+     "min_seen_t_ref_s": 442.6,
+     "min_bound_m": 0.0,
+     "excluded_s": 18.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 12.2,
+      "ball-tube": 4.6,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 1.4,
+     "candidate_s": 4.8,
+     "unverifiable_s": 5.4,
+     "gaps": 5,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 461.72,
+      "dur_s": 5.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 443.08,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 442.0,
+       "min_m": 0.183,
+       "dur_s": 0.16,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.24
+       ],
+       "bound_m": 0.009
+      },
+      {
+       "t_ref_s": 442.6,
+       "min_m": 0.157,
+       "dur_s": 0.36,
+       "tiers": [
+        "stereo_rod",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.068,
+        0.827
+       ],
+       "bound_m": 0.205
+      }
+     ]
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 301,
+     "seen_ticks": 497,
+     "coverage": 0.699,
+     "min_seen_m": 0.142,
+     "min_seen_t_ref_s": 438.36,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 8.6,
+      "ball-tube": 0.4,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 1.4,
+     "candidate_s": 10.6,
+     "unverifiable_s": 7.4,
+     "gaps": 7,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 461.72,
+      "dur_s": 5.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 438.32,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 438.36,
+       "min_m": 0.142,
+       "dur_s": 0.28,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.827,
+        0.827
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "excluded_s": 92.4,
+    "candidate_s": 53.8,
+    "unverifiable_s": 25.2,
+    "window_s": 170.4
+   },
+   "totals_pct": {
+    "excluded_s": 54.2,
+    "candidate_s": 31.6,
+    "unverifiable_s": 14.8
+   },
+   "legacy_pct": {
+    "excluded_s": 23.3,
+    "candidate_s": 64.7,
+    "unverifiable_s": 13.2
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "9": {
+   "window_s": 26.1,
+   "half": "half2",
+   "rig": "rigs/p09_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.262,
+     "n": 130,
+     "median_m": 0.137,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.327,
+     "n": 164,
+     "median_m": 0.142,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.185,
+     "n": 162,
+     "median_m": 0.116,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.528,
+     "n": 177,
+     "median_m": 0.107,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.108,
+     "n": 224,
+     "median_m": 0.085,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 303,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.263,
+     "n": 61,
+     "median_m": 0.147,
+     "source": "this parabola"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.192,
+     "n": 155,
+     "median_m": 0.14,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.303,
+     "n": 265,
+     "median_m": 0.142,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.097,
+     "n": 227,
+     "median_m": 0.084,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 303,
+     "median_m": 0.082,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.965,
+    "Dora (Z5)": 0.989,
+    "Pembroke (Z3)": 0.913,
+    "Wakanda (Z4)": 0.617
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.662,
+    "Dora (Z5)": 0.821,
+    "Pembroke (Z3)": 0.668,
+    "Wakanda (Z4)": 0.107
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 332,
+     "seen_ticks": 623,
+     "coverage": 0.954,
+     "min_seen_m": 0.142,
+     "min_seen_t_ref_s": 623.0,
+     "min_bound_m": 0.0,
+     "excluded_s": 12.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 7.0,
+      "ball-tube": 5.2,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.4,
+     "candidate_s": 12.5,
+     "unverifiable_s": 0.9,
+     "gaps": 4,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 639.32,
+      "dur_s": 0.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 616.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 623.0,
+       "min_m": 0.142,
+       "dur_s": 0.2,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.539,
+        0.539
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 364,
+     "seen_ticks": 580,
+     "coverage": 0.888,
+     "min_seen_m": 0.253,
+     "min_seen_t_ref_s": 623.16,
+     "min_bound_m": 0.0,
+     "excluded_s": 18.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 13.1,
+      "ball-tube": 3.6,
+      "tube-tube": 1.2
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 5.3,
+     "unverifiable_s": 3.0,
+     "gaps": 4,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 639.92,
+      "dur_s": 2.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 619.6,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 33,
+     "seen_ticks": 382,
+     "coverage": 0.585,
+     "min_seen_m": 0.496,
+     "min_seen_t_ref_s": 620.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.2,
+      "ball-tube": 8.5,
+      "tube-tube": 3.3
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 2.3,
+     "unverifiable_s": 11.0,
+     "gaps": 8,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 624.4,
+      "dur_s": 4.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 618.16,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 349,
+     "seen_ticks": 589,
+     "coverage": 0.902,
+     "min_seen_m": 0.176,
+     "min_seen_t_ref_s": 620.8,
+     "min_bound_m": 0.0,
+     "excluded_s": 18.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 11.3,
+      "ball-tube": 6.7,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.5,
+     "candidate_s": 5.4,
+     "unverifiable_s": 2.2,
+     "gaps": 4,
+     "uncleared_gaps": 1,
+     "worst_gap": {
+      "t_ref_s": 640.0,
+      "dur_s": 2.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 619.4,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 620.8,
+       "min_m": 0.176,
+       "dur_s": 0.24,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 70,
+     "seen_ticks": 396,
+     "coverage": 0.606,
+     "min_seen_m": 0.032,
+     "min_seen_t_ref_s": 620.04,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.7,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.7,
+      "ball-tube": 7.3,
+      "tube-tube": 0.5
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 6.3,
+     "unverifiable_s": 10.4,
+     "gaps": 7,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 624.4,
+      "dur_s": 4.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 616.52,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 620.04,
+       "min_m": 0.032,
+       "dur_s": 0.24,
+       "tiers": [
+        "stereo_polka",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.539,
+        0.45
+       ],
+       "bound_m": 1.069
+      }
+     ]
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 40,
+     "seen_ticks": 372,
+     "coverage": 0.57,
+     "min_seen_m": 0.202,
+     "min_seen_t_ref_s": 620.56,
+     "min_bound_m": 0.0,
+     "excluded_s": 7.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.8,
+      "ball-tube": 4.4,
+      "tube-tube": 2.1
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 7.6,
+     "unverifiable_s": 11.4,
+     "gaps": 8,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 624.4,
+      "dur_s": 4.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 616.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 79.7,
+    "candidate_s": 39.4,
+    "unverifiable_s": 38.9,
+    "window_s": 156.6
+   },
+   "totals_pct": {
+    "excluded_s": 50.9,
+    "candidate_s": 25.2,
+    "unverifiable_s": 24.8
+   },
+   "legacy_pct": {
+    "excluded_s": 31.7,
+    "candidate_s": 41.7,
+    "unverifiable_s": 27.8
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "10": {
+   "window_s": 25.9,
+   "half": "half2",
+   "rig": "rigs/p10_rig_solution_refined.json",
+   "robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.3,
+     "n": 240,
+     "median_m": 0.12,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.286,
+     "n": 288,
+     "median_m": 0.131,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.32,
+     "n": 144,
+     "median_m": 0.161,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.495,
+     "n": 258,
+     "median_m": 0.188,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.118,
+     "n": 405,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 483,
+     "median_m": 0.078,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.302,
+     "n": 318,
+     "median_m": 0.146,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.273,
+     "n": 367,
+     "median_m": 0.135,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.495,
+     "n": 316,
+     "median_m": 0.081,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 483,
+     "median_m": 0.078,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Barbie (Z6)": 0.94,
+    "Dora (Z5)": 0.941,
+    "Pembroke (Z3)": 0.932,
+    "Wakanda (Z4)": 0.691
+   },
+   "robot_ball_coverage": {
+    "Barbie (Z6)": 0.698,
+    "Dora (Z5)": 0.534,
+    "Pembroke (Z3)": 0.69,
+    "Wakanda (Z4)": 0.398
+   },
+   "pairs": {
+    "Barbie (Z6) | Dora (Z5)": {
+     "co_ticks": 330,
+     "seen_ticks": 576,
+     "coverage": 0.889,
+     "min_seen_m": 0.005,
+     "min_seen_t_ref_s": 809.72,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 8.5,
+      "ball-tube": 2.9,
+      "tube-tube": 2.0
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 9.6,
+     "unverifiable_s": 3.0,
+     "gaps": 4,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 823.04,
+      "dur_s": 1.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 798.72,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 809.72,
+       "min_m": 0.005,
+       "dur_s": 0.88,
+       "tiers": [
+        "stereo_rod",
+        "stereo_rod"
+       ],
+       "e95_m": [
+        0.068,
+        0.068
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 817.08,
+       "min_m": 0.191,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.17
+      }
+     ]
+    },
+    "Barbie (Z6) | Pembroke (Z3)": {
+     "co_ticks": 251,
+     "seen_ticks": 565,
+     "coverage": 0.872,
+     "min_seen_m": 0.048,
+     "min_seen_t_ref_s": 801.6,
+     "min_bound_m": 0.0,
+     "excluded_s": 23.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 9.9,
+      "ball-tube": 12.4
+     },
+     "cleared_gap_s": 0.6,
+     "candidate_s": 0.3,
+     "unverifiable_s": 2.8,
+     "gaps": 4,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 823.04,
+      "dur_s": 1.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 801.24,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 801.6,
+       "min_m": 0.048,
+       "dur_s": 0.96,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.22
+       ],
+       "bound_m": 0.41
+      }
+     ]
+    },
+    "Barbie (Z6) | Wakanda (Z4)": {
+     "co_ticks": 252,
+     "seen_ticks": 441,
+     "coverage": 0.681,
+     "min_seen_m": 0.053,
+     "min_seen_t_ref_s": 807.68,
+     "min_bound_m": 0.0,
+     "excluded_s": 17.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 10.1,
+      "ball-tube": 4.3,
+      "tube-tube": 2.6
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 0.6,
+     "unverifiable_s": 8.3,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 817.64,
+      "dur_s": 4.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 812.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 807.68,
+       "min_m": 0.053,
+       "dur_s": 0.68,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.22,
+        0.22
+       ],
+       "bound_m": 0.556
+      }
+     ]
+    },
+    "Dora (Z5) | Pembroke (Z3)": {
+     "co_ticks": 173,
+     "seen_ticks": 566,
+     "coverage": 0.873,
+     "min_seen_m": 0.391,
+     "min_seen_t_ref_s": 801.4,
+     "min_bound_m": 0.0,
+     "excluded_s": 20.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 6.6,
+      "ball-tube": 11.6,
+      "tube-tube": 1.0
+     },
+     "cleared_gap_s": 1.2,
+     "candidate_s": 3.5,
+     "unverifiable_s": 2.4,
+     "gaps": 7,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 808.56,
+      "dur_s": 1.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 801.32,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Dora (Z5) | Wakanda (Z4)": {
+     "co_ticks": 232,
+     "seen_ticks": 418,
+     "coverage": 0.645,
+     "min_seen_m": 0.005,
+     "min_seen_t_ref_s": 803.84,
+     "min_bound_m": 0.0,
+     "excluded_s": 11.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 7.4,
+      "ball-tube": 3.1,
+      "tube-tube": 0.5
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 5.7,
+     "unverifiable_s": 9.3,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 817.64,
+      "dur_s": 4.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 800.64,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 801.12,
+       "min_m": 0.115,
+       "dur_s": 0.24,
+       "tiers": [
+        "stereo_polka",
+        "stereo_rod"
+       ],
+       "e95_m": [
+        0.539,
+        0.068
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 801.52,
+       "min_m": 0.051,
+       "dur_s": 0.52,
+       "tiers": [
+        "stereo_rod",
+        "stereo_rod"
+       ],
+       "e95_m": [
+        0.068,
+        0.068
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 803.84,
+       "min_m": 0.005,
+       "dur_s": 1.68,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.22
+       ],
+       "bound_m": 0.569
+      },
+      {
+       "t_ref_s": 804.52,
+       "min_m": 0.049,
+       "dur_s": 0.4,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.172,
+        0.22
+       ],
+       "bound_m": 0.646
+      },
+      {
+       "t_ref_s": 805.08,
+       "min_m": 0.188,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.22
+       ],
+       "bound_m": 0.588
+      }
+     ]
+    },
+    "Pembroke (Z3) | Wakanda (Z4)": {
+     "co_ticks": 113,
+     "seen_ticks": 404,
+     "coverage": 0.623,
+     "min_seen_m": 0.169,
+     "min_seen_t_ref_s": 824.6,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.8,
+      "ball-tube": 10.4,
+      "tube-tube": 0.8
+     },
+     "cleared_gap_s": 1.2,
+     "candidate_s": 2.2,
+     "unverifiable_s": 8.9,
+     "gaps": 9,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 817.64,
+      "dur_s": 4.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 798.72,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 798.76,
+       "min_m": 0.181,
+       "dur_s": 0.52,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.651,
+        0.539
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 824.6,
+       "min_m": 0.169,
+       "dur_s": 0.12,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.539,
+        0.651
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "excluded_s": 100.4,
+    "candidate_s": 21.9,
+    "unverifiable_s": 34.7,
+    "window_s": 155.4
+   },
+   "totals_pct": {
+    "excluded_s": 64.6,
+    "candidate_s": 14.1,
+    "unverifiable_s": 22.3
+   },
+   "legacy_pct": {
+    "excluded_s": 27.9,
+    "candidate_s": 58.2,
+    "unverifiable_s": 14.9
+   },
+   "legacy_robots": [
+    "Barbie (Z6)",
+    "Dora (Z5)",
+    "Pembroke (Z3)",
+    "Wakanda (Z4)"
+   ]
+  },
+  "11": {
+   "window_s": 25.9,
+   "half": "half2",
+   "rig": "rigs/p11_rig_solution_refined.json",
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.248,
+     "n": 997,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.53,
+     "n": 56,
+     "median_m": 0.176,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.264,
+     "n": 77,
+     "median_m": 0.128,
+     "source": "this parabola"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.46,
+     "n": 93,
+     "median_m": 0.135,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.119,
+     "n": 309,
+     "median_m": 0.086,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.091,
+     "n": 387,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.266,
+     "n": 107,
+     "median_m": 0.196,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.411,
+     "n": 154,
+     "median_m": 0.206,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.117,
+     "n": 251,
+     "median_m": 0.084,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.091,
+     "n": 387,
+     "median_m": 0.082,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Frozen (Z9)": 0.918,
+    "Mermaid (Z10)": 0.539,
+    "Midnight (Z1)": 0.914,
+    "Sunset (Z7)": 0.747
+   },
+   "robot_ball_coverage": {
+    "Frozen (Z9)": 0.592,
+    "Mermaid (Z10)": 0.361,
+    "Midnight (Z1)": 0.582,
+    "Sunset (Z7)": 0.368
+   },
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 174,
+     "seen_ticks": 350,
+     "coverage": 0.539,
+     "min_seen_m": 0.257,
+     "min_seen_t_ref_s": 1219.32,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.4,
+      "ball-tube": 4.1,
+      "tube-tube": 0.7
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 4.8,
+     "unverifiable_s": 12.0,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1238.4,
+      "dur_s": 4.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 1228.0,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 220,
+     "seen_ticks": 560,
+     "coverage": 0.863,
+     "min_seen_m": 0.152,
+     "min_seen_t_ref_s": 1232.92,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 6.1,
+      "ball-tube": 8.8,
+      "tube-tube": 0.8
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 6.7,
+     "unverifiable_s": 3.5,
+     "gaps": 3,
+     "uncleared_gaps": 2,
+     "worst_gap": {
+      "t_ref_s": 1241.48,
+      "dur_s": 2.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 1218.0,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1232.92,
+       "min_m": 0.152,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.651,
+        0.45
+       ],
+       "bound_m": 0.25
+      }
+     ]
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 177,
+     "seen_ticks": 441,
+     "coverage": 0.68,
+     "min_seen_m": 0.289,
+     "min_seen_t_ref_s": 1223.64,
+     "min_bound_m": 0.0,
+     "excluded_s": 12.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 7.0,
+      "ball-tube": 4.1,
+      "tube-tube": 1.7
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 4.9,
+     "unverifiable_s": 8.6,
+     "gaps": 8,
+     "uncleared_gaps": 8,
+     "worst_gap": {
+      "t_ref_s": 1231.76,
+      "dur_s": 3.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1228.0,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 136,
+     "seen_ticks": 346,
+     "coverage": 0.533,
+     "min_seen_m": 0.109,
+     "min_seen_t_ref_s": 1223.16,
+     "min_bound_m": 0.0,
+     "excluded_s": 10.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.7,
+      "ball-tube": 4.6,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 4.1,
+     "unverifiable_s": 12.1,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1238.4,
+      "dur_s": 5.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1222.92,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1223.16,
+       "min_m": 0.109,
+       "dur_s": 0.36,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.24,
+        0.22
+       ],
+       "bound_m": 0.193
+      }
+     ]
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 176,
+     "seen_ticks": 314,
+     "coverage": 0.484,
+     "min_seen_m": 0.257,
+     "min_seen_t_ref_s": 1221.92,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 6.7,
+      "ball-tube": 2.4,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 3.2,
+     "unverifiable_s": 13.4,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1230.52,
+      "dur_s": 6.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 1223.08,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 162,
+     "seen_ticks": 470,
+     "coverage": 0.724,
+     "min_seen_m": 0.201,
+     "min_seen_t_ref_s": 1219.64,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.6,
+      "ball-tube": 4.0,
+      "tube-tube": 1.0
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 9.2,
+     "unverifiable_s": 7.4,
+     "gaps": 6,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1231.76,
+      "dur_s": 3.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1218.96,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 67.2,
+    "candidate_s": 32.9,
+    "unverifiable_s": 57.0,
+    "window_s": 155.4
+   },
+   "totals_pct": {
+    "excluded_s": 43.2,
+    "candidate_s": 21.2,
+    "unverifiable_s": 36.7
+   },
+   "legacy_pct": {
+    "excluded_s": 30.6,
+    "candidate_s": 37.4,
+    "unverifiable_s": 33.7
+   },
+   "legacy_robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ]
+  },
+  "12": {
+   "window_s": 22.6,
+   "half": "half2",
+   "rig": "rigs/p12_rig_solution_refined.json",
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.186,
+     "n": 63,
+     "median_m": 0.141,
+     "source": "this parabola"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.245,
+     "n": 62,
+     "median_m": 0.142,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.252,
+     "n": 1949,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.816,
+     "n": 62,
+     "median_m": 0.167,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.521,
+     "n": 156,
+     "median_m": 0.089,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 158,
+     "median_m": 0.085,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.183,
+     "n": 62,
+     "median_m": 0.119,
+     "source": "this parabola"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.423,
+     "n": 62,
+     "median_m": 0.116,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.134,
+     "n": 128,
+     "median_m": 0.09,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 158,
+     "median_m": 0.085,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Frozen (Z9)": 0.903,
+    "Mermaid (Z10)": 0.616,
+    "Midnight (Z1)": 0.926,
+    "Sunset (Z7)": 0.628
+   },
+   "robot_ball_coverage": {
+    "Frozen (Z9)": 0.501,
+    "Mermaid (Z10)": 0.233,
+    "Midnight (Z1)": 0.259,
+    "Sunset (Z7)": 0.367
+   },
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 43,
+     "seen_ticks": 332,
+     "coverage": 0.586,
+     "min_seen_m": 0.406,
+     "min_seen_t_ref_s": 1418.68,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.9,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.4,
+      "ball-tube": 6.9,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 4.5,
+     "unverifiable_s": 9.6,
+     "gaps": 7,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1414.2,
+      "dur_s": 2.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1403.44,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 53,
+     "seen_ticks": 470,
+     "coverage": 0.829,
+     "min_seen_m": 0.499,
+     "min_seen_t_ref_s": 1401.32,
+     "min_bound_m": 0.0,
+     "excluded_s": 15.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.6,
+      "ball-tube": 10.0,
+      "tube-tube": 3.2
+     },
+     "cleared_gap_s": 0.5,
+     "candidate_s": 4.0,
+     "unverifiable_s": 3.6,
+     "gaps": 6,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1411.16,
+      "dur_s": 1.7
+     },
+     "worst_candidate": {
+      "t_ref_s": 1401.28,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 180,
+     "seen_ticks": 329,
+     "coverage": 0.58,
+     "min_seen_m": 0.097,
+     "min_seen_t_ref_s": 1419.88,
+     "min_bound_m": 0.0,
+     "excluded_s": 7.3,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.2,
+      "ball-tube": 1.2,
+      "tube-tube": 0.9
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 5.9,
+     "unverifiable_s": 9.7,
+     "gaps": 5,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1406.68,
+      "dur_s": 5.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1401.36,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1419.88,
+       "min_m": 0.097,
+       "dur_s": 0.16,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.651,
+        0.651
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 49,
+     "seen_ticks": 307,
+     "coverage": 0.541,
+     "min_seen_m": 0.928,
+     "min_seen_t_ref_s": 1401.28,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.0,
+      "ball-tube": 5.3,
+      "tube-tube": 1.5
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 3.5,
+     "unverifiable_s": 10.7,
+     "gaps": 8,
+     "uncleared_gaps": 8,
+     "worst_gap": {
+      "t_ref_s": 1414.2,
+      "dur_s": 2.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1403.44,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 26,
+     "seen_ticks": 203,
+     "coverage": 0.358,
+     "min_seen_m": 0.568,
+     "min_seen_t_ref_s": 1401.4,
+     "min_bound_m": 0.0,
+     "excluded_s": 1.9,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.4,
+      "ball-tube": 1.2,
+      "tube-tube": 0.2
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 6.3,
+     "unverifiable_s": 14.7,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1406.68,
+      "dur_s": 5.5
+     },
+     "worst_candidate": {
+      "t_ref_s": 1401.28,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 45,
+     "seen_ticks": 339,
+     "coverage": 0.598,
+     "min_seen_m": 0.447,
+     "min_seen_t_ref_s": 1401.32,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.3,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.5,
+      "ball-tube": 5.0,
+      "tube-tube": 1.7
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 5.4,
+     "unverifiable_s": 9.2,
+     "gaps": 4,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 1406.68,
+      "dur_s": 6.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 1401.28,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 50.4,
+    "candidate_s": 29.6,
+    "unverifiable_s": 57.5,
+    "window_s": 135.6
+   },
+   "totals_pct": {
+    "excluded_s": 37.2,
+    "candidate_s": 21.8,
+    "unverifiable_s": 42.4
+   },
+   "legacy_pct": {
+    "excluded_s": 35.5,
+    "candidate_s": 36.4,
+    "unverifiable_s": 30.5
+   },
+   "legacy_robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ]
+  },
+  "13": {
+   "window_s": 31.0,
+   "half": "half2",
+   "rig": "rigs/p13_rig_solution_refined.json",
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.248,
+     "n": 997,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.288,
+     "n": 1237,
+     "median_m": 0.111,
+     "source": "pooled half2"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.252,
+     "n": 1949,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.333,
+     "n": 2206,
+     "median_m": 0.11,
+     "source": "pooled half2"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.105,
+     "n": 107,
+     "median_m": 0.086,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 113,
+     "median_m": 0.086,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.346,
+     "n": 2001,
+     "median_m": 0.125,
+     "source": "pooled half2"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.399,
+     "n": 2355,
+     "median_m": 0.128,
+     "source": "pooled half2"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.128,
+     "n": 107,
+     "median_m": 0.087,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.092,
+     "n": 113,
+     "median_m": 0.086,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Frozen (Z9)": 0.822,
+    "Mermaid (Z10)": 0.793,
+    "Midnight (Z1)": 0.457,
+    "Sunset (Z7)": 0.523
+   },
+   "robot_ball_coverage": {
+    "Frozen (Z9)": 0.7,
+    "Mermaid (Z10)": 0.46,
+    "Midnight (Z1)": 0.334,
+    "Sunset (Z7)": 0.209
+   },
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 274,
+     "seen_ticks": 477,
+     "coverage": 0.615,
+     "min_seen_m": 0.098,
+     "min_seen_t_ref_s": 1586.12,
+     "min_bound_m": 0.0,
+     "excluded_s": 11.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 8.1,
+      "ball-tube": 3.4,
+      "tube-tube": 0.3
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 7.3,
+     "unverifiable_s": 12.4,
+     "gaps": 11,
+     "uncleared_gaps": 11,
+     "worst_gap": {
+      "t_ref_s": 1603.08,
+      "dur_s": 3.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 1578.68,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1586.12,
+       "min_m": 0.098,
+       "dur_s": 0.36,
+       "tiers": [
+        "stereo_rod",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.068,
+        0.45
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 165,
+     "seen_ticks": 256,
+     "coverage": 0.33,
+     "min_seen_m": 0.215,
+     "min_seen_t_ref_s": 1579.16,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 5.2,
+      "ball-tube": 2.7
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 2.3,
+     "unverifiable_s": 20.8,
+     "gaps": 5,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1593.32,
+      "dur_s": 12.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1578.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 136,
+     "seen_ticks": 378,
+     "coverage": 0.487,
+     "min_seen_m": 0.119,
+     "min_seen_t_ref_s": 1580.28,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.5,
+      "ball-tube": 1.5,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.7,
+     "candidate_s": 12.6,
+     "unverifiable_s": 15.6,
+     "gaps": 8,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1589.56,
+      "dur_s": 8.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1575.4,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1580.28,
+       "min_m": 0.119,
+       "dur_s": 0.36,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.539,
+        0.539
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1581.0,
+       "min_m": 0.155,
+       "dur_s": 0.16,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.539,
+        0.539
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 147,
+     "seen_ticks": 321,
+     "coverage": 0.414,
+     "min_seen_m": 0.059,
+     "min_seen_t_ref_s": 1578.16,
+     "min_bound_m": 0.0,
+     "excluded_s": 4.6,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.8,
+      "ball-tube": 1.9,
+      "tube-tube": 0.4
+     },
+     "cleared_gap_s": 0.4,
+     "candidate_s": 8.7,
+     "unverifiable_s": 18.0,
+     "gaps": 6,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1600.24,
+      "dur_s": 6.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 1575.4,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1577.0,
+       "min_m": 0.2,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1577.36,
+       "min_m": 0.174,
+       "dur_s": 0.08,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1578.16,
+       "min_m": 0.059,
+       "dur_s": 0.28,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.539,
+        0.539
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1578.52,
+       "min_m": 0.089,
+       "dur_s": 0.2,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.539
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 107,
+     "seen_ticks": 272,
+     "coverage": 0.351,
+     "min_seen_m": 0.473,
+     "min_seen_t_ref_s": 1578.2,
+     "min_bound_m": 0.0,
+     "excluded_s": 6.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.8,
+      "ball-tube": 2.3,
+      "tube-tube": 1.4
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 4.4,
+     "unverifiable_s": 20.7,
+     "gaps": 14,
+     "uncleared_gaps": 14,
+     "worst_gap": {
+      "t_ref_s": 1599.08,
+      "dur_s": 3.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 1578.68,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 128,
+     "seen_ticks": 219,
+     "coverage": 0.282,
+     "min_seen_m": 0.262,
+     "min_seen_t_ref_s": 1579.6,
+     "min_bound_m": 0.0,
+     "excluded_s": 7.5,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.0,
+      "ball-tube": 2.3,
+      "tube-tube": 0.7
+     },
+     "cleared_gap_s": 1.4,
+     "candidate_s": 2.7,
+     "unverifiable_s": 21.2,
+     "gaps": 9,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1595.44,
+      "dur_s": 9.8
+     },
+     "worst_candidate": {
+      "t_ref_s": 1578.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 41.5,
+    "candidate_s": 38.0,
+    "unverifiable_s": 108.7,
+    "window_s": 186.0
+   },
+   "totals_pct": {
+    "excluded_s": 22.3,
+    "candidate_s": 20.4,
+    "unverifiable_s": 58.4
+   },
+   "legacy_pct": {
+    "excluded_s": 5.2,
+    "candidate_s": 40.0,
+    "unverifiable_s": 56.1
+   },
+   "legacy_robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)"
+   ]
+  },
+  "14": {
+   "window_s": 24.8,
+   "half": "half2",
+   "rig": "rigs/p14_rig_solution_refined.json",
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.248,
+     "n": 997,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.197,
+     "n": 71,
+     "median_m": 0.119,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.252,
+     "n": 1949,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.333,
+     "n": 2206,
+     "median_m": 0.11,
+     "source": "pooled half2"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.109,
+     "n": 144,
+     "median_m": 0.082,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.088,
+     "n": 151,
+     "median_m": 0.08,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.346,
+     "n": 2001,
+     "median_m": 0.125,
+     "source": "pooled half2"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.399,
+     "n": 2355,
+     "median_m": 0.128,
+     "source": "pooled half2"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.1,
+     "n": 132,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.088,
+     "n": 151,
+     "median_m": 0.08,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Frozen (Z9)": 1.0,
+    "Mermaid (Z10)": 0.866,
+    "Midnight (Z1)": 0.924,
+    "Sunset (Z7)": 0.364
+   },
+   "robot_ball_coverage": {
+    "Frozen (Z9)": 0.564,
+    "Mermaid (Z10)": 0.612,
+    "Midnight (Z1)": 0.477,
+    "Sunset (Z7)": 0.237
+   },
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 249,
+     "seen_ticks": 538,
+     "coverage": 0.866,
+     "min_seen_m": 0.304,
+     "min_seen_t_ref_s": 1763.8,
+     "min_bound_m": 0.0,
+     "excluded_s": 13.8,
+     "excluded_by_kind_s": {
+      "ball-ball": 7.6,
+      "ball-tube": 4.2,
+      "tube-tube": 0.9
+     },
+     "cleared_gap_s": 1.2,
+     "candidate_s": 8.8,
+     "unverifiable_s": 2.4,
+     "gaps": 7,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1779.96,
+      "dur_s": 1.4
+     },
+     "worst_candidate": {
+      "t_ref_s": 1758.04,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 169,
+     "seen_ticks": 574,
+     "coverage": 0.924,
+     "min_seen_m": 0.492,
+     "min_seen_t_ref_s": 1763.8,
+     "min_bound_m": 0.0,
+     "excluded_s": 17.3,
+     "excluded_by_kind_s": {
+      "ball-ball": 6.2,
+      "ball-tube": 6.7,
+      "tube-tube": 3.5
+     },
+     "cleared_gap_s": 0.8,
+     "candidate_s": 6.5,
+     "unverifiable_s": 1.2,
+     "gaps": 4,
+     "uncleared_gaps": 1,
+     "worst_gap": {
+      "t_ref_s": 1780.84,
+      "dur_s": 1.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 1757.76,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 122,
+     "seen_ticks": 226,
+     "coverage": 0.364,
+     "min_seen_m": 0.414,
+     "min_seen_t_ref_s": 1758.44,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.1,
+      "ball-tube": 0.9,
+      "tube-tube": 0.6
+     },
+     "cleared_gap_s": 2.6,
+     "candidate_s": 6.5,
+     "unverifiable_s": 13.6,
+     "gaps": 11,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1767.4,
+      "dur_s": 6.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 1757.2,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 203,
+     "seen_ticks": 510,
+     "coverage": 0.821,
+     "min_seen_m": 0.089,
+     "min_seen_t_ref_s": 1760.84,
+     "min_bound_m": 0.0,
+     "excluded_s": 14.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 4.8,
+      "ball-tube": 5.8,
+      "tube-tube": 1.3
+     },
+     "cleared_gap_s": 2.2,
+     "candidate_s": 8.6,
+     "unverifiable_s": 2.6,
+     "gaps": 9,
+     "uncleared_gaps": 3,
+     "worst_gap": {
+      "t_ref_s": 1779.96,
+      "dur_s": 2.0
+     },
+     "worst_candidate": {
+      "t_ref_s": 1757.24,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1758.04,
+       "min_m": 0.181,
+       "dur_s": 0.16,
+       "tiers": [
+        "stereo_polka",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.651,
+        0.215
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1759.48,
+       "min_m": 0.136,
+       "dur_s": 0.56,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.45,
+        0.45
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1760.84,
+       "min_m": 0.089,
+       "dur_s": 0.28,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_mixed"
+       ],
+       "e95_m": [
+        0.22,
+        0.215
+       ],
+       "bound_m": 0.262
+      }
+     ]
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 144,
+     "seen_ticks": 211,
+     "coverage": 0.34,
+     "min_seen_m": 0.223,
+     "min_seen_t_ref_s": 1758.96,
+     "min_bound_m": 0.0,
+     "excluded_s": 7.0,
+     "excluded_by_kind_s": {
+      "ball-ball": 3.2,
+      "ball-tube": 0.9,
+      "tube-tube": 0.8
+     },
+     "cleared_gap_s": 2.1,
+     "candidate_s": 3.6,
+     "unverifiable_s": 14.6,
+     "gaps": 8,
+     "uncleared_gaps": 5,
+     "worst_gap": {
+      "t_ref_s": 1767.4,
+      "dur_s": 8.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 1758.04,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 79,
+     "seen_ticks": 213,
+     "coverage": 0.343,
+     "min_seen_m": 0.154,
+     "min_seen_t_ref_s": 1758.04,
+     "min_bound_m": 0.0,
+     "excluded_s": 5.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.6,
+      "ball-tube": 2.1,
+      "tube-tube": 0.5
+     },
+     "cleared_gap_s": 1.2,
+     "candidate_s": 4.3,
+     "unverifiable_s": 15.5,
+     "gaps": 10,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1767.4,
+      "dur_s": 6.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 1757.76,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1758.04,
+       "min_m": 0.154,
+       "dur_s": 0.16,
+       "tiers": [
+        "stereo_mixed",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.215,
+        0.539
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "excluded_s": 62.7,
+    "candidate_s": 38.3,
+    "unverifiable_s": 49.9,
+    "window_s": 148.8
+   },
+   "totals_pct": {
+    "excluded_s": 42.1,
+    "candidate_s": 25.7,
+    "unverifiable_s": 33.5
+   },
+   "legacy_pct": {
+    "excluded_s": 10.3,
+    "candidate_s": 39.0,
+    "unverifiable_s": 51.5
+   },
+   "legacy_robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Sunset (Z7)"
+   ]
+  },
+  "15": {
+   "window_s": 36.1,
+   "half": "half2",
+   "rig": "rigs/p15_rig_solution_refined.json",
+   "robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ],
+   "mask_only_dropped": [],
+   "camera_mono_p95": {
+    "black_polka@dense": {
+     "p95_m": 0.248,
+     "n": 997,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "black_polka@multicam": {
+     "p95_m": 0.191,
+     "n": 51,
+     "median_m": 0.099,
+     "source": "this parabola"
+    },
+    "blue_polka@dense": {
+     "p95_m": 0.252,
+     "n": 1949,
+     "median_m": 0.106,
+     "source": "pooled half2"
+    },
+    "blue_polka@multicam": {
+     "p95_m": 0.188,
+     "n": 69,
+     "median_m": 0.118,
+     "source": "this parabola"
+    },
+    "blue_rod@dense": {
+     "p95_m": 0.118,
+     "n": 149,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "blue_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 241,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "body_cam@multicam": {
+     "p95_m": 0.262,
+     "n": 117,
+     "median_m": 0.158,
+     "source": "pooled half2"
+    },
+    "pink_polka@dense": {
+     "p95_m": 0.346,
+     "n": 2001,
+     "median_m": 0.125,
+     "source": "pooled half2"
+    },
+    "pink_polka@multicam": {
+     "p95_m": 0.904,
+     "n": 77,
+     "median_m": 0.152,
+     "source": "this parabola"
+    },
+    "pink_rod@dense": {
+     "p95_m": 0.094,
+     "n": 197,
+     "median_m": 0.083,
+     "source": "this parabola"
+    },
+    "pink_rod@multicam": {
+     "p95_m": 0.089,
+     "n": 241,
+     "median_m": 0.083,
+     "source": "this parabola"
+    }
+   },
+   "robot_coverage": {
+    "Frozen (Z9)": 0.681,
+    "Mermaid (Z10)": 0.878,
+    "Midnight (Z1)": 0.409,
+    "Sunset (Z7)": 0.759
+   },
+   "robot_ball_coverage": {
+    "Frozen (Z9)": 0.269,
+    "Mermaid (Z10)": 0.604,
+    "Midnight (Z1)": 0.075,
+    "Sunset (Z7)": 0.138
+   },
+   "pairs": {
+    "Frozen (Z9) | Mermaid (Z10)": {
+     "co_ticks": 132,
+     "seen_ticks": 556,
+     "coverage": 0.616,
+     "min_seen_m": 0.326,
+     "min_seen_t_ref_s": 1941.8,
+     "min_bound_m": 0.0,
+     "excluded_s": 9.3,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.9,
+      "ball-tube": 4.1,
+      "tube-tube": 0.8
+     },
+     "cleared_gap_s": 1.5,
+     "candidate_s": 14.4,
+     "unverifiable_s": 12.8,
+     "gaps": 10,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1949.52,
+      "dur_s": 8.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 1940.92,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Midnight (Z1)": {
+     "co_ticks": 57,
+     "seen_ticks": 231,
+     "coverage": 0.256,
+     "min_seen_m": 0.262,
+     "min_seen_t_ref_s": 1944.48,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.0,
+      "ball-tube": 1.5,
+      "tube-tube": 0.6
+     },
+     "cleared_gap_s": 0.1,
+     "candidate_s": 6.2,
+     "unverifiable_s": 27.0,
+     "gaps": 7,
+     "uncleared_gaps": 6,
+     "worst_gap": {
+      "t_ref_s": 1949.52,
+      "dur_s": 9.2
+     },
+     "worst_candidate": {
+      "t_ref_s": 1940.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Frozen (Z9) | Sunset (Z7)": {
+     "co_ticks": 100,
+     "seen_ticks": 544,
+     "coverage": 0.602,
+     "min_seen_m": 0.192,
+     "min_seen_t_ref_s": 1941.76,
+     "min_bound_m": 0.0,
+     "excluded_s": 2.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.8,
+      "ball-tube": 0.5,
+      "tube-tube": 1.1
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 19.4,
+     "unverifiable_s": 14.8,
+     "gaps": 11,
+     "uncleared_gaps": 11,
+     "worst_gap": {
+      "t_ref_s": 1949.52,
+      "dur_s": 6.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 1939.52,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1941.76,
+       "min_m": 0.192,
+       "dur_s": 0.04,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.539,
+        0.539
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Mermaid (Z10) | Midnight (Z1)": {
+     "co_ticks": 61,
+     "seen_ticks": 353,
+     "coverage": 0.391,
+     "min_seen_m": 0.075,
+     "min_seen_t_ref_s": 1941.36,
+     "min_bound_m": 0.0,
+     "excluded_s": 8.4,
+     "excluded_by_kind_s": {
+      "ball-ball": 0.3,
+      "ball-tube": 6.0,
+      "tube-tube": 2.0
+     },
+     "cleared_gap_s": 0.2,
+     "candidate_s": 5.9,
+     "unverifiable_s": 22.1,
+     "gaps": 8,
+     "uncleared_gaps": 7,
+     "worst_gap": {
+      "t_ref_s": 1963.44,
+      "dur_s": 8.3
+     },
+     "worst_candidate": {
+      "t_ref_s": 1939.52,
+      "bound_m": 0.0
+     },
+     "close_approaches": [
+      {
+       "t_ref_s": 1940.44,
+       "min_m": 0.151,
+       "dur_s": 0.44,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.651,
+        0.651
+       ],
+       "bound_m": 0.0
+      },
+      {
+       "t_ref_s": 1941.36,
+       "min_m": 0.075,
+       "dur_s": 0.32,
+       "tiers": [
+        "stereo_polka",
+        "stereo_polka"
+       ],
+       "e95_m": [
+        0.651,
+        0.539
+       ],
+       "bound_m": 0.0
+      }
+     ]
+    },
+    "Mermaid (Z10) | Sunset (Z7)": {
+     "co_ticks": 107,
+     "seen_ticks": 620,
+     "coverage": 0.687,
+     "min_seen_m": 0.291,
+     "min_seen_t_ref_s": 1941.4,
+     "min_bound_m": 0.0,
+     "excluded_s": 21.9,
+     "excluded_by_kind_s": {
+      "ball-ball": 2.8,
+      "ball-tube": 12.9,
+      "tube-tube": 5.2
+     },
+     "cleared_gap_s": 1.0,
+     "candidate_s": 3.9,
+     "unverifiable_s": 10.6,
+     "gaps": 7,
+     "uncleared_gaps": 4,
+     "worst_gap": {
+      "t_ref_s": 1951.96,
+      "dur_s": 6.6
+     },
+     "worst_candidate": {
+      "t_ref_s": 1940.88,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    },
+    "Midnight (Z1) | Sunset (Z7)": {
+     "co_ticks": 55,
+     "seen_ticks": 225,
+     "coverage": 0.249,
+     "min_seen_m": 0.258,
+     "min_seen_t_ref_s": 1941.52,
+     "min_bound_m": 0.0,
+     "excluded_s": 3.2,
+     "excluded_by_kind_s": {
+      "ball-ball": 1.0,
+      "ball-tube": 0.5,
+      "tube-tube": 1.7
+     },
+     "cleared_gap_s": 0.0,
+     "candidate_s": 5.8,
+     "unverifiable_s": 27.4,
+     "gaps": 8,
+     "uncleared_gaps": 8,
+     "worst_gap": {
+      "t_ref_s": 1963.84,
+      "dur_s": 7.9
+     },
+     "worst_candidate": {
+      "t_ref_s": 1940.48,
+      "bound_m": 0.0
+     },
+     "close_approaches": []
+    }
+   },
+   "totals": {
+    "excluded_s": 48.4,
+    "candidate_s": 55.6,
+    "unverifiable_s": 114.7,
+    "window_s": 216.6
+   },
+   "totals_pct": {
+    "excluded_s": 22.3,
+    "candidate_s": 25.7,
+    "unverifiable_s": 53.0
+   },
+   "legacy_pct": {
+    "excluded_s": 7.9,
+    "candidate_s": 37.4,
+    "unverifiable_s": 56.0
+   },
+   "legacy_robots": [
+    "Frozen (Z9)",
+    "Mermaid (Z10)",
+    "Midnight (Z1)",
+    "Sunset (Z7)"
+   ]
+  }
+ },
+ "like_for_like": {
+  "note": "pairs scored by both audits; six-camera evidence vs legacy two-tier tracks",
+  "window_s": 1951.2,
+  "six_camera_pct": {
+   "excluded_s": 40.6,
+   "candidate_s": 26.4,
+   "unverifiable_s": 34.0
+  },
+  "legacy_pct": {
+   "excluded_s": 23.2,
+   "candidate_s": 46.8,
+   "unverifiable_s": 31.5
+  }
+ },
+ "totals": {
+  "excluded_s": 1017.0,
+  "candidate_s": 628.3,
+  "unverifiable_s": 879.0,
+  "window_s": 2498.4
+ },
+ "totals_pct": {
+  "excluded_s": 40.7,
+  "candidate_s": 25.1,
+  "unverifiable_s": 35.2
+ },
+ "excluded_by_kind_s": {
+  "ball-ball": 449.3,
+  "ball-tube": 432.8,
+  "cleared_gap": 42.0,
+  "tube-tube": 92.7
+ },
+ "legacy_totals_pct": {
+  "excluded_s": 23.2,
+  "candidate_s": 46.8,
+  "unverifiable_s": 31.5
+ },
+ "legacy_window_s": 1951.2
+}
