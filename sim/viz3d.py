@@ -93,8 +93,10 @@ class Replay:
         self.N = min(len(r["frames"]) for r in runs)
         self.show = {"uncertainty": True, "trails": True, "safety graph": True}
         self.fig = plt.figure(figsize=(14, 8.2))
-        self.axes = [self.fig.add_axes([0.01 + 0.5 * c, 0.29, 0.48, 0.57], projection="3d") for c in range(2)]
-        self.info = [self.fig.text(0.04 + 0.5 * c, 0.215, "", va="top", ha="left", family="monospace", fontsize=8.5,
+        # axes lifted and the status block raised so a six-robot margin readout (four pairs per
+        # line, four lines) clears the legend at the bottom (2026-12-09)
+        self.axes = [self.fig.add_axes([0.01 + 0.5 * c, 0.36, 0.48, 0.52], projection="3d") for c in range(2)]
+        self.info = [self.fig.text(0.04 + 0.5 * c, 0.222, "", va="top", ha="left", family="monospace", fontsize=8,
                                    color=INK) for c in range(2)]
         self.fig.suptitle(f"Tumblenaut swarm replay: {scenario} scenario, same seed, both runs", fontsize=13,
                           color=INK, y=0.975)
@@ -173,9 +175,13 @@ class Replay:
                 st = MODE[fr["m"][i]] + (" (coasting)" if fr["m"][i] == 0 else "")
             seen = f"unseen {fr['ss'][i]:.1f} s" if fr["ss"][i] > 0.05 else "seen"
             rows.append(f"{self.names[i]:<8} {st:<15} {seen:<13} ±{fr['r'][i]:.2f} m")
-        margins = "   ".join(f"{self.names[i][-1]}-{self.names[j][-1]} {h:+.2f}" for (i, j), h in zip(pairs, fr["h"])
-                             if np.isfinite(h))
-        return "\n".join(rows) + f"\nworst-case coast margin (m):  {margins}"
+        # wrap the pair margins five per line so the readout stays inside its half of the figure
+        # (15 pairs for six robots ran into the other panel's text, 2026-12-09)
+        items = [f"{self.names[i][-1]}-{self.names[j][-1]} {h:+.2f}" for (i, j), h in zip(pairs, fr["h"])
+                 if np.isfinite(h)]
+        chunks = ["   ".join(items[k:k + 4]) for k in range(0, len(items), 4)] or [""]
+        margins = ("\n" + " " * 29).join(chunks)
+        return "\n".join(rows) + f"\nworst-case coast margin (m): {margins}"
 
     # ------------------------------------------------------------ interactive
     def interactive(self):
