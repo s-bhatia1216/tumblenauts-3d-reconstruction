@@ -7,19 +7,22 @@
 <style>
   :root { --bg:#f6f7f9; --ink:#16202b; --muted:#5a6878; --line:#d7dce3; --panel:#fff; }
   * { box-sizing:border-box; }
-  body { margin:0; font:13px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
-  header { display:flex; gap:14px; align-items:center; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  body { margin:0; font:13px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg);
+         height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+  header { flex:none; display:flex; gap:14px; align-items:center; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
   header h1 { font-size:15px; margin:0 8px 0 0; }
   header .hint { color:var(--muted); }
-  main { display:grid; grid-template-columns: minmax(0,1fr) 400px; gap:10px; padding:10px; }
-  #cams { display:grid; grid-template-columns: repeat(var(--cols, 2), minmax(0,1fr)); gap:8px; align-content:start; }
-  .pane { align-self:start; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-  .pane.big { grid-column: 1 / -1; }
+  /* the page never scrolls as a whole: the camera grid is sized by fitPanes() so all six
+     cameras fit between the header and the timeline; the side column scrolls on its own */
+  main { flex:1; min-height:0; display:grid; grid-template-columns: minmax(0,1fr) 400px; gap:10px; padding:10px; }
+  #cams { display:grid; grid-template-columns: repeat(var(--cols, 3), max-content); gap:8px; align-content:start; justify-content:start; min-height:0; overflow:auto; }
+  .pane { align-self:start; width:var(--pane-w, 100%); min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .pane.big { grid-column: 1 / -1; width:100%; }
   .pane .title { padding:4px 8px; font-weight:600; display:flex; justify-content:space-between; color:var(--muted); cursor:zoom-in; user-select:none; }
   .pane.big .title { cursor:zoom-out; }
-  .pane canvas { width:100%; display:block; cursor:crosshair; background:#222; }
-  #side { display:flex; flex-direction:column; gap:10px; min-width:0; }
-  #view3d { background:var(--panel); border:1px solid var(--line); border-radius:6px; height:360px; position:relative; }
+  .pane canvas { width:100%; aspect-ratio:16 / 9; display:block; cursor:crosshair; background:#222; }
+  #side { display:flex; flex-direction:column; gap:10px; min-width:0; min-height:0; overflow:auto; }
+  #view3d { flex:none; background:var(--panel); border:1px solid var(--line); border-radius:6px; height:360px; position:relative; }
   #view3d canvas { width:100% !important; height:100% !important; display:block; }
   #view3d .caption { position:absolute; left:8px; bottom:6px; color:var(--muted); font-size:11px; pointer-events:none; }
   .box { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
@@ -32,7 +35,7 @@
   .sw.dash { border-style:dashed; } .sw.dot { border-style:dotted; }
   .sw.tag { width:12px; height:12px; border-radius:50%; background:#2b8cff; border:2px solid #000; }
   .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px; }
-  #timeline { padding:6px 14px 8px; background:var(--panel); border-top:1px solid var(--line); position:sticky; bottom:0; }
+  #timeline { flex:none; padding:6px 14px 8px; background:var(--panel); border-top:1px solid var(--line); }
   #covhead { display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px; }
   #covhead b { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
   #scrub { width:100%; margin:4px 0 0; }
@@ -56,7 +59,7 @@
   <button id="play">Play</button>
   <label>speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select></label>
   <span id="tlabel" style="font-variant-numeric:tabular-nums"></span>
-  <label>columns <select id="cols"><option>1</option><option selected>2</option><option>3</option></select></label>
+  <label>columns <select id="cols"><option>1</option><option>2</option><option selected>3</option></select></label>
   <span class="hint">double-click a camera name to enlarge it</span>
   <span style="margin-left:auto" class="legend" id="robots"></span>
 </header>
@@ -177,7 +180,9 @@ async function load() {
     S.frames[cam] = { pane, cv, ctx: cv.getContext('2d') };
     api(`/api/tracks2d/${cam}`).then(d => { S.tracks[cam] = d; indexTracks(cam); if (S.poses.length) buildReview(); render(); loadProp(cam); });
   }
-  $('#cols').onchange = e => $('#cams').style.setProperty('--cols', e.target.value);
+  $('#cols').onchange = e => { $('#cams').style.setProperty('--cols', e.target.value); fitPanes(); };
+  fitPanes();
+  new ResizeObserver(fitPanes).observe($('#cams'));
   await loadPoses();
   api('/api/bodycam_pose').then(d => { S.bodycam = d.rows; });
   init3d();
@@ -204,6 +209,16 @@ async function loadPoses() {
   for (const r of d.rows) (S.byRobot[r.robot] ||= []).push(r);
   for (const k in S.byRobot) S.byRobot[k].sort((a,b) => a.t - b.t);
   drawCoverage(); buildReview(); render();
+}
+
+// ---------- pane size: the largest 16:9 pane such that cols x rows of them fit the camera area
+function fitPanes() {
+  const el = $('#cams'), cols = +$('#cols').value || 3, rows = Math.ceil(CAM_ORDER.length / cols), gap = 8;
+  const title = el.querySelector('.pane .title')?.offsetHeight || 24;
+  const w = (el.clientWidth - gap * (cols - 1)) / cols;
+  const h = (el.clientHeight - gap * (rows - 1)) / rows - title - 2;
+  const pw = Math.max(160, Math.floor(Math.min(w, h * 16 / 9)));
+  el.style.setProperty('--pane-w', pw + 'px');
 }
 
 // ---------- frames
