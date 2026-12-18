@@ -1,0 +1,4 @@
+[submodule "firmware"]
+	path = firmware
+	url = https://github.com/Princeton-SSR/tumblenauts-firmware.git
+	branch = safety-filtering
